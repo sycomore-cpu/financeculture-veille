@@ -1,0 +1,39 @@
+# Écosystème culturel Côte d'Ivoire — Mise à jour mensuelle
+last_updated: "2026-05-28"
+
+structures:
+  ministeres:
+    - name: "Ministère de la Culture et de la Francophonie"
+      url: "https://www.culture.gouv.ci"
+      role: "Politique culturelle nationale"
+
+  microfinance_partenaires_afd:
+    - name: "Advans Côte d'Ivoire"
+      url: "https://www.advans.com/cote-divoire"
+      role: "Microfinance PME créatives"
+    - name: "SIB — Société Ivoirienne de Banque"
+      url: "https://www.sib.ci"
+      role: "Financement PME"
+
+  incubateurs:
+    - name: "Orange Fab CI"
+      url: "https://orangefab.com"
+      role: "Accélérateur startups créatives"
+    - name: "Hub Afrique"
+      url: "https://www.hub-afrique.com"
+      role: "Innovation & entrepreneuriat"
+
+  espaces_culturels:
+    - name: "Fondation Donwahi"
+      url: "https://fondationdonwahi.org"
+      role: "Art contemporain"
+    - name: "Palais de la Culture d'Abidjan"
+      role: "Spectacles vivants, expositions"
+
+  evenements_cles:
+    - name: "MASA — Marché des Arts du Spectacle Africain"
+      frequency: "biennale"
+    - name: "Abidjan Fashion Week"
+      frequency: "annuel"
+
+sources: []
