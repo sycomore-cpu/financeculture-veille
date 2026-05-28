@@ -1,0 +1,38 @@
+# Écosystème culturel Maroc — Mise à jour mensuelle
+last_updated: "2026-05-28"
+
+structures:
+  ministeres:
+    - name: "Ministère de la Jeunesse, de la Culture et de la Communication"
+      url: "https://www.minculture.gov.ma"
+      role: "Politique culturelle, subventions"
+
+  fonds_sectoriels:
+    - name: "CCM — Centre Cinématographique Marocain"
+      url: "https://www.ccm.ma"
+      role: "Fonds de soutien cinéma, très actif, modèle pour la région"
+
+  incubateurs:
+    - name: "Technopark Casablanca"
+      url: "https://www.technopark.ma"
+      role: "Incubateur tech & industries créatives"
+    - name: "Casablanca Finance City"
+      url: "https://www.casablancafinancecity.com"
+      role: "Financement startups"
+
+  espaces_culturels:
+    - name: "Villa des Arts Casablanca"
+      url: "https://www.villadesarts.ma"
+      role: "Arts visuels contemporains"
+    - name: "Le 18 Marrakech"
+      role: "Art contemporain"
+
+  evenements_cles:
+    - name: "Mawazine — Festival des musiques"
+      frequency: "annuel"
+    - name: "FIFM — Festival International du Film de Marrakech"
+      frequency: "annuel"
+    - name: "Timitar Festival"
+      frequency: "annuel"
+
+sources: []
