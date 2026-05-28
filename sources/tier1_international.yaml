@@ -1,4 +1,5 @@
 # Sources Tier 1 — International / Panafricain
+# URLs pointant directement vers les pages d'appels à projets / financements
 
 sources:
   - name: "AFD — Appels à projets"
@@ -6,7 +7,6 @@ sources:
     country: "international"
     type: "subvention"
     actif: true
-    notes: "Agence Française de Développement — partenaire clé Afrique"
 
   - name: "Institut Français — Opportunités artistes"
     url: "https://www.institutfrancais.com/fr/quelles-opportunites-pour-les-artistes"
@@ -14,68 +14,86 @@ sources:
     type: "résidence"
     actif: true
 
-  - name: "UNESCO — Fonds pour la diversité culturelle"
+  - name: "UNESCO — Fonds Diversité Culturelle (IFCD)"
     url: "https://www.unesco.org/en/culture/2005-convention/fund"
     country: "international"
     type: "subvention"
     actif: true
-    notes: "IFCD — pays en développement prioritaires"
 
-  - name: "Fonds Prince Claus"
+  - name: "Fonds Prince Claus — Grants"
     url: "https://princeclausfund.org/activities/awards-funding"
     country: "international"
     type: "subvention"
     actif: true
-    notes: "Néerlandais, excellente couverture Afrique subsaharienne"
 
   - name: "Africa No Filter — Grants"
     url: "https://africanofilter.org/grants/"
     country: "international"
     type: "subvention"
     actif: true
-    notes: "Focus récits africains, très pertinent"
 
   - name: "Arterial Network — Opportunities"
     url: "https://www.arterialnetwork.org/opportunities"
     country: "international"
     type: "appel_projets"
     actif: true
-    notes: "Réseau panafricain arts et culture"
 
-  - name: "Pro Helvetia — Programme Afrique"
+  - name: "Pro Helvetia — Africa Programme"
     url: "https://prohelvetia.ch/en/task/africa/"
     country: "international"
     type: "subvention"
     actif: true
-    notes: "Fondation suisse de la culture, partenariats Afrique"
 
-  - name: "HIVOS — Arts & Culture"
-    url: "https://www.hivos.org/theme/culture/"
+  - name: "HIVOS — Culture & Creativity"
+    url: "https://hivos.org/theme/culture/"
     country: "international"
     type: "subvention"
     actif: true
-    notes: "ONG néerlandaise, forte présence Afrique de l'Ouest"
 
-  - name: "Goethe Institut — Appels à projets"
-    url: "https://www.goethe.de/en/kul/prj/aus.html"
-    country: "international"
-    type: "appel_projets"
-    actif: true
-
-  - name: "British Council — Grants"
+  - name: "British Council — Funding & Grants Arts"
     url: "https://www.britishcouncil.org/arts/funding-and-grants"
     country: "international"
     type: "subvention"
     actif: true
 
-  - name: "Ford Foundation — Creativity & Free Expression"
+  - name: "Goethe-Institut — Projets Arts"
+    url: "https://www.goethe.de/en/kul/prj/aus.html"
+    country: "international"
+    type: "appel_projets"
+    actif: true
+
+  - name: "European Cultural Foundation — Grants"
+    url: "https://culturalfoundation.eu/stories/calls/"
+    country: "international"
+    type: "subvention"
+    actif: true
+
+  - name: "Ford Foundation — Arts & Creativity"
     url: "https://www.fordfoundation.org/work/challenging-inequality/creativity-and-free-expression/"
     country: "international"
     type: "subvention"
     actif: true
 
-  - name: "Civitella Ranieri Foundation"
+  - name: "Civitella Ranieri — Résidences"
     url: "https://civitella.org/program"
     country: "international"
-    type: "résidence"
+    type: "residence"
+    actif: true
+
+  - name: "CODESRIA — Bourses et subventions"
+    url: "https://www.codesria.org/IMG/pdf/grants_programme_call_for_proposals_2024-1.pdf"
+    country: "international"
+    type: "bourse"
+    actif: false
+
+  - name: "Open Society Foundations — Arts"
+    url: "https://www.opensocietyfoundations.org/grants"
+    country: "international"
+    type: "subvention"
+    actif: true
+
+  - name: "Sundance Institute — International Programs"
+    url: "https://sundance.colossus.com/grants-and-programs"
+    country: "international"
+    type: "residence"
     actif: true
