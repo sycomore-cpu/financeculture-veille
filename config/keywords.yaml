@@ -1,5 +1,21 @@
-# Finance Culture — Keywords for opportunity matching
+# Finance Culture — Keywords & Search Queries
 
+# ── Requêtes de découverte web (DuckDuckGo) ─────────────────────────────────
+search_queries:
+  - "appel à projets culture Afrique 2025 2026"
+  - "bourse artiste Afrique francophone 2026"
+  - "financement création culturelle Sénégal 2026"
+  - "appel à candidatures art culture Côte d'Ivoire 2026"
+  - "subvention projet culturel Maroc 2026"
+  - "résidence artistique Afrique candidatures ouvertes 2026"
+  - "open call artists Africa 2026 funding grant"
+  - "prix artiste africain 2025 2026"
+  - "programme accompagnement industries créatives Afrique"
+  - "grant cultural project West Africa 2026"
+  - "appel à projets arts spectacle vivant Afrique 2026"
+  - "fellowship africa arts culture 2026"
+
+# ── Types d'opportunités ────────────────────────────────────────────────────
 types:
   subvention:
     - subvention
@@ -56,6 +72,7 @@ types:
     - call for applications
     - open call
 
+# ── Secteurs culturels ───────────────────────────────────────────────────────
 secteurs:
   musique:
     - musique
@@ -68,8 +85,6 @@ secteurs:
     - beatmaker
     - rap
     - afrobeat
-    - gospel
-    - jazz
   audiovisuel:
     - film
     - cinéma
@@ -79,7 +94,6 @@ secteurs:
     - streaming
     - vidéo
     - scénario
-    - réalisateur
   arts_vivants:
     - théâtre
     - danse
@@ -94,7 +108,6 @@ secteurs:
     - arts visuels
     - galerie
     - exposition
-    - design
   litterature:
     - littérature
     - livre
@@ -102,21 +115,18 @@ secteurs:
     - roman
     - poésie
     - auteur
-    - écrivain
   patrimoine:
     - patrimoine
     - heritage
     - archives
     - musée
     - restauration
-    - préservation
   numérique:
     - numérique
     - digital
     - jeux vidéo
     - podcast
     - blockchain
-    - nft
     - web3
   artisanat:
     - artisanat
@@ -125,60 +135,6 @@ secteurs:
     - poterie
     - bijoux
     - mode africaine
-
-stades:
-  idee:
-    - idée
-    - concept
-    - pré-création
-    - démarrage
-    - early stage
-    - porteur de projet
-  creation:
-    - création
-    - développement
-    - prototype
-    - pre-production
-  production:
-    - production
-    - tournage
-    - enregistrement
-    - fabrication
-  diffusion:
-    - diffusion
-    - distribution
-    - commercialisation
-    - exportation
-    - tournée
-
-difficulte_elevee:
-  - dossier complet
-  - business plan
-  - audit financier
-  - garantie bancaire
-  - capital minimum
-  - accréditation
-
-difficulte_faible:
-  - simple formulaire
-  - candidature en ligne
-  - ouvert à tous
-  - débutants acceptés
-  - sans condition
-  - bourse sans remboursement
-  - gratuit
-
-discovery_positive:
-  - culture
-  - artiste
-  - créatif
-  - financement
-  - subvention
-  - grant
-  - fonds
-  - appel à projets
-  - programme
-  - accompagnement
 
 discovery_negative:
   - facebook.com
