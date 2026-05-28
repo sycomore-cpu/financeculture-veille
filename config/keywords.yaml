@@ -1,0 +1,191 @@
+# Finance Culture — Keywords for opportunity matching
+
+types:
+  subvention:
+    - subvention
+    - grant
+    - bourse
+    - fonds
+    - aide financière
+    - financement
+    - fund
+    - fellowship
+  formation:
+    - formation
+    - programme
+    - académie
+    - workshop
+    - atelier
+    - bootcamp
+    - masterclass
+  résidence:
+    - résidence
+    - residency
+    - artist in residence
+    - résidence artistique
+    - résidence de création
+  festival:
+    - festival
+    - showcase
+    - vitrine
+    - marché
+    - pitch
+  prix:
+    - prix
+    - award
+    - compétition
+    - concours
+    - trophée
+  accélérateur:
+    - accélérateur
+    - accelerator
+    - incubateur
+    - incubator
+    - programme d accompagnement
+  investissement:
+    - investissement
+    - prêt
+    - capital
+    - dette
+    - equity
+    - financement remboursable
+  appel_projets:
+    - appel à projets
+    - appel à candidatures
+    - call for projects
+    - call for applications
+    - open call
+
+secteurs:
+  musique:
+    - musique
+    - music
+    - album
+    - artiste
+    - musicien
+    - label
+    - concert
+    - beatmaker
+    - rap
+    - afrobeat
+    - gospel
+    - jazz
+  audiovisuel:
+    - film
+    - cinéma
+    - documentaire
+    - audiovisuel
+    - télévision
+    - streaming
+    - vidéo
+    - scénario
+    - réalisateur
+  arts_vivants:
+    - théâtre
+    - danse
+    - cirque
+    - opéra
+    - performance
+    - spectacle vivant
+  arts_visuels:
+    - peinture
+    - sculpture
+    - photographie
+    - arts visuels
+    - galerie
+    - exposition
+    - design
+  litterature:
+    - littérature
+    - livre
+    - édition
+    - roman
+    - poésie
+    - auteur
+    - écrivain
+  patrimoine:
+    - patrimoine
+    - heritage
+    - archives
+    - musée
+    - restauration
+    - préservation
+  numérique:
+    - numérique
+    - digital
+    - jeux vidéo
+    - podcast
+    - blockchain
+    - nft
+    - web3
+  artisanat:
+    - artisanat
+    - craft
+    - textile
+    - poterie
+    - bijoux
+    - mode africaine
+
+stades:
+  idee:
+    - idée
+    - concept
+    - pré-création
+    - démarrage
+    - early stage
+    - porteur de projet
+  creation:
+    - création
+    - développement
+    - prototype
+    - pre-production
+  production:
+    - production
+    - tournage
+    - enregistrement
+    - fabrication
+  diffusion:
+    - diffusion
+    - distribution
+    - commercialisation
+    - exportation
+    - tournée
+
+difficulte_elevee:
+  - dossier complet
+  - business plan
+  - audit financier
+  - garantie bancaire
+  - capital minimum
+  - accréditation
+
+difficulte_faible:
+  - simple formulaire
+  - candidature en ligne
+  - ouvert à tous
+  - débutants acceptés
+  - sans condition
+  - bourse sans remboursement
+  - gratuit
+
+discovery_positive:
+  - culture
+  - artiste
+  - créatif
+  - financement
+  - subvention
+  - grant
+  - fonds
+  - appel à projets
+  - programme
+  - accompagnement
+
+discovery_negative:
+  - facebook.com
+  - twitter.com
+  - instagram.com
+  - youtube.com
+  - wikipedia.org
+  - linkedin.com
+  - tiktok.com
+  - amazon.com
