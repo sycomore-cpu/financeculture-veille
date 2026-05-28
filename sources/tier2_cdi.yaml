@@ -1,28 +1,22 @@
 # Sources Tier 2 — Côte d'Ivoire
 
 sources:
-  - name: "Institut Français d'Abidjan"
-    url: "https://www.institutfrancais-cotedivoire.com/"
+  - name: "Institut Français Côte d'Ivoire"
+    url: "https://www.institutfrancais.com/fr/cote-divoire"
     country: "côte d'ivoire"
     type: "résidence"
     actif: true
 
   - name: "Ministère Culture Côte d'Ivoire"
-    url: "https://www.culture.gouv.ci/actualites/"
+    url: "https://www.culture.gouv.ci/"
     country: "côte d'ivoire"
     type: "subvention"
     actif: true
 
   - name: "MASA — Marché Arts du Spectacle Africain"
-    url: "https://www.le-masa.com/participation/"
+    url: "https://le-masa.com/"
     country: "côte d'ivoire"
     type: "festival"
-    actif: true
-
-  - name: "Hub Afrique — Programmes"
-    url: "https://www.hub-afrique.com/programmes/"
-    country: "côte d'ivoire"
-    type: "accélérateur"
     actif: true
 
   - name: "FDFP — Formation Professionnelle CI"
@@ -31,14 +25,8 @@ sources:
     type: "formation"
     actif: true
 
-  - name: "FAGACE — Financements"
-    url: "https://www.fagace.org/nos-produits/"
+  - name: "FAGACE — Fonds Africain de Garantie"
+    url: "https://www.fagace.org/"
     country: "côte d'ivoire"
     type: "investissement"
     actif: true
-
-  - name: "Abidjan.net — Appels culture"
-    url: "https://www.abidjan.net/culture/"
-    country: "côte d'ivoire"
-    type: "appel_projets"
-    actif: false
