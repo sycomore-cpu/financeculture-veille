@@ -13,12 +13,6 @@ sources:
     type: "subvention"
     actif: true
 
-  - name: "MASA — Marché Arts du Spectacle Africain"
-    url: "https://le-masa.com/"
-    country: "côte d'ivoire"
-    type: "festival"
-    actif: true
-
   - name: "FDFP — Formation Professionnelle CI"
     url: "https://www.fdfp.ci/"
     country: "côte d'ivoire"
