@@ -1,15 +1,14 @@
 # Sources Tier 2 — Sénégal
 
 sources:
-  - name: "FONGIP — Fonds de Garantie des Investissements Prioritaires"
+  - name: "FONGIP — Appels à candidatures"
     url: "https://www.fongip.sn/appels-a-candidatures"
     country: "sénégal"
     type: "investissement"
     actif: true
-    notes: "PME dont industries créatives, garanties bancaires"
 
-  - name: "ADEPME — Agence de Développement des PME"
-    url: "https://adepme.sn/"
+  - name: "ADEPME — Programmes PME"
+    url: "https://adepme.sn/nos-programmes/"
     country: "sénégal"
     type: "formation"
     actif: true
@@ -19,41 +18,39 @@ sources:
     country: "sénégal"
     type: "résidence"
     actif: true
-    notes: "Résidences, bourses, appels à projets"
 
-  - name: "Kër Thiossane — Art numérique Dakar"
+  - name: "Kër Thiossane — Appels"
     url: "https://www.ker-thiossane.org/"
     country: "sénégal"
     type: "appel_projets"
     actif: true
 
-  - name: "Ministère de la Culture Sénégal"
-    url: "https://www.culture.gouv.sn/"
+  - name: "Ministère Culture Sénégal — Actualités"
+    url: "https://www.culture.gouv.sn/Actualite/"
     country: "sénégal"
     type: "subvention"
     actif: true
 
-  - name: "CTIC Dakar — Incubateur"
-    url: "https://www.cticdakar.com/"
+  - name: "CTIC Dakar — Appel à candidatures"
+    url: "https://www.cticdakar.com/appels-candidatures/"
     country: "sénégal"
     type: "accélérateur"
     actif: true
 
-  - name: "FONSIS — Fonds Souverain d'Investissements"
-    url: "https://www.fonsis.sn/"
-    country: "sénégal"
-    type: "investissement"
-    actif: true
-
-  - name: "Orange Sénégal — Orange Fab"
-    url: "https://orangefab.com/"
+  - name: "Orange Fab Africa — Apply"
+    url: "https://orangefab.com/apply/"
     country: "sénégal"
     type: "accélérateur"
     actif: true
 
-  - name: "Dakar Fashion Week"
-    url: "https://dakarfashionweek.com/"
+  - name: "Dakar Fashion Week — Designers"
+    url: "https://dakarfashionweek.com/candidatures/"
     country: "sénégal"
     type: "festival"
     actif: true
-    notes: "Mode africaine, création"
+
+  - name: "Afrikajom Center — Appels"
+    url: "https://www.afrikajomcenter.org/"
+    country: "sénégal"
+    type: "subvention"
+    actif: true
