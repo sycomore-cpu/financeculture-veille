@@ -1,0 +1,48 @@
+# Écosystème culturel Sénégal — Mise à jour mensuelle automatique
+last_updated: "2026-05-28"
+
+structures:
+  ministeres:
+    - name: "Ministère de la Culture et du Patrimoine historique"
+      url: "https://www.culture.gouv.sn"
+      role: "Politique culturelle nationale, subventions"
+
+  microfinance_partenaires_afd:
+    - name: "PAMECAS"
+      url: "https://www.pamecas.sn"
+      role: "Microfinance rurale/urbaine, PME culturelles"
+    - name: "ACEP Sénégal"
+      url: "https://www.acep.sn"
+      role: "Épargne-crédit PME"
+    - name: "Cauris Investissement"
+      url: "https://cauris.sn"
+      role: "Investissement PME dont industries créatives"
+
+  incubateurs:
+    - name: "CTIC Dakar"
+      url: "https://www.cticdakar.com"
+      role: "Incubateur tech & créatif"
+    - name: "Jokkolabs Dakar"
+      url: "https://www.jokkolabs.net"
+      role: "Co-working, innovation créative"
+
+  espaces_culturels:
+    - name: "Kër Thiossane"
+      url: "https://www.ker-thiossane.org"
+      role: "Art numérique, résidences"
+    - name: "Raw Material Company"
+      url: "https://rawmaterialcompany.org"
+      role: "Art contemporain, recherche"
+    - name: "Village de la Danse"
+      role: "Danse contemporaine Dakar"
+
+  evenements_cles:
+    - name: "Dakar Biennale (Dak'Art)"
+      frequency: "biennale"
+    - name: "Saint-Louis Jazz Festival"
+      frequency: "annuel"
+    - name: "Dakar Fashion Week"
+      frequency: "annuel"
+
+# Sources candidates découvertes automatiquement (non validées)
+sources: []
