@@ -2,7 +2,7 @@
 
 sources:
   - name: "CCM — Centre Cinématographique Marocain"
-    url: "https://www.ccm.ma/fr/appels-projets"
+    url: "https://www.ccm.ma/"
     country: "maroc"
     type: "subvention"
     actif: true
