@@ -62,7 +62,7 @@ sources:
     type: "appel_projets"
     actif: true
 
-  - name: "European Cultural Foundation — Grants"
+  - name: "European Cultural Foundation — Calls"
     url: "https://culturalfoundation.eu/stories/calls/"
     country: "international"
     type: "subvention"
@@ -74,26 +74,14 @@ sources:
     type: "subvention"
     actif: true
 
-  - name: "Civitella Ranieri — Résidences"
-    url: "https://civitella.org/program"
-    country: "international"
-    type: "residence"
-    actif: true
-
-  - name: "CODESRIA — Bourses et subventions"
-    url: "https://www.codesria.org/IMG/pdf/grants_programme_call_for_proposals_2024-1.pdf"
-    country: "international"
-    type: "bourse"
-    actif: false
-
   - name: "Open Society Foundations — Arts"
     url: "https://www.opensocietyfoundations.org/grants"
     country: "international"
     type: "subvention"
     actif: true
 
-  - name: "Sundance Institute — International Programs"
-    url: "https://sundance.colossus.com/grants-and-programs"
+  - name: "Civitella Ranieri — Résidences"
+    url: "https://civitella.org/residency"
     country: "international"
     type: "residence"
     actif: true
