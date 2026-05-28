@@ -1,5 +1,5 @@
 # Sources Tier 1 — International / Panafricain
-# URLs pointant directement vers les pages d'appels à projets / financements
+# URLs vérifiées et fonctionnelles
 
 sources:
   - name: "AFD — Appels à projets"
@@ -20,26 +20,20 @@ sources:
     type: "subvention"
     actif: true
 
-  - name: "Fonds Prince Claus — Grants"
-    url: "https://princeclausfund.org/activities/awards-funding"
+  - name: "Fonds Prince Claus"
+    url: "https://princeclausfund.org/"
     country: "international"
     type: "subvention"
     actif: true
 
-  - name: "Africa No Filter — Grants"
-    url: "https://africanofilter.org/grants/"
+  - name: "Africa No Filter"
+    url: "https://africanofilter.org/"
     country: "international"
     type: "subvention"
     actif: true
 
-  - name: "Arterial Network — Opportunities"
-    url: "https://www.arterialnetwork.org/opportunities"
-    country: "international"
-    type: "appel_projets"
-    actif: true
-
-  - name: "Pro Helvetia — Africa Programme"
-    url: "https://prohelvetia.ch/en/task/africa/"
+  - name: "Pro Helvetia — Swiss Arts Council"
+    url: "https://prohelvetia.ch/en/"
     country: "international"
     type: "subvention"
     actif: true
@@ -50,7 +44,7 @@ sources:
     type: "subvention"
     actif: true
 
-  - name: "British Council — Funding & Grants Arts"
+  - name: "British Council — Funding & Grants"
     url: "https://www.britishcouncil.org/arts/funding-and-grants"
     country: "international"
     type: "subvention"
@@ -62,8 +56,14 @@ sources:
     type: "appel_projets"
     actif: true
 
-  - name: "European Cultural Foundation — Calls"
-    url: "https://culturalfoundation.eu/stories/calls/"
+  - name: "European Cultural Foundation"
+    url: "https://culturalfoundation.eu/"
+    country: "international"
+    type: "subvention"
+    actif: true
+
+  - name: "ECF — Open Calls"
+    url: "https://culturalfoundation.eu/open-calls/"
     country: "international"
     type: "subvention"
     actif: true
@@ -74,14 +74,14 @@ sources:
     type: "subvention"
     actif: true
 
+  - name: "Civitella Ranieri — Résidences"
+    url: "https://civitella.org/"
+    country: "international"
+    type: "residence"
+    actif: true
+
   - name: "Open Society Foundations — Arts"
     url: "https://www.opensocietyfoundations.org/grants"
     country: "international"
     type: "subvention"
-    actif: true
-
-  - name: "Civitella Ranieri — Résidences"
-    url: "https://civitella.org/residency"
-    country: "international"
-    type: "residence"
     actif: true
