@@ -1,0 +1,35 @@
+name: FC Discovery — Nouvelles Sources
+
+on:
+  schedule:
+    - cron: '0 8 1 * *'   # 1er du mois 8h UTC
+  workflow_dispatch:
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+      - run: pip install -r requirements.txt
+      - name: Run discovery
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          REPORT_EMAIL: ${{ secrets.REPORT_EMAIL }}
+        run: python scripts/discoverer.py
+      - name: Commit ecosystem maps
+        run: |
+          git config user.name "fc-veille-bot"
+          git config user.email "bot@financeculture.fr"
+          git add ecosystem/
+          git diff --staged --quiet || git commit -m "feat: update ecosystem maps [skip ci]"
+          git push
+        continue-on-error: true
