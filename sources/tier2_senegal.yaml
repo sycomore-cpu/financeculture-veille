@@ -1,0 +1,59 @@
+# Sources Tier 2 — Sénégal
+
+sources:
+  - name: "FONGIP — Fonds de Garantie des Investissements Prioritaires"
+    url: "https://www.fongip.sn/appels-a-candidatures"
+    country: "sénégal"
+    type: "investissement"
+    actif: true
+    notes: "PME dont industries créatives, garanties bancaires"
+
+  - name: "ADEPME — Agence de Développement des PME"
+    url: "https://adepme.sn/"
+    country: "sénégal"
+    type: "formation"
+    actif: true
+
+  - name: "Institut Français de Dakar"
+    url: "https://www.institutfrancais-dakar.com/"
+    country: "sénégal"
+    type: "résidence"
+    actif: true
+    notes: "Résidences, bourses, appels à projets"
+
+  - name: "Kër Thiossane — Art numérique Dakar"
+    url: "https://www.ker-thiossane.org/"
+    country: "sénégal"
+    type: "appel_projets"
+    actif: true
+
+  - name: "Ministère de la Culture Sénégal"
+    url: "https://www.culture.gouv.sn/"
+    country: "sénégal"
+    type: "subvention"
+    actif: true
+
+  - name: "CTIC Dakar — Incubateur"
+    url: "https://www.cticdakar.com/"
+    country: "sénégal"
+    type: "accélérateur"
+    actif: true
+
+  - name: "FONSIS — Fonds Souverain d'Investissements"
+    url: "https://www.fonsis.sn/"
+    country: "sénégal"
+    type: "investissement"
+    actif: true
+
+  - name: "Orange Sénégal — Orange Fab"
+    url: "https://orangefab.com/"
+    country: "sénégal"
+    type: "accélérateur"
+    actif: true
+
+  - name: "Dakar Fashion Week"
+    url: "https://dakarfashionweek.com/"
+    country: "sénégal"
+    type: "festival"
+    actif: true
+    notes: "Mode africaine, création"
