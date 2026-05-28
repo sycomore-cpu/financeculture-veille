@@ -1,0 +1,40 @@
+# Sources Tier 2 — Maroc
+
+sources:
+  - name: "CCM — Centre Cinématographique Marocain"
+    url: "https://www.ccm.ma/"
+    country: "maroc"
+    type: "subvention"
+    actif: true
+    notes: "Fonds de soutien cinéma très actif"
+
+  - name: "Institut Français du Maroc"
+    url: "https://www.if-maroc.org/"
+    country: "maroc"
+    type: "résidence"
+    actif: true
+    notes: "Résidences, bourses, coopération culturelle"
+
+  - name: "Ministère de la Culture Maroc"
+    url: "https://www.minculture.gov.ma/"
+    country: "maroc"
+    type: "subvention"
+    actif: true
+
+  - name: "Technopark Casablanca"
+    url: "https://www.technopark.ma/"
+    country: "maroc"
+    type: "accélérateur"
+    actif: true
+
+  - name: "BMCE Foundation"
+    url: "https://www.fondationbmce.ma/"
+    country: "maroc"
+    type: "subvention"
+    actif: true
+
+  - name: "Maroc Cultures"
+    url: "https://www.maroccultures.com/"
+    country: "maroc"
+    type: "appel_projets"
+    actif: true
