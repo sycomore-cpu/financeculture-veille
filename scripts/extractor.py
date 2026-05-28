@@ -9,7 +9,7 @@ import requests
 
 logger = logging.getLogger(__name__)
 
-GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent"
+GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
 
 # ── Rate limiter: max 1 call every 5 seconds (free tier = 15 RPM) ────────────
 _last_call_ts: float = 0.0
