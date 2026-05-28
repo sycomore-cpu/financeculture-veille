@@ -6,6 +6,9 @@ on:
     - cron: '0 6 * * 4'   # Jeudi 6h UTC
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 env:
   PYTHONDONTWRITEBYTECODE: "1"
   PYTHONUNBUFFERED: "1"
