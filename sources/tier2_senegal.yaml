@@ -1,56 +1,50 @@
 # Sources Tier 2 — Sénégal
 
 sources:
-  - name: "FONGIP — Appels à candidatures"
-    url: "https://www.fongip.sn/appels-a-candidatures"
+  - name: "FONGIP — Fonds de Garantie"
+    url: "https://www.fongip.sn/"
     country: "sénégal"
     type: "investissement"
     actif: true
 
-  - name: "ADEPME — Programmes PME"
-    url: "https://adepme.sn/nos-programmes/"
+  - name: "ADEPME — Agence PME"
+    url: "https://adepme.sn/"
     country: "sénégal"
     type: "formation"
     actif: true
 
-  - name: "Institut Français de Dakar"
-    url: "https://www.institutfrancais-dakar.com/"
+  - name: "Institut Français Sénégal"
+    url: "https://www.institutfrancais.com/fr/senegal"
     country: "sénégal"
     type: "résidence"
     actif: true
 
-  - name: "Kër Thiossane — Appels"
-    url: "https://www.ker-thiossane.org/"
+  - name: "Kër Thiossane — Art numérique Dakar"
+    url: "https://ker-thiossane.org/"
     country: "sénégal"
     type: "appel_projets"
     actif: true
 
-  - name: "Ministère Culture Sénégal — Actualités"
-    url: "https://www.culture.gouv.sn/Actualite/"
+  - name: "Ministère Culture Sénégal"
+    url: "https://www.culture.gouv.sn/"
     country: "sénégal"
     type: "subvention"
     actif: true
 
-  - name: "CTIC Dakar — Appel à candidatures"
-    url: "https://www.cticdakar.com/appels-candidatures/"
+  - name: "CTIC Dakar — Incubateur"
+    url: "https://www.cticdakar.com/"
     country: "sénégal"
     type: "accélérateur"
     actif: true
 
-  - name: "Orange Fab Africa — Apply"
-    url: "https://orangefab.com/apply/"
+  - name: "Orange Fab Africa"
+    url: "https://orangefab.com/"
     country: "sénégal"
     type: "accélérateur"
     actif: true
 
-  - name: "Dakar Fashion Week — Designers"
-    url: "https://dakarfashionweek.com/candidatures/"
+  - name: "Dakar Fashion Week"
+    url: "https://dakarfashionweek.com/"
     country: "sénégal"
     type: "festival"
-    actif: true
-
-  - name: "Afrikajom Center — Appels"
-    url: "https://www.afrikajomcenter.org/"
-    country: "sénégal"
-    type: "subvention"
     actif: true
