@@ -8,20 +8,19 @@ sources:
     actif: true
 
   - name: "Ministère Culture Côte d'Ivoire"
-    url: "https://www.culture.gouv.ci/"
+    url: "https://www.culture.gouv.ci/actualites/"
     country: "côte d'ivoire"
     type: "subvention"
     actif: true
 
-  - name: "MASA — Marché des Arts du Spectacle Africain"
-    url: "https://www.le-masa.com/"
+  - name: "MASA — Marché Arts du Spectacle Africain"
+    url: "https://www.le-masa.com/participation/"
     country: "côte d'ivoire"
     type: "festival"
     actif: true
-    notes: "Biennale, très important pour la scène africaine"
 
-  - name: "Hub Afrique Abidjan"
-    url: "https://www.hub-afrique.com/"
+  - name: "Hub Afrique — Programmes"
+    url: "https://www.hub-afrique.com/programmes/"
     country: "côte d'ivoire"
     type: "accélérateur"
     actif: true
@@ -31,17 +30,15 @@ sources:
     country: "côte d'ivoire"
     type: "formation"
     actif: true
-    notes: "Finance formation dont secteurs culturels"
 
-  - name: "Orange Fab Côte d'Ivoire"
-    url: "https://orangefab.com/"
-    country: "côte d'ivoire"
-    type: "accélérateur"
-    actif: true
-
-  - name: "FAGACE — Fonds Africain de Garantie"
-    url: "https://www.fagace.org/"
+  - name: "FAGACE — Financements"
+    url: "https://www.fagace.org/nos-produits/"
     country: "côte d'ivoire"
     type: "investissement"
     actif: true
-    notes: "Garanties prêts PME créatives"
+
+  - name: "Abidjan.net — Appels culture"
+    url: "https://www.abidjan.net/culture/"
+    country: "côte d'ivoire"
+    type: "appel_projets"
+    actif: false
