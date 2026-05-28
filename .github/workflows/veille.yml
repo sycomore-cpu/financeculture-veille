@@ -1,0 +1,38 @@
+name: FC Veille Opportunités
+
+on:
+  schedule:
+    - cron: '0 6 * * 1'   # Lundi 6h UTC
+    - cron: '0 6 * * 4'   # Jeudi 6h UTC
+  workflow_dispatch:
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  veille:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+      - run: pip install -r requirements.txt
+      - name: Run veille
+        env:
+          FC_API_URL: ${{ secrets.FC_API_URL }}
+          FC_API_KEY: ${{ secrets.FC_API_KEY }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          REPORT_EMAIL: ${{ secrets.REPORT_EMAIL }}
+        run: python scripts/veille.py
+      - name: Commit updated metrics
+        run: |
+          git config user.name "fc-veille-bot"
+          git config user.email "bot@financeculture.fr"
+          git add sources/ ecosystem/
+          git diff --staged --quiet || git commit -m "chore: update source metrics [skip ci]"
+          git push
+        continue-on-error: true
