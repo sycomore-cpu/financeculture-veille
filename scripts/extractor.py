@@ -1,5 +1,5 @@
 """
-Extractor: uses Gemini to extract structured opportunities from page text.
+Extractor: uses Gemini 2.5 Flash to extract structured opportunities from page text.
 """
 import json
 import logging
@@ -9,11 +9,12 @@ import requests
 
 logger = logging.getLogger(__name__)
 
-GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
+GEMINI_MODEL   = "gemini-2.5-flash"
+GEMINI_URL     = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
 
-# ── Rate limiter: max 1 call every 5 seconds (free tier = 15 RPM) ────────────
+# ── Rate limiter: 7s between calls (gemini-2.5-flash free tier = 10 RPM) ─────
 _last_call_ts: float = 0.0
-RATE_INTERVAL: float = 5.0   # seconds between calls
+RATE_INTERVAL: float = 7.0
 
 
 def _rate_limit():
@@ -88,20 +89,27 @@ def extract(text: str, source_url: str, source_name: str, api_key: str,
         "generationConfig": {"temperature": 0.1},
     }
 
-    _rate_limit()   # enforce 5s between calls
+    _rate_limit()   # enforce rate limit
 
-    for attempt in range(3):
+    for attempt in range(4):
         try:
             resp = requests.post(
                 GEMINI_URL,
                 params={"key": api_key},
                 json=payload,
-                timeout=45,
+                timeout=60,
             )
 
             if resp.status_code == 429:
-                wait = 20
-                logger.warning("Gemini rate limit — attente %ds (attempt %d)", wait, attempt+1)
+                wait = 30 * (attempt + 1)
+                logger.warning("Gemini 429 quota — attente %ds", wait)
+                time.sleep(wait)
+                _last_call_ts = time.time()
+                continue
+
+            if resp.status_code == 503:
+                wait = 15 * (attempt + 1)
+                logger.warning("Gemini 503 high demand — attente %ds", wait)
                 time.sleep(wait)
                 _last_call_ts = time.time()
                 continue
@@ -111,7 +119,7 @@ def extract(text: str, source_url: str, source_name: str, api_key: str,
             raw = data["candidates"][0]["content"]["parts"][0]["text"]
             # Strip markdown fences if present
             raw = re.sub(r"```(?:json)?\s*|\s*```", "", raw).strip()
-            # Extract JSON array (handle cases where model adds preamble text)
+            # Extract JSON array (handle cases where model adds preamble)
             match = re.search(r'\[.*\]', raw, re.DOTALL)
             if match:
                 raw = match.group(0)
@@ -127,13 +135,12 @@ def extract(text: str, source_url: str, source_name: str, api_key: str,
             return []
         except (KeyError, IndexError) as e:
             logger.warning("Gemini response format error for %s: %s", source_url[:60], e)
-            if 'resp' in dir():
-                logger.debug("Raw response: %s", resp.text[:300])
             return []
         except requests.RequestException as e:
             logger.warning("Gemini request error (attempt %d) for %s: %s",
                            attempt + 1, source_url[:60], e)
-            if attempt < 2:
-                time.sleep(5)
+            if attempt < 3:
+                time.sleep(10)
 
+    logger.error("Gemini failed after 4 attempts for %s", source_url[:60])
     return []
