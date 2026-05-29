@@ -1,0 +1,45 @@
+name: FC Découverte par Secteur
+
+on:
+  workflow_dispatch:
+    inputs:
+      secteur_code:
+        description: 'Code secteur à analyser'
+        required: true
+        type: choice
+        options:
+          - MU
+          - AV
+          - SV
+          - AD
+          - MT
+          - LE
+          - GP
+          - AC
+          - ALL
+
+permissions:
+  contents: read
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+      - run: pip install -r requirements.txt
+      - name: Découverte secteur ${{ github.event.inputs.secteur_code }}
+        env:
+          FC_API_URL:      ${{ secrets.FC_API_URL }}
+          FC_API_KEY:      ${{ secrets.FC_API_KEY }}
+          GEMINI_API_KEY:  ${{ secrets.GEMINI_API_KEY }}
+          SECTEUR_CODE:    ${{ github.event.inputs.secteur_code }}
+        run: python scripts/discovery_sector.py
