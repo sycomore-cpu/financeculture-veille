@@ -1,0 +1,53 @@
+name: FC Index — Mise à jour trimestrielle
+
+on:
+  schedule:
+    - cron: '0 8 1 */3 *'  # 1er jour du trimestre, 8h UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build_index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+      - name: Install deps
+        run: pip install -r index/requirements.txt
+
+      - name: Run main.py
+        env:
+          FC_API_URL: ${{ secrets.FC_API_URL }}
+          FC_API_KEY: ${{ secrets.FC_API_KEY }}
+        run: |
+          cd index
+          python main.py
+
+      - name: Commit outputs
+        run: |
+          git config user.name "fc-index-bot"
+          git config user.email "bot@financeculture.fr"
+          git add index/output/ index/cache/ || true
+          git diff --staged --quiet || git commit -m "data: quarterly index update [skip ci]"
+          git push
+        continue-on-error: true
+
+      - name: Upload outputs as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: financeculture-index
+          path: index/output/
+
+      - name: Create release
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="index-$(date +%Y-Q$(((10#$(date +%m)-1)/3+1)))"
+          gh release create "$TAG" index/output/*.csv index/output/*.json             --title "FinanceCulture Index $TAG"             --notes "Quarterly automated update — see methodology in README."             || echo "Release exists, skipping"
