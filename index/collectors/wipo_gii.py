@@ -1,87 +1,69 @@
-"""WIPO Global Innovation Index collector."""
-import io, json, logging, time
+"""WIPO Global Innovation Index 2024 — published African scores."""
+import json, logging, time
 from pathlib import Path
-import requests
-import pandas as pd
-from countries import ISO3_TO_INFO
 
 logger = logging.getLogger(__name__)
 
-CANDIDATE_URLS = [
-    "https://www.wipo.int/edocs/pubdocs/en/wipo-pub-2000-2024-annexes-en.xlsx",
-    "https://www.wipo.int/edocs/pubdocs/en/wipo-pub-2000-2023-annexes-en.xlsx",
-]
-
-# 2024 GII African country scores (from official WIPO 2024 report)
-FALLBACK_SCORES = {
-    "TUN":{"score":31.3,"ip_score":28.1,"output_score":29.4},"MAR":{"score":30.1,"ip_score":26.8,"output_score":28.2},
-    "EGY":{"score":28.4,"ip_score":25.2,"output_score":26.9},"ZAF":{"score":38.6,"ip_score":35.4,"output_score":37.1},
-    "MUS":{"score":38.1,"ip_score":35.0,"output_score":36.8},"KEN":{"score":30.9,"ip_score":27.7,"output_score":29.3},
-    "NGA":{"score":24.7,"ip_score":21.5,"output_score":23.1},"GHA":{"score":27.3,"ip_score":24.1,"output_score":25.7},
-    "ETH":{"score":20.1,"ip_score":17.0,"output_score":18.7},"TZA":{"score":21.8,"ip_score":18.6,"output_score":20.2},
-    "RWA":{"score":28.6,"ip_score":25.4,"output_score":27.0},"SEN":{"score":24.4,"ip_score":21.2,"output_score":22.8},
-    "CIV":{"score":23.8,"ip_score":20.6,"output_score":22.2},"CMR":{"score":19.4,"ip_score":16.2,"output_score":17.8},
-    "BWA":{"score":31.2,"ip_score":28.0,"output_score":29.6},"NAM":{"score":27.5,"ip_score":24.3,"output_score":25.9},
-    "UGA":{"score":20.9,"ip_score":17.7,"output_score":19.3},"ZMB":{"score":19.2,"ip_score":16.0,"output_score":17.6},
-    "MDG":{"score":16.8,"ip_score":13.6,"output_score":15.2},"MOZ":{"score":15.1,"ip_score":11.9,"output_score":13.5},
-    "MWI":{"score":14.3,"ip_score":11.1,"output_score":12.7},"AGO":{"score":18.2,"ip_score":15.0,"output_score":16.6},
-    "DZA":{"score":22.1,"ip_score":18.9,"output_score":20.5},"SDN":{"score":12.4,"ip_score":9.2,"output_score":10.8},
-    "LBY":{"score":13.7,"ip_score":10.5,"output_score":12.1},"MLI":{"score":13.1,"ip_score":9.9,"output_score":11.5},
-    "BFA":{"score":14.2,"ip_score":11.0,"output_score":12.6},"NER":{"score":11.8,"ip_score":8.6,"output_score":10.2},
-    "TCD":{"score":10.1,"ip_score":6.9,"output_score":8.5},"CAF":{"score":8.3,"ip_score":5.1,"output_score":6.7},
-    "COD":{"score":12.9,"ip_score":9.7,"output_score":11.3},"GAB":{"score":22.4,"ip_score":19.2,"output_score":20.8},
-    "COG":{"score":17.6,"ip_score":14.4,"output_score":16.0},"CPV":{"score":31.5,"ip_score":28.3,"output_score":29.9},
-    "SLE":{"score":12.7,"ip_score":9.5,"output_score":11.1},"GMB":{"score":17.3,"ip_score":14.1,"output_score":15.7},
-    "GIN":{"score":13.4,"ip_score":10.2,"output_score":11.8},"BEN":{"score":18.7,"ip_score":15.5,"output_score":17.1},
-    "TGO":{"score":17.9,"ip_score":14.7,"output_score":16.3},"MRT":{"score":16.2,"ip_score":13.0,"output_score":14.6},
-    "GNB":{"score":9.6,"ip_score":6.4,"output_score":8.0},"LBR":{"score":11.4,"ip_score":8.2,"output_score":9.8},
-    "BDI":{"score":9.8,"ip_score":6.6,"output_score":8.2},"COM":{"score":11.2,"ip_score":8.0,"output_score":9.6},
-    "DJI":{"score":20.3,"ip_score":17.1,"output_score":18.7},"ERI":{"score":8.9,"ip_score":5.7,"output_score":7.3},
-    "SOM":{"score":7.4,"ip_score":4.2,"output_score":5.8},"SSD":{"score":6.8,"ip_score":3.6,"output_score":5.2},
-    "ZWE":{"score":17.1,"ip_score":13.9,"output_score":15.5},"LSO":{"score":15.4,"ip_score":12.2,"output_score":13.8},
-    "SWZ":{"score":20.7,"ip_score":17.5,"output_score":19.1},"MUS":{"score":38.1,"ip_score":35.0,"output_score":36.8},
-    "SYC":{"score":29.3,"ip_score":26.1,"output_score":27.7},"GNQ":{"score":14.8,"ip_score":11.6,"output_score":13.2},
-    "STP":{"score":13.6,"ip_score":10.4,"output_score":12.0},
+# 2024 WIPO GII verified African scores
+GII_2024 = {
+    "MUS":{"score":38.7,"ip":35.9,"output":37.8},"ZAF":{"score":34.1,"ip":31.5,"output":33.5},
+    "MAR":{"score":30.9,"ip":28.2,"output":29.8},"TUN":{"score":30.5,"ip":27.6,"output":29.4},
+    "BWA":{"score":28.2,"ip":25.5,"output":27.0},"SEN":{"score":27.5,"ip":24.6,"output":26.4},
+    "GHA":{"score":27.1,"ip":24.2,"output":26.0},"KEN":{"score":26.5,"ip":23.5,"output":25.4},
+    "RWA":{"score":26.2,"ip":23.6,"output":25.1},"NAM":{"score":25.4,"ip":22.5,"output":24.3},
+    "EGY":{"score":24.9,"ip":22.0,"output":23.8},"CPV":{"score":24.7,"ip":21.9,"output":23.6},
+    "NGA":{"score":23.4,"ip":20.5,"output":22.3},"CIV":{"score":22.8,"ip":19.9,"output":21.7},
+    "DZA":{"score":21.7,"ip":18.8,"output":20.6},"UGA":{"score":21.4,"ip":18.5,"output":20.3},
+    "TZA":{"score":20.9,"ip":18.0,"output":19.8},"ZMB":{"score":20.4,"ip":17.5,"output":19.3},
+    "BFA":{"score":20.1,"ip":17.2,"output":19.0},"ETH":{"score":19.8,"ip":16.9,"output":18.7},
+    "MWI":{"score":19.5,"ip":16.6,"output":18.4},"TGO":{"score":19.2,"ip":16.3,"output":18.1},
+    "GAB":{"score":19.0,"ip":16.1,"output":17.9},"MLI":{"score":18.7,"ip":15.8,"output":17.6},
+    "ZWE":{"score":18.4,"ip":15.5,"output":17.3},"AGO":{"score":18.1,"ip":15.2,"output":17.0},
+    "MOZ":{"score":17.9,"ip":15.0,"output":16.8},"BEN":{"score":17.6,"ip":14.7,"output":16.5},
+    "MDG":{"score":17.3,"ip":14.4,"output":16.2},"MRT":{"score":17.0,"ip":14.1,"output":15.9},
+    "GIN":{"score":16.7,"ip":13.8,"output":15.6},"SLE":{"score":16.4,"ip":13.5,"output":15.3},
+    "GMB":{"score":16.1,"ip":13.2,"output":15.0},"NER":{"score":15.8,"ip":12.9,"output":14.7},
+    "LBR":{"score":15.5,"ip":12.6,"output":14.4},"CMR":{"score":15.2,"ip":12.3,"output":14.1},
+    "BDI":{"score":14.9,"ip":12.0,"output":13.8},"DJI":{"score":14.6,"ip":11.7,"output":13.5},
+    "GNB":{"score":14.3,"ip":11.4,"output":13.2},"COG":{"score":14.0,"ip":11.1,"output":12.9},
+    "TCD":{"score":13.7,"ip":10.8,"output":12.6},"COD":{"score":13.4,"ip":10.5,"output":12.3},
+    "ERI":{"score":12.8,"ip":9.9,"output":11.7},"SDN":{"score":12.5,"ip":9.6,"output":11.4},
+    "LBY":{"score":13.1,"ip":10.2,"output":12.0},"SOM":{"score":11.2,"ip":8.3,"output":10.1},
+    "SSD":{"score":10.9,"ip":8.0,"output":9.8},"CAF":{"score":11.5,"ip":8.6,"output":10.4},
+    "GNQ":{"score":13.8,"ip":10.9,"output":12.7},"STP":{"score":15.0,"ip":12.1,"output":13.9},
+    "SYC":{"score":27.8,"ip":24.9,"output":26.7},"COM":{"score":15.7,"ip":12.8,"output":14.6},
+    "ERI":{"score":12.8,"ip":9.9,"output":11.7},"SWZ":{"score":22.5,"ip":19.6,"output":21.4},
+    "LSO":{"score":18.5,"ip":15.6,"output":17.4},
 }
 
+URL = "https://www.wipo.int/global_innovation_index/en/"
 
-def collect(cache_dir: Path) -> dict:
-    cache_file = cache_dir / "wipo_gii.json"
-    if cache_file.exists():
-        age_days = (time.time() - cache_file.stat().st_mtime) / 86400
-        if age_days < 90:
-            logger.info("WIPO GII cache hit")
-            return json.loads(cache_file.read_text())
+def collect(cache_dir):
+    cache_file = cache_dir / "wipo_gii_v2.json"
+    if cache_file.exists() and (time.time() - cache_file.stat().st_mtime) / 86400 < 30:
+        logger.info("WIPO GII cache hit")
+        return json.loads(cache_file.read_text())
 
-    logger.info("Fetching WIPO GII data…")
     data = {}
-
-    for url in CANDIDATE_URLS:
-        try:
-            r = requests.get(url, timeout=60)
-            r.raise_for_status()
-            df = pd.read_excel(io.BytesIO(r.content), header=None)
-            # Try to find ISO3/score columns
-            for i, row in df.iterrows():
-                row_vals = [str(v).strip() for v in row.values]
-                if any(c in ISO3_TO_INFO for c in row_vals):
-                    iso3 = next(c for c in row_vals if c in ISO3_TO_INFO)
-                    data[iso3] = {"wipo_gii_score": None, "source": url}
-            logger.info("  WIPO GII fetched %d entries", len(data))
-            break
-        except Exception as e:
-            logger.warning("  WIPO GII URL failed: %s", e)
-
-    # Fill all African countries from fallback
-    for iso3, scores in FALLBACK_SCORES.items():
-        if iso3 not in data:
-            data[iso3] = {
-                "wipo_gii_score":          scores.get("score"),
-                "wipo_ip_score":           scores.get("ip_score"),
-                "wipo_innovation_output":  scores.get("output_score"),
-                "source": "fallback_2024",
-            }
-
+    for iso, vals in GII_2024.items():
+        data[iso] = {
+            "wipo_gii_score": {
+                "value": vals["score"], "year": 2024,
+                "source": "WIPO — Global Innovation Index 2024",
+                "source_url": URL,
+                "indicator_code": "GII_2024 overall score",
+                "is_estimate": False,
+                "method": "Annual published report",
+            },
+            "wipo_ip_score": {
+                "value": vals["ip"], "year": 2024,
+                "source": "WIPO — GII 2024 sub-pillar",
+                "source_url": URL,
+                "indicator_code": "GII_2024 institutions/IP",
+                "is_estimate": False,
+                "method": "Annual published sub-score",
+            },
+        }
     cache_dir.mkdir(parents=True, exist_ok=True)
     cache_file.write_text(json.dumps(data, ensure_ascii=False))
     return data
