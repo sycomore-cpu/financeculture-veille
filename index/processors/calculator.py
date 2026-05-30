@@ -1,4 +1,6 @@
-"""Compute the 5 dimensions and R index per Dombou et al. (2025)."""
+"""Compute 5 dimensions and R per Dombou, Jekinnou & Bassy (2025).
+v2 : removed subjective/circular proxies. Reweighted using only verifiable data.
+"""
 import math, logging
 from processors.normalizer import normalize_column, min_max_normalize
 from processors.imputer import impute
@@ -7,122 +9,126 @@ logger = logging.getLogger(__name__)
 
 ALPHA = BETA = GAMMA = DELTA = 0.25
 
-# ── Dimension specs: (field, weight, inverse) ────────────────────────────────
+# ── Dimension specs : (field, weight, inverse) ───────────────────────────────
+# Only objective, verifiable indicators. No FC opportunities count, no festival
+# estimates, no subjective ICC programs score.
 
 X_FIN_FIELDS = [
-    ("budget_culture_gdp",         2.0, False),
-    ("financial_inclusion",        1.5, False),
-    ("odf_culture_oda",            1.0, False),
-    ("fc_opportunities_count",     1.5, False),
-    ("has_national_icc_fund",      1.0, False),
+    ("financial_inclusion",              2.5, False),  # WB Findex (real data)
+    ("remittances_pct_gdp",              1.5, False),  # WB diaspora flows
+    ("has_national_icc_fund",            1.5, False),  # curated binary
+    ("ratified_unesco_2005",             0.5, False),  # curated binary
+    ("has_collective_management_society",1.0, False),  # curated binary
 ]
 X_FIN_DIVISOR = 7.0
 
 X_DIG_FIELDS = [
-    ("internet_penetration",       2.0, False),
-    ("mobile_subscriptions",       1.5, False),
-    ("mobile_money_rate",          1.5, False),
-    ("broadband_fixed",            1.0, False),
-    ("unctad_ecommerce_index",     1.0, False),
+    ("internet_penetration",   3.0, False),  # WB
+    ("mobile_subscriptions",   2.5, False),  # WB
+    ("broadband_fixed",        1.5, False),  # WB
 ]
 X_DIG_DIVISOR = 7.0
 
 X_AI_FIELDS = [
-    ("oxford_ai_readiness_score",  3.0, False),
-    ("rd_gdp_ratio",               1.5, False),
-    ("electricity_access",         1.0, False),
-    ("afrihubs_count",             0.5, False),
+    ("oxford_ai_readiness_score", 3.0, False),  # Oxford 2024
+    ("oxford_government_score",   1.5, False),  # Oxford 2024 pillar
+    ("rd_gdp_ratio",              1.0, False),  # WB
+    ("electricity_access",        0.5, False),  # WB (basic requirement)
 ]
 X_AI_DIVISOR = 6.0
 
 X_GOV_FIELDS = [
-    ("wipo_ip_score",                 2.0, False),
-    ("cpi_score",                     2.0, False),
-    ("rule_of_law",                   2.0, False),
-    ("ratified_unesco_2005",          0.5, False),
-    ("has_culture_ministry",          0.5, False),
-    ("n_public_icc_programs_score",   1.5, False),
+    ("rule_of_law",              2.0, False),  # WB WGI
+    ("government_effectiveness", 1.5, False),  # WB WGI
+    ("cpi_score",                2.0, False),  # TI 2024
+    ("wipo_ip_score",            1.5, False),  # WIPO GII sub-pillar
+    ("ratified_unesco_2005",     0.5, False),  # curated
     ("has_collective_management_society", 1.0, False),
-    ("business_start_days",           1.0, True),  # inverse: fewer days = better
 ]
-X_GOV_DIVISOR = 10.5
+X_GOV_DIVISOR = 8.5
 
 X_MKT_FIELDS = [
-    ("creative_goods_exports",       2.0, False),
-    ("creative_services_exports",    2.0, False),
-    ("gdp_growth_5yr_avg",           1.5, False),
-    ("wipo_gii_score",               1.0, False),
-    ("tourist_arrivals",             1.0, False),
-    ("n_international_festivals",    1.0, False),
-    ("domestic_market_estimate",     1.5, False),
+    ("creative_goods_exports",     2.0, False),  # UNCTAD real
+    ("creative_services_exports",  2.5, False),  # UNCTAD real
+    ("wipo_gii_score",             1.5, False),  # WIPO 2024
+    ("gdp_growth_5yr_avg",         1.0, False),  # WB
+    ("tourist_arrivals",           0.5, False),  # WB
+    ("domestic_market_size_log",   1.5, False),  # log10(GDP × pop adj.)
 ]
-X_MKT_DIVISOR = 10.0
+X_MKT_DIVISOR = 9.0
 
 
-def _weighted_dim(norm_fields: dict, specs: list, divisor: float, iso3: str) -> float:
-    total = 0.0
-    used  = 0.0
+def _weighted_dim(norm, specs, divisor, iso):
+    total, used = 0.0, 0.0
     for field, w, inverse in specs:
-        v = norm_fields.get(field, {}).get(iso3)
-        if v is None:
-            continue
+        v = norm.get(field, {}).get(iso)
+        if v is None: continue
         total += v * w
         used  += w
-    if used == 0:
-        return 0.0
+    if used == 0: return 0.0
     return min(1.0, total / divisor)
 
 
-def compute_derived_fields(raw: dict) -> dict:
-    """Compute derived fields like domestic_market_estimate."""
+def compute_derived(raw):
+    """Derive log-scaled domestic market size from GDP × pop (transparent proxy)."""
     for iso, vals in raw.items():
-        gdp_pc  = vals.get("gdp_per_capita")
-        pop     = vals.get("population")
-        if gdp_pc is not None and pop is not None:
-            vals["domestic_market_estimate"] = gdp_pc * pop * 0.02
+        gdp = vals.get("gdp_per_capita", {}).get("value") if isinstance(vals.get("gdp_per_capita"), dict) else vals.get("gdp_per_capita")
+        pop = vals.get("population", {}).get("value") if isinstance(vals.get("population"), dict) else vals.get("population")
+        if gdp and pop and gdp > 0 and pop > 0:
+            total_economy = gdp * pop  # USD total
+            # Use log10 to compress range (e.g. South Africa $400B vs Comoros $1B)
+            vals["domestic_market_size_log"] = {
+                "value": math.log10(total_economy),
+                "year": "computed",
+                "source": "Computed from WB GDP/cap × population",
+                "source_url": "",
+                "indicator_code": "log10(gdp_per_capita × population)",
+                "is_estimate": True,
+                "method": "Mathematical derivation",
+            }
         else:
-            vals["domestic_market_estimate"] = None
+            vals["domestic_market_size_log"] = {"value": None}
     return raw
 
 
-def compute_all(raw: dict, fc_opp_counts: dict) -> tuple:
-    """
-    Args:
-      raw           : {iso3: {field: value}}
-      fc_opp_counts : {iso3: int} — opportunities in FC database per country
-    Returns:
-      (dimensions, flags)
-        dimensions : {iso3: {x_fin, x_dig, x_ai, x_gov, x_mkt, R, resilience_score, rank}}
-        flags      : {iso3: {field: 'exact'|'imputed'|...}}
-    """
-    raw = compute_derived_fields(raw)
+def _get_val(raw_cell):
+    """Extract numeric value whether cell is dict or scalar."""
+    if isinstance(raw_cell, dict):
+        return raw_cell.get("value")
+    return raw_cell
 
-    # Inject FC opportunities count
-    for iso in raw:
-        raw[iso]["fc_opportunities_count"] = fc_opp_counts.get(iso, 0)
 
-    # Collect all unique fields used
+def compute_all(raw):
+    """Main compute. Note: no longer takes fc_opp_counts (removed)."""
+    raw = compute_derived(raw)
+
+    # Flatten to scalar values for normalization+imputation
+    flat = {}
+    for iso, vals in raw.items():
+        flat[iso] = {}
+        for k, v in vals.items():
+            flat[iso][k] = _get_val(v)
+
+    # All fields used
     all_fields = set()
     for specs in (X_FIN_FIELDS, X_DIG_FIELDS, X_AI_FIELDS, X_GOV_FIELDS, X_MKT_FIELDS):
-        for field, _, _ in specs:
-            all_fields.add(field)
+        for f, _, _ in specs:
+            all_fields.add(f)
 
-    # 1. Impute missing values per field, then normalize
+    # Impute then normalize
     norm_fields = {}
     flags = {iso: {} for iso in raw}
     for field in all_fields:
-        imputed, fld_flags = impute(raw, field)
+        imputed, fld_flags = impute(flat, field)
         for iso, fl in fld_flags.items():
             flags[iso][field] = fl
-        # Update raw with imputed for record
         for iso, v in imputed.items():
-            raw[iso][field] = v
-        # Normalize
+            flat[iso][field] = v
         vals = [imputed.get(iso) for iso in imputed]
         norm = {iso: min_max_normalize(vals, imputed.get(iso)) for iso in imputed}
         norm_fields[field] = norm
 
-    # 2. Compute dimensions
+    # Compute dimensions
     dims = {}
     for iso in raw:
         x_fin = _weighted_dim(norm_fields, X_FIN_FIELDS, X_FIN_DIVISOR, iso)
@@ -131,43 +137,41 @@ def compute_all(raw: dict, fc_opp_counts: dict) -> tuple:
         x_gov = _weighted_dim(norm_fields, X_GOV_FIELDS, X_GOV_DIVISOR, iso)
         x_mkt = _weighted_dim(norm_fields, X_MKT_FIELDS, X_MKT_DIVISOR, iso)
 
-        # Avoid 0^alpha = 0 totally killing the product: floor at tiny epsilon
-        eps = 1e-4
+        eps = 1e-3
         f = max(x_fin, eps); d = max(x_dig, eps)
-        a = max(x_ai,  eps); g = max(x_gov, eps); m = max(x_mkt, eps)
-
-        try:
-            R = (f ** ALPHA) * (d ** BETA) * ((a * g) ** GAMMA) * (m ** DELTA)
-        except Exception:
-            R = None
+        a = max(x_ai, eps);  g = max(x_gov, eps); m = max(x_mkt, eps)
+        R = (f ** ALPHA) * (d ** BETA) * ((a * g) ** GAMMA) * (m ** DELTA)
 
         dims[iso] = {
-            "x_fin": round(x_fin, 4),
-            "x_dig": round(x_dig, 4),
-            "x_ai":  round(x_ai, 4),
-            "x_gov": round(x_gov, 4),
+            "x_fin": round(x_fin, 4), "x_dig": round(x_dig, 4),
+            "x_ai":  round(x_ai, 4),  "x_gov": round(x_gov, 4),
             "x_mkt": round(x_mkt, 4),
-            "R":     round(R, 4) if R else None,
-            "fragility": round(1.0/R, 4) if R and R > 0 else None,
+            "R":     round(R, 4),
+            "fragility": round(1/R, 4) if R > 0 else None,
         }
 
-    # 3. Normalize R to 0..100 for resilience score
-    rs = [dims[i]["R"] for i in dims if dims[i]["R"] is not None]
-    for iso in dims:
-        R = dims[iso]["R"]
-        if R is not None and rs:
-            n = min_max_normalize(rs, R)
-            dims[iso]["resilience_score"] = round((n or 0) * 100, 2)
-        else:
-            dims[iso]["resilience_score"] = None
+    # Normalize R to 0-100
+    rs = [d["R"] for d in dims.values() if d["R"] is not None]
+    for iso, d in dims.items():
+        n = min_max_normalize(rs, d["R"]) if d["R"] is not None else None
+        d["resilience_score"] = round((n or 0) * 100, 2)
 
-    # 4. Rank by resilience_score (descending)
-    sorted_iso = sorted(
-        dims.keys(),
-        key=lambda i: dims[i]["resilience_score"] or -1,
-        reverse=True,
-    )
+    # Rank
+    sorted_iso = sorted(dims.keys(), key=lambda i: dims[i]["resilience_score"] or -1, reverse=True)
     for rank, iso in enumerate(sorted_iso, start=1):
         dims[iso]["rank_africa"] = rank
 
-    return dims, flags
+    # Update raw with imputed values for output
+    for iso in raw:
+        for field in all_fields:
+            if field not in raw[iso] or not isinstance(raw[iso].get(field), dict):
+                raw[iso][field] = {
+                    "value": flat[iso].get(field),
+                    "year": None,
+                    "source": "Curated / Imputed",
+                    "source_url": "",
+                    "is_estimate": True,
+                    "method": flags[iso].get(field, "unknown"),
+                }
+
+    return dims, flags, raw, norm_fields
