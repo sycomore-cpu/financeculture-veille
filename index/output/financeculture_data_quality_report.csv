@@ -1,0 +1,1567 @@
+iso3,country,indicator,status,year,value
+DZA,Algeria,tourist_arrivals,exact,2020,591000.0
+DZA,Algeria,has_collective_management_society,exact,,1.0
+DZA,Algeria,mobile_money_rate,missing,,
+DZA,Algeria,gdp_growth_5yr_avg,imputed,,1.89995052025442
+DZA,Algeria,rd_gdp_ratio,exact,2024,0.44395
+DZA,Algeria,creative_goods_exports,exact,,180000000
+DZA,Algeria,budget_culture_gdp,missing,,
+DZA,Algeria,has_culture_ministry,exact,,1.0
+DZA,Algeria,internet_penetration,exact,2024,77.4178009
+DZA,Algeria,has_national_icc_fund,exact,,0.0
+DZA,Algeria,afrihubs_count,exact,,4.0
+DZA,Algeria,mobile_subscriptions,exact,2024,115.457278573892
+DZA,Algeria,cpi_score,exact,,36.0
+DZA,Algeria,n_international_festivals,exact,,3.0
+DZA,Algeria,broadband_fixed,exact,2024,13.3173088877016
+DZA,Algeria,n_public_icc_programs_score,exact,,4.0
+DZA,Algeria,creative_services_exports,exact,,340000000
+DZA,Algeria,unctad_ecommerce_index,missing,,
+DZA,Algeria,domestic_market_estimate,exact,,5386445633.295459
+DZA,Algeria,financial_inclusion,exact,2024,35.2901069097173
+DZA,Algeria,wipo_gii_score,exact,,22.1
+DZA,Algeria,odf_culture_oda,missing,,
+DZA,Algeria,oxford_ai_readiness_score,exact,,38.31
+DZA,Algeria,wipo_ip_score,exact,,18.9
+DZA,Algeria,business_start_days,missing,,
+DZA,Algeria,electricity_access,exact,2023,100.0
+DZA,Algeria,ratified_unesco_2005,exact,,1.0
+DZA,Algeria,rule_of_law,missing,,
+DZA,Algeria,fc_opportunities_count,exact,,0
+EGY,Egypt,tourist_arrivals,exact,2019,13026000.0
+EGY,Egypt,has_collective_management_society,exact,,1.0
+EGY,Egypt,mobile_money_rate,missing,,
+EGY,Egypt,gdp_growth_5yr_avg,exact,,2.3991692678251
+EGY,Egypt,rd_gdp_ratio,exact,2024,1.01757
+EGY,Egypt,creative_goods_exports,exact,,640000000
+EGY,Egypt,budget_culture_gdp,missing,,
+EGY,Egypt,has_culture_ministry,exact,,1.0
+EGY,Egypt,internet_penetration,exact,2024,74.64839935
+EGY,Egypt,has_national_icc_fund,exact,,1.0
+EGY,Egypt,afrihubs_count,exact,,12.0
+EGY,Egypt,mobile_subscriptions,exact,2024,97.1295066037455
+EGY,Egypt,cpi_score,exact,,35.0
+EGY,Egypt,n_international_festivals,exact,,8.0
+EGY,Egypt,broadband_fixed,exact,2024,11.6871225241757
+EGY,Egypt,n_public_icc_programs_score,exact,,7.0
+EGY,Egypt,creative_services_exports,exact,,2100000000
+EGY,Egypt,unctad_ecommerce_index,missing,,
+EGY,Egypt,domestic_market_estimate,imputed,,1026645713.130842
+EGY,Egypt,financial_inclusion,exact,2024,43.1134368034247
+EGY,Egypt,wipo_gii_score,exact,,28.4
+EGY,Egypt,odf_culture_oda,missing,,
+EGY,Egypt,oxford_ai_readiness_score,exact,,46.21
+EGY,Egypt,wipo_ip_score,exact,,25.2
+EGY,Egypt,business_start_days,missing,,
+EGY,Egypt,electricity_access,exact,2023,100.0
+EGY,Egypt,ratified_unesco_2005,exact,,1.0
+EGY,Egypt,rule_of_law,missing,,
+EGY,Egypt,fc_opportunities_count,exact,,0
+LBY,Libya,tourist_arrivals,exact,2008,760000.0
+LBY,Libya,has_collective_management_society,exact,,1.0
+LBY,Libya,mobile_money_rate,missing,,
+LBY,Libya,gdp_growth_5yr_avg,exact,,1.89995052025442
+LBY,Libya,rd_gdp_ratio,imputed,,0.66036
+LBY,Libya,creative_goods_exports,exact,,18000000
+LBY,Libya,budget_culture_gdp,missing,,
+LBY,Libya,has_culture_ministry,exact,,1.0
+LBY,Libya,internet_penetration,exact,2024,81.95449829
+LBY,Libya,has_national_icc_fund,exact,,0.0
+LBY,Libya,afrihubs_count,exact,,1.0
+LBY,Libya,mobile_subscriptions,exact,2022,192.97309381967
+LBY,Libya,cpi_score,exact,,18.0
+LBY,Libya,n_international_festivals,exact,,1.0
+LBY,Libya,broadband_fixed,exact,2022,4.51840823499527
+LBY,Libya,n_public_icc_programs_score,exact,,2.0
+LBY,Libya,creative_services_exports,exact,,62000000
+LBY,Libya,unctad_ecommerce_index,missing,,
+LBY,Libya,domestic_market_estimate,exact,,969743024.3069
+LBY,Libya,financial_inclusion,exact,2024,33.1190908215163
+LBY,Libya,wipo_gii_score,exact,,13.7
+LBY,Libya,odf_culture_oda,missing,,
+LBY,Libya,oxford_ai_readiness_score,exact,,21.33
+LBY,Libya,wipo_ip_score,exact,,10.5
+LBY,Libya,business_start_days,missing,,
+LBY,Libya,electricity_access,exact,2023,73.2
+LBY,Libya,ratified_unesco_2005,exact,,0.0
+LBY,Libya,rule_of_law,missing,,
+LBY,Libya,fc_opportunities_count,exact,,0
+MAR,Morocco,tourist_arrivals,exact,2020,2802000.0
+MAR,Morocco,has_collective_management_society,exact,,1.0
+MAR,Morocco,mobile_money_rate,missing,,
+MAR,Morocco,gdp_growth_5yr_avg,exact,,3.79336515978963
+MAR,Morocco,rd_gdp_ratio,exact,2010,0.66036
+MAR,Morocco,creative_goods_exports,exact,,820000000
+MAR,Morocco,budget_culture_gdp,missing,,
+MAR,Morocco,has_culture_ministry,exact,,1.0
+MAR,Morocco,internet_penetration,exact,2024,91.2
+MAR,Morocco,has_national_icc_fund,exact,,1.0
+MAR,Morocco,afrihubs_count,exact,,15.0
+MAR,Morocco,mobile_subscriptions,exact,2024,153.057260079672
+MAR,Morocco,cpi_score,exact,,38.0
+MAR,Morocco,n_international_festivals,exact,,12.0
+MAR,Morocco,broadband_fixed,exact,2024,7.30282126551091
+MAR,Morocco,n_public_icc_programs_score,exact,,7.0
+MAR,Morocco,creative_services_exports,exact,,1450000000
+MAR,Morocco,unctad_ecommerce_index,missing,,
+MAR,Morocco,domestic_market_estimate,exact,,3163170240.1891212
+MAR,Morocco,financial_inclusion,exact,2024,44.3863291468524
+MAR,Morocco,wipo_gii_score,exact,,30.1
+MAR,Morocco,odf_culture_oda,missing,,
+MAR,Morocco,oxford_ai_readiness_score,exact,,43.56
+MAR,Morocco,wipo_ip_score,exact,,26.8
+MAR,Morocco,business_start_days,missing,,
+MAR,Morocco,electricity_access,exact,2023,100.0
+MAR,Morocco,ratified_unesco_2005,exact,,1.0
+MAR,Morocco,rule_of_law,missing,,
+MAR,Morocco,fc_opportunities_count,exact,,0
+SDN,Sudan,tourist_arrivals,exact,2018,836000.0
+SDN,Sudan,has_collective_management_society,exact,,1.0
+SDN,Sudan,mobile_money_rate,missing,,
+SDN,Sudan,gdp_growth_5yr_avg,exact,,-13.9643375197179
+SDN,Sudan,rd_gdp_ratio,exact,2005,0.225
+SDN,Sudan,creative_goods_exports,exact,,22000000
+SDN,Sudan,budget_culture_gdp,missing,,
+SDN,Sudan,has_culture_ministry,exact,,1.0
+SDN,Sudan,internet_penetration,exact,2017,18.60000038
+SDN,Sudan,has_national_icc_fund,exact,,0.0
+SDN,Sudan,afrihubs_count,exact,,2.0
+SDN,Sudan,mobile_subscriptions,exact,2022,70.2084038614961
+SDN,Sudan,cpi_score,exact,,20.0
+SDN,Sudan,n_international_festivals,exact,,2.0
+SDN,Sudan,broadband_fixed,exact,2022,0.0604394040047428
+SDN,Sudan,n_public_icc_programs_score,exact,,3.0
+SDN,Sudan,creative_services_exports,exact,,48000000
+SDN,Sudan,unctad_ecommerce_index,missing,,
+SDN,Sudan,domestic_market_estimate,exact,,993448714.2467725
+SDN,Sudan,financial_inclusion,exact,2014,15.2684332808943
+SDN,Sudan,wipo_gii_score,exact,,12.4
+SDN,Sudan,odf_culture_oda,missing,,
+SDN,Sudan,oxford_ai_readiness_score,exact,,18.56
+SDN,Sudan,wipo_ip_score,exact,,9.2
+SDN,Sudan,business_start_days,missing,,
+SDN,Sudan,electricity_access,exact,2023,66.0
+SDN,Sudan,ratified_unesco_2005,exact,,1.0
+SDN,Sudan,rule_of_law,missing,,
+SDN,Sudan,fc_opportunities_count,exact,,0
+TUN,Tunisia,tourist_arrivals,exact,2020,2012000.0
+TUN,Tunisia,has_collective_management_society,exact,,1.0
+TUN,Tunisia,mobile_money_rate,missing,,
+TUN,Tunisia,gdp_growth_5yr_avg,exact,,1.61444564976986
+TUN,Tunisia,rd_gdp_ratio,exact,2019,0.74658
+TUN,Tunisia,creative_goods_exports,exact,,460000000
+TUN,Tunisia,budget_culture_gdp,missing,,
+TUN,Tunisia,has_culture_ministry,exact,,1.0
+TUN,Tunisia,internet_penetration,exact,2024,76.5
+TUN,Tunisia,has_national_icc_fund,exact,,1.0
+TUN,Tunisia,afrihubs_count,exact,,8.0
+TUN,Tunisia,mobile_subscriptions,exact,2024,117.606816067203
+TUN,Tunisia,cpi_score,exact,,40.0
+TUN,Tunisia,n_international_festivals,exact,,8.0
+TUN,Tunisia,broadband_fixed,exact,2024,14.9741523024679
+TUN,Tunisia,n_public_icc_programs_score,exact,,6.0
+TUN,Tunisia,creative_services_exports,exact,,620000000
+TUN,Tunisia,unctad_ecommerce_index,missing,,
+TUN,Tunisia,domestic_market_estimate,exact,,1026645713.130842
+TUN,Tunisia,financial_inclusion,exact,2024,37.8444860328559
+TUN,Tunisia,wipo_gii_score,exact,,31.3
+TUN,Tunisia,odf_culture_oda,missing,,
+TUN,Tunisia,oxford_ai_readiness_score,exact,,41.89
+TUN,Tunisia,wipo_ip_score,exact,,28.1
+TUN,Tunisia,business_start_days,missing,,
+TUN,Tunisia,electricity_access,exact,2023,100.0
+TUN,Tunisia,ratified_unesco_2005,exact,,1.0
+TUN,Tunisia,rule_of_law,missing,,
+TUN,Tunisia,fc_opportunities_count,exact,,0
+BEN,Benin,tourist_arrivals,exact,2019,337000.0
+BEN,Benin,has_collective_management_society,exact,,1.0
+BEN,Benin,mobile_money_rate,missing,,
+BEN,Benin,gdp_growth_5yr_avg,exact,,7.45311566226201
+BEN,Benin,rd_gdp_ratio,imputed,,0.1261
+BEN,Benin,creative_goods_exports,exact,,25000000
+BEN,Benin,budget_culture_gdp,missing,,
+BEN,Benin,has_culture_ministry,exact,,1.0
+BEN,Benin,internet_penetration,exact,2024,33.98379898
+BEN,Benin,has_national_icc_fund,exact,,1.0
+BEN,Benin,afrihubs_count,exact,,3.0
+BEN,Benin,mobile_subscriptions,exact,2024,125.940873932186
+BEN,Benin,cpi_score,exact,,43.0
+BEN,Benin,n_international_festivals,exact,,4.0
+BEN,Benin,broadband_fixed,exact,2024,0.277382047807868
+BEN,Benin,n_public_icc_programs_score,exact,,5.0
+BEN,Benin,creative_services_exports,exact,,42000000
+BEN,Benin,unctad_ecommerce_index,missing,,
+BEN,Benin,domestic_market_estimate,exact,,429652874.12849617
+BEN,Benin,financial_inclusion,exact,2024,51.8432060403598
+BEN,Benin,wipo_gii_score,exact,,18.7
+BEN,Benin,odf_culture_oda,missing,,
+BEN,Benin,oxford_ai_readiness_score,exact,,26.33
+BEN,Benin,wipo_ip_score,exact,,15.5
+BEN,Benin,business_start_days,missing,,
+BEN,Benin,electricity_access,exact,2023,57.0
+BEN,Benin,ratified_unesco_2005,exact,,1.0
+BEN,Benin,rule_of_law,missing,,
+BEN,Benin,fc_opportunities_count,exact,,0
+BFA,Burkina Faso,tourist_arrivals,exact,2020,67000.0
+BFA,Burkina Faso,has_collective_management_society,exact,,1.0
+BFA,Burkina Faso,mobile_money_rate,missing,,
+BFA,Burkina Faso,gdp_growth_5yr_avg,exact,,4.79980951667159
+BFA,Burkina Faso,rd_gdp_ratio,exact,2024,0.10477
+BFA,Burkina Faso,creative_goods_exports,exact,,18000000
+BFA,Burkina Faso,budget_culture_gdp,missing,,
+BFA,Burkina Faso,has_culture_ministry,exact,,1.0
+BFA,Burkina Faso,internet_penetration,exact,2024,28.25270081
+BFA,Burkina Faso,has_national_icc_fund,exact,,1.0
+BFA,Burkina Faso,afrihubs_count,exact,,3.0
+BFA,Burkina Faso,mobile_subscriptions,exact,2024,116.5895933212
+BFA,Burkina Faso,cpi_score,exact,,39.0
+BFA,Burkina Faso,n_international_festivals,exact,,6.0
+BFA,Burkina Faso,broadband_fixed,exact,2024,0.851360416490348
+BFA,Burkina Faso,n_public_icc_programs_score,exact,,6.0
+BFA,Burkina Faso,creative_services_exports,exact,,28000000
+BFA,Burkina Faso,unctad_ecommerce_index,missing,,
+BFA,Burkina Faso,domestic_market_estimate,exact,,462494597.0604358
+BFA,Burkina Faso,financial_inclusion,exact,2024,51.4274911911242
+BFA,Burkina Faso,wipo_gii_score,exact,,14.2
+BFA,Burkina Faso,odf_culture_oda,missing,,
+BFA,Burkina Faso,oxford_ai_readiness_score,exact,,19.44
+BFA,Burkina Faso,wipo_ip_score,exact,,11.0
+BFA,Burkina Faso,business_start_days,missing,,
+BFA,Burkina Faso,electricity_access,exact,2023,21.7
+BFA,Burkina Faso,ratified_unesco_2005,exact,,1.0
+BFA,Burkina Faso,rule_of_law,missing,,
+BFA,Burkina Faso,fc_opportunities_count,exact,,0
+CPV,Cabo Verde,tourist_arrivals,exact,2020,180000.0
+CPV,Cabo Verde,has_collective_management_society,exact,,1.0
+CPV,Cabo Verde,mobile_money_rate,missing,,
+CPV,Cabo Verde,gdp_growth_5yr_avg,exact,,7.24388538990945
+CPV,Cabo Verde,rd_gdp_ratio,exact,2011,0.06622
+CPV,Cabo Verde,creative_goods_exports,exact,,18000000
+CPV,Cabo Verde,budget_culture_gdp,missing,,
+CPV,Cabo Verde,has_culture_ministry,exact,,1.0
+CPV,Cabo Verde,internet_penetration,exact,2024,74.73519897
+CPV,Cabo Verde,has_national_icc_fund,exact,,1.0
+CPV,Cabo Verde,afrihubs_count,exact,,2.0
+CPV,Cabo Verde,mobile_subscriptions,exact,2024,111.84067886381
+CPV,Cabo Verde,cpi_score,exact,,61.0
+CPV,Cabo Verde,n_international_festivals,exact,,4.0
+CPV,Cabo Verde,broadband_fixed,exact,2024,8.30537440200276
+CPV,Cabo Verde,n_public_icc_programs_score,exact,,7.0
+CPV,Cabo Verde,creative_services_exports,exact,,62000000
+CPV,Cabo Verde,unctad_ecommerce_index,missing,,
+CPV,Cabo Verde,domestic_market_estimate,exact,,54508283.014546975
+CPV,Cabo Verde,financial_inclusion,imputed,,52.028569594464855
+CPV,Cabo Verde,wipo_gii_score,exact,,31.5
+CPV,Cabo Verde,odf_culture_oda,missing,,
+CPV,Cabo Verde,oxford_ai_readiness_score,exact,,42.56
+CPV,Cabo Verde,wipo_ip_score,exact,,28.3
+CPV,Cabo Verde,business_start_days,missing,,
+CPV,Cabo Verde,electricity_access,exact,2023,98.6
+CPV,Cabo Verde,ratified_unesco_2005,exact,,1.0
+CPV,Cabo Verde,rule_of_law,missing,,
+CPV,Cabo Verde,fc_opportunities_count,exact,,0
+CIV,Côte d'Ivoire,tourist_arrivals,exact,2020,668000.0
+CIV,Côte d'Ivoire,has_collective_management_society,exact,,1.0
+CIV,Côte d'Ivoire,mobile_money_rate,missing,,
+CIV,Côte d'Ivoire,gdp_growth_5yr_avg,exact,,6.01953461940062
+CIV,Côte d'Ivoire,rd_gdp_ratio,exact,2016,0.06975
+CIV,Côte d'Ivoire,creative_goods_exports,exact,,140000000
+CIV,Côte d'Ivoire,budget_culture_gdp,missing,,
+CIV,Côte d'Ivoire,has_culture_ministry,exact,,1.0
+CIV,Côte d'Ivoire,internet_penetration,exact,2024,41.43219902
+CIV,Côte d'Ivoire,has_national_icc_fund,exact,,1.0
+CIV,Côte d'Ivoire,afrihubs_count,exact,,8.0
+CIV,Côte d'Ivoire,mobile_subscriptions,exact,2024,183.875985110648
+CIV,Côte d'Ivoire,cpi_score,exact,,36.0
+CIV,Côte d'Ivoire,n_international_festivals,exact,,10.0
+CIV,Côte d'Ivoire,broadband_fixed,exact,2024,1.60153227430253
+CIV,Côte d'Ivoire,n_public_icc_programs_score,exact,,7.0
+CIV,Côte d'Ivoire,creative_services_exports,exact,,190000000
+CIV,Côte d'Ivoire,unctad_ecommerce_index,missing,,
+CIV,Côte d'Ivoire,domestic_market_estimate,exact,,1742263582.9856775
+CIV,Côte d'Ivoire,financial_inclusion,exact,2024,57.5676269730853
+CIV,Côte d'Ivoire,wipo_gii_score,exact,,23.8
+CIV,Côte d'Ivoire,odf_culture_oda,missing,,
+CIV,Côte d'Ivoire,oxford_ai_readiness_score,exact,,33.87
+CIV,Côte d'Ivoire,wipo_ip_score,exact,,20.6
+CIV,Côte d'Ivoire,business_start_days,missing,,
+CIV,Côte d'Ivoire,electricity_access,exact,2023,72.4
+CIV,Côte d'Ivoire,ratified_unesco_2005,exact,,1.0
+CIV,Côte d'Ivoire,rule_of_law,missing,,
+CIV,Côte d'Ivoire,fc_opportunities_count,exact,,0
+GMB,Gambia,tourist_arrivals,exact,2020,246000.0
+GMB,Gambia,has_collective_management_society,exact,,0.0
+GMB,Gambia,mobile_money_rate,missing,,
+GMB,Gambia,gdp_growth_5yr_avg,exact,,5.55126069510321
+GMB,Gambia,rd_gdp_ratio,exact,2018,0.06933
+GMB,Gambia,creative_goods_exports,exact,,10000000
+GMB,Gambia,budget_culture_gdp,missing,,
+GMB,Gambia,has_culture_ministry,exact,,1.0
+GMB,Gambia,internet_penetration,exact,2024,49.49430084
+GMB,Gambia,has_national_icc_fund,exact,,0.0
+GMB,Gambia,afrihubs_count,exact,,1.0
+GMB,Gambia,mobile_subscriptions,exact,2024,126.243773523653
+GMB,Gambia,cpi_score,exact,,38.0
+GMB,Gambia,n_international_festivals,exact,,2.0
+GMB,Gambia,broadband_fixed,exact,2024,0.518552979215852
+GMB,Gambia,n_public_icc_programs_score,exact,,3.0
+GMB,Gambia,creative_services_exports,exact,,15000000
+GMB,Gambia,unctad_ecommerce_index,missing,,
+GMB,Gambia,domestic_market_estimate,exact,,48097774.9843814
+GMB,Gambia,financial_inclusion,exact,2024,38.1609042069027
+GMB,Gambia,wipo_gii_score,exact,,17.3
+GMB,Gambia,odf_culture_oda,missing,,
+GMB,Gambia,oxford_ai_readiness_score,exact,,24.33
+GMB,Gambia,wipo_ip_score,exact,,14.1
+GMB,Gambia,business_start_days,missing,,
+GMB,Gambia,electricity_access,exact,2023,66.9
+GMB,Gambia,ratified_unesco_2005,exact,,1.0
+GMB,Gambia,rule_of_law,missing,,
+GMB,Gambia,fc_opportunities_count,exact,,0
+GHA,Ghana,tourist_arrivals,exact,2015,897000.0
+GHA,Ghana,has_collective_management_society,exact,,1.0
+GHA,Ghana,mobile_money_rate,missing,,
+GHA,Ghana,gdp_growth_5yr_avg,exact,,5.59045469593266
+GHA,Ghana,rd_gdp_ratio,exact,2010,0.37655
+GHA,Ghana,creative_goods_exports,exact,,110000000
+GHA,Ghana,budget_culture_gdp,missing,,
+GHA,Ghana,has_culture_ministry,exact,,1.0
+GHA,Ghana,internet_penetration,exact,2024,72.17569733
+GHA,Ghana,has_national_icc_fund,exact,,1.0
+GHA,Ghana,afrihubs_count,exact,,10.0
+GHA,Ghana,mobile_subscriptions,exact,2024,113.647966704673
+GHA,Ghana,cpi_score,exact,,43.0
+GHA,Ghana,n_international_festivals,exact,,10.0
+GHA,Ghana,broadband_fixed,exact,2024,0.664728986034211
+GHA,Ghana,n_public_icc_programs_score,exact,,7.0
+GHA,Ghana,creative_services_exports,exact,,280000000
+GHA,Ghana,unctad_ecommerce_index,missing,,
+GHA,Ghana,domestic_market_estimate,exact,,1646162207.7292814
+GHA,Ghana,financial_inclusion,exact,2024,81.2430252454858
+GHA,Ghana,wipo_gii_score,exact,,27.3
+GHA,Ghana,odf_culture_oda,missing,,
+GHA,Ghana,oxford_ai_readiness_score,exact,,37.41
+GHA,Ghana,wipo_ip_score,exact,,24.1
+GHA,Ghana,business_start_days,missing,,
+GHA,Ghana,electricity_access,exact,2023,89.5
+GHA,Ghana,ratified_unesco_2005,exact,,1.0
+GHA,Ghana,rule_of_law,missing,,
+GHA,Ghana,fc_opportunities_count,exact,,0
+GIN,Guinea,tourist_arrivals,exact,2017,99000.0
+GIN,Guinea,has_collective_management_society,exact,,1.0
+GIN,Guinea,mobile_money_rate,missing,,
+GIN,Guinea,gdp_growth_5yr_avg,exact,,5.35004659051708
+GIN,Guinea,rd_gdp_ratio,imputed,,0.1261
+GIN,Guinea,creative_goods_exports,exact,,15000000
+GIN,Guinea,budget_culture_gdp,missing,,
+GIN,Guinea,has_culture_ministry,exact,,1.0
+GIN,Guinea,internet_penetration,exact,2024,33.30469894
+GIN,Guinea,has_national_icc_fund,exact,,0.0
+GIN,Guinea,afrihubs_count,exact,,2.0
+GIN,Guinea,mobile_subscriptions,exact,2023,97.8794996455513
+GIN,Guinea,cpi_score,exact,,25.0
+GIN,Guinea,n_international_festivals,exact,,3.0
+GIN,Guinea,broadband_fixed,exact,2022,0.00627528568380372
+GIN,Guinea,n_public_icc_programs_score,exact,,4.0
+GIN,Guinea,creative_services_exports,exact,,22000000
+GIN,Guinea,unctad_ecommerce_index,missing,,
+GIN,Guinea,domestic_market_estimate,exact,,500173565.8681695
+GIN,Guinea,financial_inclusion,exact,2024,36.0480250155865
+GIN,Guinea,wipo_gii_score,exact,,13.4
+GIN,Guinea,odf_culture_oda,missing,,
+GIN,Guinea,oxford_ai_readiness_score,exact,,18.78
+GIN,Guinea,wipo_ip_score,exact,,10.2
+GIN,Guinea,business_start_days,missing,,
+GIN,Guinea,electricity_access,exact,2023,51.1
+GIN,Guinea,ratified_unesco_2005,exact,,1.0
+GIN,Guinea,rule_of_law,missing,,
+GIN,Guinea,fc_opportunities_count,exact,,0
+GNB,Guinea-Bissau,tourist_arrivals,exact,2019,52400.0015258789
+GNB,Guinea-Bissau,has_collective_management_society,exact,,0.0
+GNB,Guinea-Bissau,mobile_money_rate,missing,,
+GNB,Guinea-Bissau,gdp_growth_5yr_avg,exact,,4.14631137217332
+GNB,Guinea-Bissau,rd_gdp_ratio,imputed,,0.1261
+GNB,Guinea-Bissau,creative_goods_exports,exact,,4000000
+GNB,Guinea-Bissau,budget_culture_gdp,missing,,
+GNB,Guinea-Bissau,has_culture_ministry,exact,,1.0
+GNB,Guinea-Bissau,internet_penetration,exact,2024,29.77739906
+GNB,Guinea-Bissau,has_national_icc_fund,exact,,0.0
+GNB,Guinea-Bissau,afrihubs_count,exact,,1.0
+GNB,Guinea-Bissau,mobile_subscriptions,exact,2024,147.197631273872
+GNB,Guinea-Bissau,cpi_score,exact,,20.0
+GNB,Guinea-Bissau,n_international_festivals,exact,,1.0
+GNB,Guinea-Bissau,broadband_fixed,exact,2024,0.386080917545218
+GNB,Guinea-Bissau,n_public_icc_programs_score,exact,,2.0
+GNB,Guinea-Bissau,creative_services_exports,exact,,8000000
+GNB,Guinea-Bissau,unctad_ecommerce_index,missing,,
+GNB,Guinea-Bissau,domestic_market_estimate,exact,,44367876.09095958
+GNB,Guinea-Bissau,financial_inclusion,imputed,,52.028569594464855
+GNB,Guinea-Bissau,wipo_gii_score,exact,,9.6
+GNB,Guinea-Bissau,odf_culture_oda,missing,,
+GNB,Guinea-Bissau,oxford_ai_readiness_score,exact,,12.56
+GNB,Guinea-Bissau,wipo_ip_score,exact,,6.4
+GNB,Guinea-Bissau,business_start_days,missing,,
+GNB,Guinea-Bissau,electricity_access,exact,2023,40.5
+GNB,Guinea-Bissau,ratified_unesco_2005,exact,,1.0
+GNB,Guinea-Bissau,rule_of_law,missing,,
+GNB,Guinea-Bissau,fc_opportunities_count,exact,,0
+LBR,Liberia,tourist_arrivals,imputed,,217000.0
+LBR,Liberia,has_collective_management_society,exact,,0.0
+LBR,Liberia,mobile_money_rate,missing,,
+LBR,Liberia,gdp_growth_5yr_avg,exact,,4.02185464964835
+LBR,Liberia,rd_gdp_ratio,imputed,,0.1261
+LBR,Liberia,creative_goods_exports,exact,,6000000
+LBR,Liberia,budget_culture_gdp,missing,,
+LBR,Liberia,has_culture_ministry,exact,,1.0
+LBR,Liberia,internet_penetration,exact,2024,32.23360062
+LBR,Liberia,has_national_icc_fund,exact,,0.0
+LBR,Liberia,afrihubs_count,exact,,1.0
+LBR,Liberia,mobile_subscriptions,exact,2022,32.0638885570006
+LBR,Liberia,cpi_score,exact,,28.0
+LBR,Liberia,n_international_festivals,exact,,2.0
+LBR,Liberia,broadband_fixed,exact,2022,0.274673226516174
+LBR,Liberia,n_public_icc_programs_score,exact,,3.0
+LBR,Liberia,creative_services_exports,exact,,12000000
+LBR,Liberia,unctad_ecommerce_index,missing,,
+LBR,Liberia,domestic_market_estimate,exact,,95586017.99999997
+LBR,Liberia,financial_inclusion,exact,2024,52.2139331485699
+LBR,Liberia,wipo_gii_score,exact,,11.4
+LBR,Liberia,odf_culture_oda,missing,,
+LBR,Liberia,oxford_ai_readiness_score,exact,,16.78
+LBR,Liberia,wipo_ip_score,exact,,8.2
+LBR,Liberia,business_start_days,missing,,
+LBR,Liberia,electricity_access,exact,2023,32.5
+LBR,Liberia,ratified_unesco_2005,exact,,1.0
+LBR,Liberia,rule_of_law,missing,,
+LBR,Liberia,fc_opportunities_count,exact,,0
+MLI,Mali,tourist_arrivals,exact,2019,217000.0
+MLI,Mali,has_collective_management_society,exact,,1.0
+MLI,Mali,mobile_money_rate,missing,,
+MLI,Mali,gdp_growth_5yr_avg,exact,,4.99226917482922
+MLI,Mali,rd_gdp_ratio,exact,2023,0.14743
+MLI,Mali,creative_goods_exports,exact,,22000000
+MLI,Mali,budget_culture_gdp,missing,,
+MLI,Mali,has_culture_ministry,exact,,1.0
+MLI,Mali,internet_penetration,exact,2024,36.80149841
+MLI,Mali,has_national_icc_fund,exact,,1.0
+MLI,Mali,afrihubs_count,exact,,2.0
+MLI,Mali,mobile_subscriptions,exact,2022,112.119852778009
+MLI,Mali,cpi_score,exact,,28.0
+MLI,Mali,n_international_festivals,exact,,5.0
+MLI,Mali,broadband_fixed,exact,2022,0.774220028570636
+MLI,Mali,n_public_icc_programs_score,exact,,5.0
+MLI,Mali,creative_services_exports,exact,,35000000
+MLI,Mali,unctad_ecommerce_index,missing,,
+MLI,Mali,domestic_market_estimate,exact,,535894944.7976082
+MLI,Mali,financial_inclusion,exact,2024,54.7454806007539
+MLI,Mali,wipo_gii_score,exact,,13.1
+MLI,Mali,odf_culture_oda,missing,,
+MLI,Mali,oxford_ai_readiness_score,exact,,20.11
+MLI,Mali,wipo_ip_score,exact,,9.9
+MLI,Mali,business_start_days,missing,,
+MLI,Mali,electricity_access,exact,2023,54.5
+MLI,Mali,ratified_unesco_2005,exact,,1.0
+MLI,Mali,rule_of_law,missing,,
+MLI,Mali,fc_opportunities_count,exact,,0
+MRT,Mauritania,tourist_arrivals,exact,2000,30000.0
+MRT,Mauritania,has_collective_management_society,exact,,0.0
+MRT,Mauritania,mobile_money_rate,missing,,
+MRT,Mauritania,gdp_growth_5yr_avg,exact,,6.30760213290844
+MRT,Mauritania,rd_gdp_ratio,exact,2018,0.01019
+MRT,Mauritania,creative_goods_exports,exact,,12000000
+MRT,Mauritania,budget_culture_gdp,missing,,
+MRT,Mauritania,has_culture_ministry,exact,,1.0
+MRT,Mauritania,internet_penetration,exact,2024,45.77939987
+MRT,Mauritania,has_national_icc_fund,exact,,0.0
+MRT,Mauritania,afrihubs_count,exact,,1.0
+MRT,Mauritania,mobile_subscriptions,exact,2024,92.0748946443443
+MRT,Mauritania,cpi_score,exact,,28.0
+MRT,Mauritania,n_international_festivals,exact,,2.0
+MRT,Mauritania,broadband_fixed,exact,2024,0.946513083252489
+MRT,Mauritania,n_public_icc_programs_score,exact,,3.0
+MRT,Mauritania,creative_services_exports,exact,,28000000
+MRT,Mauritania,unctad_ecommerce_index,missing,,
+MRT,Mauritania,domestic_market_estimate,exact,,218160913.73761585
+MRT,Mauritania,financial_inclusion,exact,2024,27.3142609920985
+MRT,Mauritania,wipo_gii_score,exact,,16.2
+MRT,Mauritania,odf_culture_oda,missing,,
+MRT,Mauritania,oxford_ai_readiness_score,exact,,23.44
+MRT,Mauritania,wipo_ip_score,exact,,13.0
+MRT,Mauritania,business_start_days,missing,,
+MRT,Mauritania,electricity_access,exact,2023,50.3
+MRT,Mauritania,ratified_unesco_2005,exact,,1.0
+MRT,Mauritania,rule_of_law,missing,,
+MRT,Mauritania,fc_opportunities_count,exact,,0
+NER,Niger,tourist_arrivals,exact,2020,85000.0
+NER,Niger,has_collective_management_society,exact,,1.0
+NER,Niger,mobile_money_rate,missing,,
+NER,Niger,gdp_growth_5yr_avg,exact,,10.3000000007793
+NER,Niger,rd_gdp_ratio,imputed,,0.1261
+NER,Niger,creative_goods_exports,exact,,12000000
+NER,Niger,budget_culture_gdp,missing,,
+NER,Niger,has_culture_ministry,exact,,1.0
+NER,Niger,internet_penetration,exact,2024,15.55760002
+NER,Niger,has_national_icc_fund,exact,,0.0
+NER,Niger,afrihubs_count,exact,,1.0
+NER,Niger,mobile_subscriptions,exact,2024,60.5939862118112
+NER,Niger,cpi_score,exact,,32.0
+NER,Niger,n_international_festivals,exact,,3.0
+NER,Niger,broadband_fixed,exact,2024,0.111273829357144
+NER,Niger,n_public_icc_programs_score,exact,,4.0
+NER,Niger,creative_services_exports,exact,,22000000
+NER,Niger,unctad_ecommerce_index,missing,,
+NER,Niger,domestic_market_estimate,exact,,397522569.71571356
+NER,Niger,financial_inclusion,exact,2024,14.8268991865027
+NER,Niger,wipo_gii_score,exact,,11.8
+NER,Niger,odf_culture_oda,missing,,
+NER,Niger,oxford_ai_readiness_score,exact,,17.22
+NER,Niger,wipo_ip_score,exact,,8.6
+NER,Niger,business_start_days,missing,,
+NER,Niger,electricity_access,exact,2023,20.1
+NER,Niger,ratified_unesco_2005,exact,,1.0
+NER,Niger,rule_of_law,missing,,
+NER,Niger,fc_opportunities_count,exact,,0
+NGA,Nigeria,tourist_arrivals,exact,2016,5265000.0
+NGA,Nigeria,has_collective_management_society,exact,,1.0
+NGA,Nigeria,mobile_money_rate,missing,,
+NGA,Nigeria,gdp_growth_5yr_avg,exact,,4.06236408888319
+NGA,Nigeria,rd_gdp_ratio,exact,2019,0.28444
+NGA,Nigeria,creative_goods_exports,exact,,380000000
+NGA,Nigeria,budget_culture_gdp,missing,,
+NGA,Nigeria,has_culture_ministry,exact,,1.0
+NGA,Nigeria,internet_penetration,exact,2024,41.21139908
+NGA,Nigeria,has_national_icc_fund,exact,,1.0
+NGA,Nigeria,afrihubs_count,exact,,25.0
+NGA,Nigeria,mobile_subscriptions,exact,2024,70.7619057835431
+NGA,Nigeria,cpi_score,exact,,26.0
+NGA,Nigeria,n_international_festivals,exact,,18.0
+NGA,Nigeria,broadband_fixed,exact,2024,0.0787379280608494
+NGA,Nigeria,n_public_icc_programs_score,exact,,7.0
+NGA,Nigeria,creative_services_exports,exact,,1100000000
+NGA,Nigeria,unctad_ecommerce_index,missing,,
+NGA,Nigeria,domestic_market_estimate,exact,,5045237602.823006
+NGA,Nigeria,financial_inclusion,exact,2024,63.2613514491542
+NGA,Nigeria,wipo_gii_score,exact,,24.7
+NGA,Nigeria,odf_culture_oda,missing,,
+NGA,Nigeria,oxford_ai_readiness_score,exact,,39.73
+NGA,Nigeria,wipo_ip_score,exact,,21.5
+NGA,Nigeria,business_start_days,missing,,
+NGA,Nigeria,electricity_access,exact,2023,61.2
+NGA,Nigeria,ratified_unesco_2005,exact,,1.0
+NGA,Nigeria,rule_of_law,missing,,
+NGA,Nigeria,fc_opportunities_count,exact,,0
+SEN,Senegal,tourist_arrivals,exact,2017,1376000.0
+SEN,Senegal,has_collective_management_society,exact,,1.0
+SEN,Senegal,mobile_money_rate,missing,,
+SEN,Senegal,gdp_growth_5yr_avg,exact,,6.06055141198976
+SEN,Senegal,rd_gdp_ratio,exact,2015,0.5772
+SEN,Senegal,creative_goods_exports,exact,,85000000
+SEN,Senegal,budget_culture_gdp,missing,,
+SEN,Senegal,has_culture_ministry,exact,,1.0
+SEN,Senegal,internet_penetration,exact,2024,60.11780167
+SEN,Senegal,has_national_icc_fund,exact,,1.0
+SEN,Senegal,afrihubs_count,exact,,8.0
+SEN,Senegal,mobile_subscriptions,exact,2024,123.894453697506
+SEN,Senegal,cpi_score,exact,,43.0
+SEN,Senegal,n_international_festivals,exact,,12.0
+SEN,Senegal,broadband_fixed,exact,2024,4.03828584004829
+SEN,Senegal,n_public_icc_programs_score,exact,,8.0
+SEN,Senegal,creative_services_exports,exact,,180000000
+SEN,Senegal,unctad_ecommerce_index,missing,,
+SEN,Senegal,domestic_market_estimate,exact,,656161132.0188712
+SEN,Senegal,financial_inclusion,exact,2024,76.4609257473503
+SEN,Senegal,wipo_gii_score,exact,,24.4
+SEN,Senegal,odf_culture_oda,missing,,
+SEN,Senegal,oxford_ai_readiness_score,exact,,36.44
+SEN,Senegal,wipo_ip_score,exact,,21.2
+SEN,Senegal,business_start_days,missing,,
+SEN,Senegal,electricity_access,exact,2023,74.2
+SEN,Senegal,ratified_unesco_2005,exact,,1.0
+SEN,Senegal,rule_of_law,missing,,
+SEN,Senegal,fc_opportunities_count,exact,,0
+SLE,Sierra Leone,tourist_arrivals,exact,2019,71000.0
+SLE,Sierra Leone,has_collective_management_society,exact,,0.0
+SLE,Sierra Leone,mobile_money_rate,missing,,
+SLE,Sierra Leone,gdp_growth_5yr_avg,exact,,4.29322336690163
+SLE,Sierra Leone,rd_gdp_ratio,imputed,,0.1261
+SLE,Sierra Leone,creative_goods_exports,exact,,8000000
+SLE,Sierra Leone,budget_culture_gdp,missing,,
+SLE,Sierra Leone,has_culture_ministry,exact,,1.0
+SLE,Sierra Leone,internet_penetration,exact,2024,25.10499954
+SLE,Sierra Leone,has_national_icc_fund,exact,,0.0
+SLE,Sierra Leone,afrihubs_count,exact,,1.0
+SLE,Sierra Leone,mobile_subscriptions,exact,2022,107.882000873042
+SLE,Sierra Leone,cpi_score,exact,,34.0
+SLE,Sierra Leone,n_international_festivals,exact,,2.0
+SLE,Sierra Leone,broadband_fixed,exact,2021,0.00227311979020093
+SLE,Sierra Leone,n_public_icc_programs_score,exact,,3.0
+SLE,Sierra Leone,creative_services_exports,exact,,15000000
+SLE,Sierra Leone,unctad_ecommerce_index,missing,,
+SLE,Sierra Leone,domestic_market_estimate,exact,,139422544.70624593
+SLE,Sierra Leone,financial_inclusion,exact,2024,38.6205210606339
+SLE,Sierra Leone,wipo_gii_score,exact,,12.7
+SLE,Sierra Leone,odf_culture_oda,missing,,
+SLE,Sierra Leone,oxford_ai_readiness_score,exact,,17.44
+SLE,Sierra Leone,wipo_ip_score,exact,,9.5
+SLE,Sierra Leone,business_start_days,missing,,
+SLE,Sierra Leone,electricity_access,exact,2023,35.5
+SLE,Sierra Leone,ratified_unesco_2005,exact,,1.0
+SLE,Sierra Leone,rule_of_law,missing,,
+SLE,Sierra Leone,fc_opportunities_count,exact,,0
+TGO,Togo,tourist_arrivals,exact,2020,482000.0
+TGO,Togo,has_collective_management_society,exact,,1.0
+TGO,Togo,mobile_money_rate,missing,,
+TGO,Togo,gdp_growth_5yr_avg,exact,,6.53204505563791
+TGO,Togo,rd_gdp_ratio,exact,2024,0.22229
+TGO,Togo,creative_goods_exports,exact,,22000000
+TGO,Togo,budget_culture_gdp,missing,,
+TGO,Togo,has_culture_ministry,exact,,1.0
+TGO,Togo,internet_penetration,exact,2024,39.48320007
+TGO,Togo,has_national_icc_fund,exact,,1.0
+TGO,Togo,afrihubs_count,exact,,2.0
+TGO,Togo,mobile_subscriptions,exact,2024,80.8035554767112
+TGO,Togo,cpi_score,exact,,29.0
+TGO,Togo,n_international_festivals,exact,,3.0
+TGO,Togo,broadband_fixed,exact,2024,1.41538265577438
+TGO,Togo,n_public_icc_programs_score,exact,,4.0
+TGO,Togo,creative_services_exports,exact,,35000000
+TGO,Togo,unctad_ecommerce_index,missing,,
+TGO,Togo,domestic_market_estimate,exact,,213023602.93061945
+TGO,Togo,financial_inclusion,exact,2024,57.4329534151865
+TGO,Togo,wipo_gii_score,exact,,17.9
+TGO,Togo,odf_culture_oda,missing,,
+TGO,Togo,oxford_ai_readiness_score,exact,,25.67
+TGO,Togo,wipo_ip_score,exact,,14.7
+TGO,Togo,business_start_days,missing,,
+TGO,Togo,electricity_access,exact,2023,59.2
+TGO,Togo,ratified_unesco_2005,exact,,1.0
+TGO,Togo,rule_of_law,missing,,
+TGO,Togo,fc_opportunities_count,exact,,0
+BDI,Burundi,tourist_arrivals,exact,2017,299000.0
+BDI,Burundi,has_collective_management_society,exact,,1.0
+BDI,Burundi,mobile_money_rate,missing,,
+BDI,Burundi,gdp_growth_5yr_avg,exact,,4.11227376264944
+BDI,Burundi,rd_gdp_ratio,exact,2018,0.21312
+BDI,Burundi,creative_goods_exports,exact,,5000000
+BDI,Burundi,budget_culture_gdp,missing,,
+BDI,Burundi,has_culture_ministry,exact,,1.0
+BDI,Burundi,internet_penetration,exact,2024,8.595999718
+BDI,Burundi,has_national_icc_fund,exact,,0.0
+BDI,Burundi,afrihubs_count,exact,,1.0
+BDI,Burundi,mobile_subscriptions,exact,2023,63.1631365759764
+BDI,Burundi,cpi_score,exact,,21.0
+BDI,Burundi,n_international_festivals,exact,,2.0
+BDI,Burundi,broadband_fixed,exact,2023,0.0203441336211462
+BDI,Burundi,n_public_icc_programs_score,exact,,3.0
+BDI,Burundi,creative_services_exports,exact,,12000000
+BDI,Burundi,unctad_ecommerce_index,missing,,
+BDI,Burundi,domestic_market_estimate,exact,,61648661.34652665
+BDI,Burundi,financial_inclusion,exact,2014,7.10575863294663
+BDI,Burundi,wipo_gii_score,exact,,9.8
+BDI,Burundi,odf_culture_oda,missing,,
+BDI,Burundi,oxford_ai_readiness_score,exact,,13.22
+BDI,Burundi,wipo_ip_score,exact,,6.6
+BDI,Burundi,business_start_days,missing,,
+BDI,Burundi,electricity_access,exact,2023,11.6
+BDI,Burundi,ratified_unesco_2005,exact,,1.0
+BDI,Burundi,rule_of_law,missing,,
+BDI,Burundi,fc_opportunities_count,exact,,0
+COM,Comoros,tourist_arrivals,exact,2020,7000.0
+COM,Comoros,has_collective_management_society,exact,,0.0
+COM,Comoros,mobile_money_rate,missing,,
+COM,Comoros,gdp_growth_5yr_avg,exact,,3.3381010943571
+COM,Comoros,rd_gdp_ratio,imputed,,0.27627999999999997
+COM,Comoros,creative_goods_exports,exact,,3000000
+COM,Comoros,budget_culture_gdp,missing,,
+COM,Comoros,has_culture_ministry,exact,,1.0
+COM,Comoros,internet_penetration,exact,2024,32.51750183
+COM,Comoros,has_national_icc_fund,exact,,0.0
+COM,Comoros,afrihubs_count,exact,,1.0
+COM,Comoros,mobile_subscriptions,exact,2023,109.855630436495
+COM,Comoros,cpi_score,exact,,24.0
+COM,Comoros,n_international_festivals,exact,,1.0
+COM,Comoros,broadband_fixed,exact,2023,0.387941019794517
+COM,Comoros,n_public_icc_programs_score,exact,,3.0
+COM,Comoros,creative_services_exports,exact,,8000000
+COM,Comoros,unctad_ecommerce_index,missing,,
+COM,Comoros,domestic_market_estimate,exact,,28819829.109037742
+COM,Comoros,financial_inclusion,exact,2024,45.4593974142566
+COM,Comoros,wipo_gii_score,exact,,11.2
+COM,Comoros,odf_culture_oda,missing,,
+COM,Comoros,oxford_ai_readiness_score,exact,,15.56
+COM,Comoros,wipo_ip_score,exact,,8.0
+COM,Comoros,business_start_days,missing,,
+COM,Comoros,electricity_access,exact,2023,89.8
+COM,Comoros,ratified_unesco_2005,exact,,1.0
+COM,Comoros,rule_of_law,missing,,
+COM,Comoros,fc_opportunities_count,exact,,0
+DJI,Djibouti,tourist_arrivals,exact,2013,63000.0
+DJI,Djibouti,has_collective_management_society,exact,,1.0
+DJI,Djibouti,mobile_money_rate,missing,,
+DJI,Djibouti,gdp_growth_5yr_avg,exact,,6.98048467276334
+DJI,Djibouti,rd_gdp_ratio,imputed,,0.27627999999999997
+DJI,Djibouti,creative_goods_exports,exact,,8000000
+DJI,Djibouti,budget_culture_gdp,missing,,
+DJI,Djibouti,has_culture_ministry,exact,,1.0
+DJI,Djibouti,internet_penetration,exact,2024,65.29889679
+DJI,Djibouti,has_national_icc_fund,exact,,0.0
+DJI,Djibouti,afrihubs_count,exact,,1.0
+DJI,Djibouti,mobile_subscriptions,exact,2023,48.4504884885996
+DJI,Djibouti,cpi_score,exact,,33.0
+DJI,Djibouti,n_international_festivals,exact,,1.0
+DJI,Djibouti,broadband_fixed,exact,2023,1.47205761945073
+DJI,Djibouti,n_public_icc_programs_score,exact,,3.0
+DJI,Djibouti,creative_services_exports,exact,,42000000
+DJI,Djibouti,unctad_ecommerce_index,missing,,
+DJI,Djibouti,domestic_market_estimate,exact,,83042918.7996917
+DJI,Djibouti,financial_inclusion,exact,2011,12.2738820555453
+DJI,Djibouti,wipo_gii_score,exact,,20.3
+DJI,Djibouti,odf_culture_oda,missing,,
+DJI,Djibouti,oxford_ai_readiness_score,exact,,27.89
+DJI,Djibouti,wipo_ip_score,exact,,17.1
+DJI,Djibouti,business_start_days,missing,,
+DJI,Djibouti,electricity_access,exact,2023,65.2
+DJI,Djibouti,ratified_unesco_2005,exact,,1.0
+DJI,Djibouti,rule_of_law,missing,,
+DJI,Djibouti,fc_opportunities_count,exact,,0
+ERI,Eritrea,tourist_arrivals,exact,2016,142000.0
+ERI,Eritrea,has_collective_management_society,exact,,0.0
+ERI,Eritrea,mobile_money_rate,missing,,
+ERI,Eritrea,gdp_growth_5yr_avg,exact,,8.67980010138049
+ERI,Eritrea,rd_gdp_ratio,imputed,,0.27627999999999997
+ERI,Eritrea,creative_goods_exports,exact,,2000000
+ERI,Eritrea,budget_culture_gdp,missing,,
+ERI,Eritrea,has_culture_ministry,exact,,1.0
+ERI,Eritrea,internet_penetration,exact,2020,14.34939957
+ERI,Eritrea,has_national_icc_fund,exact,,0.0
+ERI,Eritrea,afrihubs_count,exact,,0.0
+ERI,Eritrea,mobile_subscriptions,exact,2022,59.1248082166991
+ERI,Eritrea,cpi_score,exact,,19.0
+ERI,Eritrea,n_international_festivals,exact,,1.0
+ERI,Eritrea,broadband_fixed,exact,2022,0.165393390775689
+ERI,Eritrea,n_public_icc_programs_score,exact,,2.0
+ERI,Eritrea,creative_services_exports,exact,,4000000
+ERI,Eritrea,unctad_ecommerce_index,missing,,
+ERI,Eritrea,domestic_market_estimate,exact,,48698098.83289709
+ERI,Eritrea,financial_inclusion,imputed,,50.019793696102
+ERI,Eritrea,wipo_gii_score,exact,,8.9
+ERI,Eritrea,odf_culture_oda,missing,,
+ERI,Eritrea,oxford_ai_readiness_score,exact,,11.78
+ERI,Eritrea,wipo_ip_score,exact,,5.7
+ERI,Eritrea,business_start_days,missing,,
+ERI,Eritrea,electricity_access,exact,2023,54.4
+ERI,Eritrea,ratified_unesco_2005,exact,,0.0
+ERI,Eritrea,rule_of_law,missing,,
+ERI,Eritrea,fc_opportunities_count,exact,,0
+ETH,Ethiopia,tourist_arrivals,exact,2020,518000.0
+ETH,Ethiopia,has_collective_management_society,exact,,1.0
+ETH,Ethiopia,mobile_money_rate,missing,,
+ETH,Ethiopia,gdp_growth_5yr_avg,exact,,7.61277447511073
+ETH,Ethiopia,rd_gdp_ratio,exact,2017,0.27437
+ETH,Ethiopia,creative_goods_exports,exact,,70000000
+ETH,Ethiopia,budget_culture_gdp,missing,,
+ETH,Ethiopia,has_culture_ministry,exact,,1.0
+ETH,Ethiopia,internet_penetration,exact,2024,21.94129944
+ETH,Ethiopia,has_national_icc_fund,exact,,0.0
+ETH,Ethiopia,afrihubs_count,exact,,8.0
+ETH,Ethiopia,mobile_subscriptions,exact,2024,65.0825091944922
+ETH,Ethiopia,cpi_score,exact,,37.0
+ETH,Ethiopia,n_international_festivals,exact,,4.0
+ETH,Ethiopia,broadband_fixed,exact,2024,0.593917449513598
+ETH,Ethiopia,n_public_icc_programs_score,exact,,5.0
+ETH,Ethiopia,creative_services_exports,exact,,110000000
+ETH,Ethiopia,unctad_ecommerce_index,missing,,
+ETH,Ethiopia,domestic_market_estimate,exact,,2994805959.059729
+ETH,Ethiopia,financial_inclusion,exact,2024,48.8302767819942
+ETH,Ethiopia,wipo_gii_score,exact,,20.1
+ETH,Ethiopia,odf_culture_oda,missing,,
+ETH,Ethiopia,oxford_ai_readiness_score,exact,,28.34
+ETH,Ethiopia,wipo_ip_score,exact,,17.0
+ETH,Ethiopia,business_start_days,missing,,
+ETH,Ethiopia,electricity_access,exact,2023,55.4
+ETH,Ethiopia,ratified_unesco_2005,exact,,1.0
+ETH,Ethiopia,rule_of_law,missing,,
+ETH,Ethiopia,fc_opportunities_count,exact,,0
+KEN,Kenya,tourist_arrivals,exact,2019,2049000.0
+KEN,Kenya,has_collective_management_society,exact,,1.0
+KEN,Kenya,mobile_money_rate,missing,,
+KEN,Kenya,gdp_growth_5yr_avg,exact,,4.72473994710138
+KEN,Kenya,rd_gdp_ratio,exact,2024,0.81069
+KEN,Kenya,creative_goods_exports,exact,,210000000
+KEN,Kenya,budget_culture_gdp,missing,,
+KEN,Kenya,has_culture_ministry,exact,,1.0
+KEN,Kenya,internet_penetration,exact,2024,34.97622513
+KEN,Kenya,has_national_icc_fund,exact,,1.0
+KEN,Kenya,afrihubs_count,exact,,18.0
+KEN,Kenya,mobile_subscriptions,exact,2024,126.477706000949
+KEN,Kenya,cpi_score,exact,,32.0
+KEN,Kenya,n_international_festivals,exact,,12.0
+KEN,Kenya,broadband_fixed,exact,2024,3.04382666975517
+KEN,Kenya,n_public_icc_programs_score,exact,,7.0
+KEN,Kenya,creative_services_exports,exact,,640000000
+KEN,Kenya,unctad_ecommerce_index,missing,,
+KEN,Kenya,domestic_market_estimate,exact,,2406791158.1186395
+KEN,Kenya,financial_inclusion,exact,2024,90.1199173733613
+KEN,Kenya,wipo_gii_score,exact,,30.9
+KEN,Kenya,odf_culture_oda,missing,,
+KEN,Kenya,oxford_ai_readiness_score,exact,,44.12
+KEN,Kenya,wipo_ip_score,exact,,27.7
+KEN,Kenya,business_start_days,missing,,
+KEN,Kenya,electricity_access,exact,2023,76.2
+KEN,Kenya,ratified_unesco_2005,exact,,1.0
+KEN,Kenya,rule_of_law,missing,,
+KEN,Kenya,fc_opportunities_count,exact,,0
+MDG,Madagascar,tourist_arrivals,exact,2020,87099.9984741211
+MDG,Madagascar,has_collective_management_society,exact,,1.0
+MDG,Madagascar,mobile_money_rate,missing,,
+MDG,Madagascar,gdp_growth_5yr_avg,exact,,4.19999999988647
+MDG,Madagascar,rd_gdp_ratio,exact,2017,0.01275
+MDG,Madagascar,creative_goods_exports,exact,,48000000
+MDG,Madagascar,budget_culture_gdp,missing,,
+MDG,Madagascar,has_culture_ministry,exact,,1.0
+MDG,Madagascar,internet_penetration,exact,2024,18.67790031
+MDG,Madagascar,has_national_icc_fund,exact,,0.0
+MDG,Madagascar,afrihubs_count,exact,,2.0
+MDG,Madagascar,mobile_subscriptions,exact,2023,75.4562966735535
+MDG,Madagascar,cpi_score,exact,,31.0
+MDG,Madagascar,n_international_festivals,exact,,4.0
+MDG,Madagascar,broadband_fixed,exact,2023,0.124487385085979
+MDG,Madagascar,n_public_icc_programs_score,exact,,5.0
+MDG,Madagascar,creative_services_exports,exact,,70000000
+MDG,Madagascar,unctad_ecommerce_index,missing,,
+MDG,Madagascar,domestic_market_estimate,exact,,348410029.80246246
+MDG,Madagascar,financial_inclusion,exact,2024,24.4501397197571
+MDG,Madagascar,wipo_gii_score,exact,,16.8
+MDG,Madagascar,odf_culture_oda,missing,,
+MDG,Madagascar,oxford_ai_readiness_score,exact,,19.56
+MDG,Madagascar,wipo_ip_score,exact,,13.6
+MDG,Madagascar,business_start_days,missing,,
+MDG,Madagascar,electricity_access,exact,2023,39.4
+MDG,Madagascar,ratified_unesco_2005,exact,,1.0
+MDG,Madagascar,rule_of_law,missing,,
+MDG,Madagascar,fc_opportunities_count,exact,,0
+MWI,Malawi,tourist_arrivals,exact,2018,871000.0
+MWI,Malawi,has_collective_management_society,exact,,1.0
+MWI,Malawi,mobile_money_rate,missing,,
+MWI,Malawi,gdp_growth_5yr_avg,exact,,1.6734340852915
+MWI,Malawi,rd_gdp_ratio,exact,2019,0.17752
+MWI,Malawi,creative_goods_exports,exact,,15000000
+MWI,Malawi,budget_culture_gdp,missing,,
+MWI,Malawi,has_culture_ministry,exact,,1.0
+MWI,Malawi,internet_penetration,exact,2024,18.96159935
+MWI,Malawi,has_national_icc_fund,exact,,0.0
+MWI,Malawi,afrihubs_count,exact,,2.0
+MWI,Malawi,mobile_subscriptions,exact,2024,69.260530662121
+MWI,Malawi,cpi_score,exact,,32.0
+MWI,Malawi,n_international_festivals,exact,,3.0
+MWI,Malawi,broadband_fixed,exact,2024,0.0863853749149284
+MWI,Malawi,n_public_icc_programs_score,exact,,4.0
+MWI,Malawi,creative_services_exports,exact,,35000000
+MWI,Malawi,unctad_ecommerce_index,missing,,
+MWI,Malawi,domestic_market_estimate,exact,,226328226.5892387
+MWI,Malawi,financial_inclusion,exact,2024,50.3696725002439
+MWI,Malawi,wipo_gii_score,exact,,14.3
+MWI,Malawi,odf_culture_oda,missing,,
+MWI,Malawi,oxford_ai_readiness_score,exact,,22.45
+MWI,Malawi,wipo_ip_score,exact,,11.1
+MWI,Malawi,business_start_days,missing,,
+MWI,Malawi,electricity_access,exact,2023,15.6
+MWI,Malawi,ratified_unesco_2005,exact,,1.0
+MWI,Malawi,rule_of_law,missing,,
+MWI,Malawi,fc_opportunities_count,exact,,0
+MUS,Mauritius,tourist_arrivals,exact,2020,316000.0
+MUS,Mauritius,has_collective_management_society,exact,,1.0
+MUS,Mauritius,mobile_money_rate,missing,,
+MUS,Mauritius,gdp_growth_5yr_avg,exact,,4.92512304864294
+MUS,Mauritius,rd_gdp_ratio,exact,2024,0.26181
+MUS,Mauritius,creative_goods_exports,exact,,210000000
+MUS,Mauritius,budget_culture_gdp,missing,,
+MUS,Mauritius,has_culture_ministry,exact,,1.0
+MUS,Mauritius,internet_penetration,exact,2024,73.30793533
+MUS,Mauritius,has_national_icc_fund,exact,,1.0
+MUS,Mauritius,afrihubs_count,exact,,4.0
+MUS,Mauritius,mobile_subscriptions,exact,2024,172.68356921857
+MUS,Mauritius,cpi_score,exact,,53.0
+MUS,Mauritius,n_international_festivals,exact,,5.0
+MUS,Mauritius,broadband_fixed,exact,2024,27.9742504733832
+MUS,Mauritius,n_public_icc_programs_score,exact,,7.0
+MUS,Mauritius,creative_services_exports,exact,,520000000
+MUS,Mauritius,unctad_ecommerce_index,missing,,
+MUS,Mauritius,domestic_market_estimate,exact,,298757235.7234002
+MUS,Mauritius,financial_inclusion,exact,2024,89.5984480347546
+MUS,Mauritius,wipo_gii_score,exact,,38.1
+MUS,Mauritius,odf_culture_oda,missing,,
+MUS,Mauritius,oxford_ai_readiness_score,exact,,55.13
+MUS,Mauritius,wipo_ip_score,exact,,35.0
+MUS,Mauritius,business_start_days,missing,,
+MUS,Mauritius,electricity_access,exact,2023,100.0
+MUS,Mauritius,ratified_unesco_2005,exact,,1.0
+MUS,Mauritius,rule_of_law,missing,,
+MUS,Mauritius,fc_opportunities_count,exact,,0
+MOZ,Mozambique,tourist_arrivals,exact,2019,2033000.0
+MOZ,Mozambique,has_collective_management_society,exact,,1.0
+MOZ,Mozambique,mobile_money_rate,missing,,
+MOZ,Mozambique,gdp_growth_5yr_avg,exact,,2.14854964610538
+MOZ,Mozambique,rd_gdp_ratio,exact,2015,0.30814
+MOZ,Mozambique,creative_goods_exports,exact,,28000000
+MOZ,Mozambique,budget_culture_gdp,missing,,
+MOZ,Mozambique,has_culture_ministry,exact,,1.0
+MOZ,Mozambique,internet_penetration,exact,2024,20.52729988
+MOZ,Mozambique,has_national_icc_fund,exact,,0.0
+MOZ,Mozambique,afrihubs_count,exact,,2.0
+MOZ,Mozambique,mobile_subscriptions,exact,2024,49.5047696961223
+MOZ,Mozambique,cpi_score,exact,,26.0
+MOZ,Mozambique,n_international_festivals,exact,,4.0
+MOZ,Mozambique,broadband_fixed,exact,2024,0.141999688956087
+MOZ,Mozambique,n_public_icc_programs_score,exact,,5.0
+MOZ,Mozambique,creative_services_exports,exact,,70000000
+MOZ,Mozambique,unctad_ecommerce_index,missing,,
+MOZ,Mozambique,domestic_market_estimate,exact,,454906826.1012444
+MOZ,Mozambique,financial_inclusion,exact,2024,54.38528750107
+MOZ,Mozambique,wipo_gii_score,exact,,15.1
+MOZ,Mozambique,odf_culture_oda,missing,,
+MOZ,Mozambique,oxford_ai_readiness_score,exact,,20.33
+MOZ,Mozambique,wipo_ip_score,exact,,11.9
+MOZ,Mozambique,business_start_days,missing,,
+MOZ,Mozambique,electricity_access,exact,2023,36.0
+MOZ,Mozambique,ratified_unesco_2005,exact,,1.0
+MOZ,Mozambique,rule_of_law,missing,,
+MOZ,Mozambique,fc_opportunities_count,exact,,0
+RWA,Rwanda,tourist_arrivals,exact,2019,1634000.0
+RWA,Rwanda,has_collective_management_society,exact,,1.0
+RWA,Rwanda,mobile_money_rate,missing,,
+RWA,Rwanda,gdp_growth_5yr_avg,exact,,8.89065529573114
+RWA,Rwanda,rd_gdp_ratio,exact,2023,0.78149
+RWA,Rwanda,creative_goods_exports,exact,,35000000
+RWA,Rwanda,budget_culture_gdp,missing,,
+RWA,Rwanda,has_culture_ministry,exact,,1.0
+RWA,Rwanda,internet_penetration,exact,2024,31.70330048
+RWA,Rwanda,has_national_icc_fund,exact,,1.0
+RWA,Rwanda,afrihubs_count,exact,,5.0
+RWA,Rwanda,mobile_subscriptions,exact,2024,93.201462876722
+RWA,Rwanda,cpi_score,exact,,54.0
+RWA,Rwanda,n_international_festivals,exact,,4.0
+RWA,Rwanda,broadband_fixed,exact,2024,0.595648307197658
+RWA,Rwanda,n_public_icc_programs_score,exact,,6.0
+RWA,Rwanda,creative_services_exports,exact,,140000000
+RWA,Rwanda,unctad_ecommerce_index,missing,,
+RWA,Rwanda,domestic_market_estimate,exact,,285032844.7019368
+RWA,Rwanda,financial_inclusion,exact,2017,50.019793696102
+RWA,Rwanda,wipo_gii_score,exact,,28.6
+RWA,Rwanda,odf_culture_oda,missing,,
+RWA,Rwanda,oxford_ai_readiness_score,exact,,43.21
+RWA,Rwanda,wipo_ip_score,exact,,25.4
+RWA,Rwanda,business_start_days,missing,,
+RWA,Rwanda,electricity_access,exact,2023,63.9
+RWA,Rwanda,ratified_unesco_2005,exact,,1.0
+RWA,Rwanda,rule_of_law,missing,,
+RWA,Rwanda,fc_opportunities_count,exact,,0
+SYC,Seychelles,tourist_arrivals,exact,2020,124500.0
+SYC,Seychelles,has_collective_management_society,exact,,0.0
+SYC,Seychelles,mobile_money_rate,missing,,
+SYC,Seychelles,gdp_growth_5yr_avg,exact,,3.46568066415341
+SYC,Seychelles,rd_gdp_ratio,exact,2016,0.2017
+SYC,Seychelles,creative_goods_exports,exact,,12000000
+SYC,Seychelles,budget_culture_gdp,missing,,
+SYC,Seychelles,has_culture_ministry,exact,,1.0
+SYC,Seychelles,internet_penetration,exact,2024,87.81800079
+SYC,Seychelles,has_national_icc_fund,exact,,1.0
+SYC,Seychelles,afrihubs_count,exact,,1.0
+SYC,Seychelles,mobile_subscriptions,exact,2024,125.616862703001
+SYC,Seychelles,cpi_score,exact,,71.0
+SYC,Seychelles,n_international_festivals,exact,,3.0
+SYC,Seychelles,broadband_fixed,exact,2024,31.5968654633563
+SYC,Seychelles,n_public_icc_programs_score,exact,,5.0
+SYC,Seychelles,creative_services_exports,exact,,48000000
+SYC,Seychelles,unctad_ecommerce_index,missing,,
+SYC,Seychelles,domestic_market_estimate,exact,,43344791.24920253
+SYC,Seychelles,financial_inclusion,imputed,,50.019793696102
+SYC,Seychelles,wipo_gii_score,exact,,29.3
+SYC,Seychelles,odf_culture_oda,missing,,
+SYC,Seychelles,oxford_ai_readiness_score,exact,,38.78
+SYC,Seychelles,wipo_ip_score,exact,,26.1
+SYC,Seychelles,business_start_days,missing,,
+SYC,Seychelles,electricity_access,exact,2023,100.0
+SYC,Seychelles,ratified_unesco_2005,exact,,1.0
+SYC,Seychelles,rule_of_law,missing,,
+SYC,Seychelles,fc_opportunities_count,exact,,0
+SOM,Somalia,tourist_arrivals,imputed,,487500.0
+SOM,Somalia,has_collective_management_society,exact,,0.0
+SOM,Somalia,mobile_money_rate,missing,,
+SOM,Somalia,gdp_growth_5yr_avg,exact,,4.11139335779471
+SOM,Somalia,rd_gdp_ratio,imputed,,0.27627999999999997
+SOM,Somalia,creative_goods_exports,exact,,1000000
+SOM,Somalia,budget_culture_gdp,missing,,
+SOM,Somalia,has_culture_ministry,exact,,1.0
+SOM,Somalia,internet_penetration,exact,2024,27.94020081
+SOM,Somalia,has_national_icc_fund,exact,,0.0
+SOM,Somalia,afrihubs_count,exact,,0.0
+SOM,Somalia,mobile_subscriptions,exact,2023,53.9579646939598
+SOM,Somalia,cpi_score,exact,,11.0
+SOM,Somalia,n_international_festivals,exact,,1.0
+SOM,Somalia,broadband_fixed,exact,2023,0.722963033976147
+SOM,Somalia,n_public_icc_programs_score,exact,,1.0
+SOM,Somalia,creative_services_exports,exact,,5000000
+SOM,Somalia,unctad_ecommerce_index,missing,,
+SOM,Somalia,domestic_market_estimate,exact,,239339999.99999982
+SOM,Somalia,financial_inclusion,exact,2014,38.6603281288684
+SOM,Somalia,wipo_gii_score,exact,,7.4
+SOM,Somalia,odf_culture_oda,missing,,
+SOM,Somalia,oxford_ai_readiness_score,exact,,10.56
+SOM,Somalia,wipo_ip_score,exact,,4.2
+SOM,Somalia,business_start_days,missing,,
+SOM,Somalia,electricity_access,exact,2023,50.3
+SOM,Somalia,ratified_unesco_2005,exact,,0.0
+SOM,Somalia,rule_of_law,missing,,
+SOM,Somalia,fc_opportunities_count,exact,,0
+SSD,South Sudan,tourist_arrivals,imputed,,487500.0
+SSD,South Sudan,has_collective_management_society,exact,,0.0
+SSD,South Sudan,mobile_money_rate,missing,,
+SSD,South Sudan,gdp_growth_5yr_avg,exact,,-10.7933646271143
+SSD,South Sudan,rd_gdp_ratio,imputed,,0.27627999999999997
+SSD,South Sudan,creative_goods_exports,exact,,1000000
+SSD,South Sudan,budget_culture_gdp,missing,,
+SSD,South Sudan,has_culture_ministry,exact,,1.0
+SSD,South Sudan,internet_penetration,exact,2019,6.671000004
+SSD,South Sudan,has_national_icc_fund,exact,,0.0
+SSD,South Sudan,afrihubs_count,exact,,0.0
+SSD,South Sudan,mobile_subscriptions,exact,2023,46.6152369503945
+SSD,South Sudan,cpi_score,exact,,13.0
+SSD,South Sudan,n_international_festivals,exact,,1.0
+SSD,South Sudan,broadband_fixed,exact,2023,0.00174164840403178
+SSD,South Sudan,n_public_icc_programs_score,exact,,1.0
+SSD,South Sudan,creative_services_exports,exact,,3000000
+SSD,South Sudan,unctad_ecommerce_index,missing,,
+SSD,South Sudan,domestic_market_estimate,exact,,258012770.9081535
+SSD,South Sudan,financial_inclusion,imputed,,50.019793696102
+SSD,South Sudan,wipo_gii_score,exact,,6.8
+SSD,South Sudan,odf_culture_oda,missing,,
+SSD,South Sudan,oxford_ai_readiness_score,exact,,9.78
+SSD,South Sudan,wipo_ip_score,exact,,3.6
+SSD,South Sudan,business_start_days,missing,,
+SSD,South Sudan,electricity_access,exact,2023,5.4
+SSD,South Sudan,ratified_unesco_2005,exact,,0.0
+SSD,South Sudan,rule_of_law,missing,,
+SSD,South Sudan,fc_opportunities_count,exact,,0
+TZA,Tanzania,tourist_arrivals,exact,2019,1527000.0
+TZA,Tanzania,has_collective_management_society,exact,,1.0
+TZA,Tanzania,mobile_money_rate,missing,,
+TZA,Tanzania,gdp_growth_5yr_avg,exact,,5.5263138305945
+TZA,Tanzania,rd_gdp_ratio,exact,2013,0.51456
+TZA,Tanzania,creative_goods_exports,exact,,95000000
+TZA,Tanzania,budget_culture_gdp,missing,,
+TZA,Tanzania,has_culture_ministry,exact,,1.0
+TZA,Tanzania,internet_penetration,exact,2024,31.16209984
+TZA,Tanzania,has_national_icc_fund,exact,,0.0
+TZA,Tanzania,afrihubs_count,exact,,5.0
+TZA,Tanzania,mobile_subscriptions,exact,2024,126.559163217786
+TZA,Tanzania,cpi_score,exact,,37.0
+TZA,Tanzania,n_international_festivals,exact,,6.0
+TZA,Tanzania,broadband_fixed,exact,2024,0.246433216306666
+TZA,Tanzania,n_public_icc_programs_score,exact,,5.0
+TZA,Tanzania,creative_services_exports,exact,,280000000
+TZA,Tanzania,unctad_ecommerce_index,missing,,
+TZA,Tanzania,domestic_market_estimate,exact,,1627229965.5489347
+TZA,Tanzania,financial_inclusion,exact,2024,59.8275253090773
+TZA,Tanzania,wipo_gii_score,exact,,21.8
+TZA,Tanzania,odf_culture_oda,missing,,
+TZA,Tanzania,oxford_ai_readiness_score,exact,,29.18
+TZA,Tanzania,wipo_ip_score,exact,,18.6
+TZA,Tanzania,business_start_days,missing,,
+TZA,Tanzania,electricity_access,exact,2023,48.3
+TZA,Tanzania,ratified_unesco_2005,exact,,1.0
+TZA,Tanzania,rule_of_law,missing,,
+TZA,Tanzania,fc_opportunities_count,exact,,0
+UGA,Uganda,tourist_arrivals,exact,2020,473000.0
+UGA,Uganda,has_collective_management_society,exact,,1.0
+UGA,Uganda,mobile_money_rate,missing,,
+UGA,Uganda,gdp_growth_5yr_avg,exact,,6.05558075875589
+UGA,Uganda,rd_gdp_ratio,exact,2023,0.4383
+UGA,Uganda,creative_goods_exports,exact,,48000000
+UGA,Uganda,budget_culture_gdp,missing,,
+UGA,Uganda,has_culture_ministry,exact,,1.0
+UGA,Uganda,internet_penetration,exact,2024,8.949831061
+UGA,Uganda,has_national_icc_fund,exact,,0.0
+UGA,Uganda,afrihubs_count,exact,,6.0
+UGA,Uganda,mobile_subscriptions,exact,2024,83.165031466902
+UGA,Uganda,cpi_score,exact,,27.0
+UGA,Uganda,n_international_festivals,exact,,6.0
+UGA,Uganda,broadband_fixed,exact,2024,0.207613333991268
+UGA,Uganda,n_public_icc_programs_score,exact,,5.0
+UGA,Uganda,creative_services_exports,exact,,180000000
+UGA,Uganda,unctad_ecommerce_index,missing,,
+UGA,Uganda,domestic_market_estimate,imputed,,285032844.7019368
+UGA,Uganda,financial_inclusion,exact,2024,72.8273757556063
+UGA,Uganda,wipo_gii_score,exact,,20.9
+UGA,Uganda,odf_culture_oda,missing,,
+UGA,Uganda,oxford_ai_readiness_score,exact,,28.76
+UGA,Uganda,wipo_ip_score,exact,,17.7
+UGA,Uganda,business_start_days,missing,,
+UGA,Uganda,electricity_access,exact,2023,51.5
+UGA,Uganda,ratified_unesco_2005,exact,,1.0
+UGA,Uganda,rule_of_law,missing,,
+UGA,Uganda,fc_opportunities_count,exact,,0
+ZMB,Zambia,tourist_arrivals,exact,2020,502000.0
+ZMB,Zambia,has_collective_management_society,exact,,1.0
+ZMB,Zambia,mobile_money_rate,missing,,
+ZMB,Zambia,gdp_growth_5yr_avg,exact,,3.82004825518591
+ZMB,Zambia,rd_gdp_ratio,exact,2008,0.27819
+ZMB,Zambia,creative_goods_exports,exact,,35000000
+ZMB,Zambia,budget_culture_gdp,missing,,
+ZMB,Zambia,has_culture_ministry,exact,,1.0
+ZMB,Zambia,internet_penetration,exact,2024,17.10099983
+ZMB,Zambia,has_national_icc_fund,exact,,0.0
+ZMB,Zambia,afrihubs_count,exact,,3.0
+ZMB,Zambia,mobile_subscriptions,exact,2024,108.704779873813
+ZMB,Zambia,cpi_score,exact,,33.0
+ZMB,Zambia,n_international_festivals,exact,,3.0
+ZMB,Zambia,broadband_fixed,exact,2024,0.789797548725881
+ZMB,Zambia,n_public_icc_programs_score,exact,,4.0
+ZMB,Zambia,creative_services_exports,exact,,62000000
+ZMB,Zambia,unctad_ecommerce_index,missing,,
+ZMB,Zambia,domestic_market_estimate,exact,,506063706.84502137
+ZMB,Zambia,financial_inclusion,exact,2024,72.7024245599811
+ZMB,Zambia,wipo_gii_score,exact,,19.2
+ZMB,Zambia,odf_culture_oda,missing,,
+ZMB,Zambia,oxford_ai_readiness_score,exact,,27.33
+ZMB,Zambia,wipo_ip_score,exact,,16.0
+ZMB,Zambia,business_start_days,missing,,
+ZMB,Zambia,electricity_access,exact,2023,51.1
+ZMB,Zambia,ratified_unesco_2005,exact,,1.0
+ZMB,Zambia,rule_of_law,missing,,
+ZMB,Zambia,fc_opportunities_count,exact,,0
+ZWE,Zimbabwe,tourist_arrivals,exact,2020,639000.0
+ZWE,Zimbabwe,has_collective_management_society,exact,,1.0
+ZWE,Zimbabwe,mobile_money_rate,missing,,
+ZWE,Zimbabwe,gdp_growth_5yr_avg,exact,,1.74239524880791
+ZWE,Zimbabwe,rd_gdp_ratio,imputed,,0.27627999999999997
+ZWE,Zimbabwe,creative_goods_exports,exact,,42000000
+ZWE,Zimbabwe,budget_culture_gdp,missing,,
+ZWE,Zimbabwe,has_culture_ministry,exact,,1.0
+ZWE,Zimbabwe,internet_penetration,exact,2024,41.64279938
+ZWE,Zimbabwe,has_national_icc_fund,exact,,1.0
+ZWE,Zimbabwe,afrihubs_count,exact,,3.0
+ZWE,Zimbabwe,mobile_subscriptions,exact,2024,94.2451753366358
+ZWE,Zimbabwe,cpi_score,exact,,24.0
+ZWE,Zimbabwe,n_international_festivals,exact,,4.0
+ZWE,Zimbabwe,broadband_fixed,exact,2024,1.93865437549104
+ZWE,Zimbabwe,n_public_icc_programs_score,exact,,5.0
+ZWE,Zimbabwe,creative_services_exports,exact,,55000000
+ZWE,Zimbabwe,unctad_ecommerce_index,missing,,
+ZWE,Zimbabwe,domestic_market_estimate,exact,,830788230.3288956
+ZWE,Zimbabwe,financial_inclusion,exact,2024,49.5216018025126
+ZWE,Zimbabwe,wipo_gii_score,exact,,17.1
+ZWE,Zimbabwe,odf_culture_oda,missing,,
+ZWE,Zimbabwe,oxford_ai_readiness_score,exact,,24.78
+ZWE,Zimbabwe,wipo_ip_score,exact,,13.9
+ZWE,Zimbabwe,business_start_days,missing,,
+ZWE,Zimbabwe,electricity_access,exact,2023,62.0
+ZWE,Zimbabwe,ratified_unesco_2005,exact,,1.0
+ZWE,Zimbabwe,rule_of_law,missing,,
+ZWE,Zimbabwe,fc_opportunities_count,exact,,0
+CMR,Cameroon,tourist_arrivals,imputed,,122500.0
+CMR,Cameroon,has_collective_management_society,exact,,1.0
+CMR,Cameroon,mobile_money_rate,missing,,
+CMR,Cameroon,gdp_growth_5yr_avg,exact,,3.52472308052245
+CMR,Cameroon,rd_gdp_ratio,imputed,,0.39488500000000004
+CMR,Cameroon,creative_goods_exports,exact,,62000000
+CMR,Cameroon,budget_culture_gdp,missing,,
+CMR,Cameroon,has_culture_ministry,exact,,1.0
+CMR,Cameroon,internet_penetration,exact,2024,46.25880051
+CMR,Cameroon,has_national_icc_fund,exact,,1.0
+CMR,Cameroon,afrihubs_count,exact,,3.0
+CMR,Cameroon,mobile_subscriptions,exact,2024,108.213130152497
+CMR,Cameroon,cpi_score,exact,,26.0
+CMR,Cameroon,n_international_festivals,exact,,6.0
+CMR,Cameroon,broadband_fixed,exact,2022,2.12862474053
+CMR,Cameroon,n_public_icc_programs_score,exact,,5.0
+CMR,Cameroon,creative_services_exports,exact,,85000000
+CMR,Cameroon,unctad_ecommerce_index,missing,,
+CMR,Cameroon,domestic_market_estimate,exact,,1065933886.4041132
+CMR,Cameroon,financial_inclusion,exact,2024,60.8737908565624
+CMR,Cameroon,wipo_gii_score,exact,,19.4
+CMR,Cameroon,odf_culture_oda,missing,,
+CMR,Cameroon,oxford_ai_readiness_score,exact,,31.22
+CMR,Cameroon,wipo_ip_score,exact,,16.2
+CMR,Cameroon,business_start_days,missing,,
+CMR,Cameroon,electricity_access,exact,2023,72.0
+CMR,Cameroon,ratified_unesco_2005,exact,,1.0
+CMR,Cameroon,rule_of_law,missing,,
+CMR,Cameroon,fc_opportunities_count,exact,,0
+CAF,Central African Rep.,tourist_arrivals,exact,2019,87000.0
+CAF,Central African Rep.,has_collective_management_society,exact,,0.0
+CAF,Central African Rep.,mobile_money_rate,missing,,
+CAF,Central African Rep.,gdp_growth_5yr_avg,exact,,1.49999999847535
+CAF,Central African Rep.,rd_gdp_ratio,imputed,,0.39488500000000004
+CAF,Central African Rep.,creative_goods_exports,exact,,3000000
+CAF,Central African Rep.,budget_culture_gdp,missing,,
+CAF,Central African Rep.,has_culture_ministry,exact,,1.0
+CAF,Central African Rep.,internet_penetration,exact,2024,13.78250027
+CAF,Central African Rep.,has_national_icc_fund,exact,,0.0
+CAF,Central African Rep.,afrihubs_count,exact,,0.0
+CAF,Central African Rep.,mobile_subscriptions,exact,2022,38.8217901039988
+CAF,Central African Rep.,cpi_score,exact,,18.0
+CAF,Central African Rep.,n_international_festivals,exact,,1.0
+CAF,Central African Rep.,broadband_fixed,exact,2022,0.0160846160651184
+CAF,Central African Rep.,n_public_icc_programs_score,exact,,2.0
+CAF,Central African Rep.,creative_services_exports,exact,,6000000
+CAF,Central African Rep.,unctad_ecommerce_index,missing,,
+CAF,Central African Rep.,domestic_market_estimate,exact,,55029885.621377386
+CAF,Central African Rep.,financial_inclusion,exact,2017,13.745946426537
+CAF,Central African Rep.,wipo_gii_score,exact,,8.3
+CAF,Central African Rep.,odf_culture_oda,missing,,
+CAF,Central African Rep.,oxford_ai_readiness_score,exact,,11.33
+CAF,Central African Rep.,wipo_ip_score,exact,,5.1
+CAF,Central African Rep.,business_start_days,missing,,
+CAF,Central African Rep.,electricity_access,exact,2023,17.6
+CAF,Central African Rep.,ratified_unesco_2005,exact,,1.0
+CAF,Central African Rep.,rule_of_law,missing,,
+CAF,Central African Rep.,fc_opportunities_count,exact,,0
+TCD,Chad,tourist_arrivals,exact,2020,10399.9996185303
+TCD,Chad,has_collective_management_society,exact,,0.0
+TCD,Chad,mobile_money_rate,missing,,
+TCD,Chad,gdp_growth_5yr_avg,exact,,4.19925854085865
+TCD,Chad,rd_gdp_ratio,exact,2016,0.23294
+TCD,Chad,creative_goods_exports,exact,,8000000
+TCD,Chad,budget_culture_gdp,missing,,
+TCD,Chad,has_culture_ministry,exact,,1.0
+TCD,Chad,internet_penetration,exact,2024,12.62689972
+TCD,Chad,has_national_icc_fund,exact,,0.0
+TCD,Chad,afrihubs_count,exact,,1.0
+TCD,Chad,mobile_subscriptions,exact,2024,72.9289782617702
+TCD,Chad,cpi_score,exact,,20.0
+TCD,Chad,n_international_festivals,exact,,1.0
+TCD,Chad,broadband_fixed,exact,2024,0.0
+TCD,Chad,n_public_icc_programs_score,exact,,2.0
+TCD,Chad,creative_services_exports,exact,,15000000
+TCD,Chad,unctad_ecommerce_index,missing,,
+TCD,Chad,domestic_market_estimate,exact,,390376395.0256607
+TCD,Chad,financial_inclusion,exact,2024,20.8983599359361
+TCD,Chad,wipo_gii_score,exact,,10.1
+TCD,Chad,odf_culture_oda,missing,,
+TCD,Chad,oxford_ai_readiness_score,exact,,14.11
+TCD,Chad,wipo_ip_score,exact,,6.9
+TCD,Chad,business_start_days,missing,,
+TCD,Chad,electricity_access,exact,2023,12.0
+TCD,Chad,ratified_unesco_2005,exact,,1.0
+TCD,Chad,rule_of_law,missing,,
+TCD,Chad,fc_opportunities_count,exact,,0
+COG,Congo,tourist_arrivals,exact,2018,158000.0
+COG,Congo,has_collective_management_society,exact,,1.0
+COG,Congo,mobile_money_rate,missing,,
+COG,Congo,gdp_growth_5yr_avg,exact,,2.57966943921721
+COG,Congo,rd_gdp_ratio,exact,2022,0.38339
+COG,Congo,creative_goods_exports,exact,,28000000
+COG,Congo,budget_culture_gdp,missing,,
+COG,Congo,has_culture_ministry,exact,,1.0
+COG,Congo,internet_penetration,exact,2024,47.25159836
+COG,Congo,has_national_icc_fund,exact,,1.0
+COG,Congo,afrihubs_count,exact,,1.0
+COG,Congo,mobile_subscriptions,exact,2024,95.5319320614796
+COG,Congo,cpi_score,exact,,22.0
+COG,Congo,n_international_festivals,exact,,3.0
+COG,Congo,broadband_fixed,exact,2023,1.26798412068153
+COG,Congo,n_public_icc_programs_score,exact,,4.0
+COG,Congo,creative_services_exports,exact,,48000000
+COG,Congo,unctad_ecommerce_index,missing,,
+COG,Congo,domestic_market_estimate,exact,,314399721.5329277
+COG,Congo,financial_inclusion,imputed,,39.2140115142227
+COG,Congo,wipo_gii_score,exact,,17.6
+COG,Congo,odf_culture_oda,missing,,
+COG,Congo,oxford_ai_readiness_score,exact,,25.33
+COG,Congo,wipo_ip_score,exact,,14.4
+COG,Congo,business_start_days,missing,,
+COG,Congo,electricity_access,exact,2023,51.3
+COG,Congo,ratified_unesco_2005,exact,,1.0
+COG,Congo,rule_of_law,missing,,
+COG,Congo,fc_opportunities_count,exact,,0
+COD,Dem. Rep. Congo,tourist_arrivals,exact,2016,351000.0
+COD,Dem. Rep. Congo,has_collective_management_society,exact,,1.0
+COD,Dem. Rep. Congo,mobile_money_rate,missing,,
+COD,Dem. Rep. Congo,gdp_growth_5yr_avg,exact,,6.12675551779212
+COD,Dem. Rep. Congo,rd_gdp_ratio,exact,2015,0.40638
+COD,Dem. Rep. Congo,creative_goods_exports,exact,,18000000
+COD,Dem. Rep. Congo,budget_culture_gdp,missing,,
+COD,Dem. Rep. Congo,has_culture_ministry,exact,,1.0
+COD,Dem. Rep. Congo,internet_penetration,exact,2024,19.67350006
+COD,Dem. Rep. Congo,has_national_icc_fund,exact,,1.0
+COD,Dem. Rep. Congo,afrihubs_count,exact,,3.0
+COD,Dem. Rep. Congo,mobile_subscriptions,exact,2024,58.532153345468
+COD,Dem. Rep. Congo,cpi_score,exact,,21.0
+COD,Dem. Rep. Congo,n_international_festivals,exact,,5.0
+COD,Dem. Rep. Congo,broadband_fixed,exact,2024,0.0320289131404702
+COD,Dem. Rep. Congo,n_public_icc_programs_score,exact,,5.0
+COD,Dem. Rep. Congo,creative_services_exports,exact,,62000000
+COD,Dem. Rep. Congo,unctad_ecommerce_index,missing,,
+COD,Dem. Rep. Congo,domestic_market_estimate,exact,,1419243715.814188
+COD,Dem. Rep. Congo,financial_inclusion,exact,2024,39.2140115142227
+COD,Dem. Rep. Congo,wipo_gii_score,exact,,12.9
+COD,Dem. Rep. Congo,odf_culture_oda,missing,,
+COD,Dem. Rep. Congo,oxford_ai_readiness_score,exact,,16.22
+COD,Dem. Rep. Congo,wipo_ip_score,exact,,9.7
+COD,Dem. Rep. Congo,business_start_days,missing,,
+COD,Dem. Rep. Congo,electricity_access,exact,2023,22.1
+COD,Dem. Rep. Congo,ratified_unesco_2005,exact,,1.0
+COD,Dem. Rep. Congo,rule_of_law,missing,,
+COD,Dem. Rep. Congo,fc_opportunities_count,exact,,0
+GNQ,Equatorial Guinea,tourist_arrivals,imputed,,122500.0
+GNQ,Equatorial Guinea,has_collective_management_society,exact,,0.0
+GNQ,Equatorial Guinea,mobile_money_rate,missing,,
+GNQ,Equatorial Guinea,gdp_growth_5yr_avg,exact,,0.907248245986736
+GNQ,Equatorial Guinea,rd_gdp_ratio,imputed,,0.39488500000000004
+GNQ,Equatorial Guinea,creative_goods_exports,exact,,8000000
+GNQ,Equatorial Guinea,budget_culture_gdp,missing,,
+GNQ,Equatorial Guinea,has_culture_ministry,exact,,1.0
+GNQ,Equatorial Guinea,internet_penetration,exact,2024,63.29930115
+GNQ,Equatorial Guinea,has_national_icc_fund,exact,,0.0
+GNQ,Equatorial Guinea,afrihubs_count,exact,,1.0
+GNQ,Equatorial Guinea,mobile_subscriptions,exact,2022,49.5380486763568
+GNQ,Equatorial Guinea,cpi_score,exact,,17.0
+GNQ,Equatorial Guinea,n_international_festivals,exact,,1.0
+GNQ,Equatorial Guinea,broadband_fixed,exact,2022,0.10069058437688
+GNQ,Equatorial Guinea,n_public_icc_programs_score,exact,,2.0
+GNQ,Equatorial Guinea,creative_services_exports,exact,,18000000
+GNQ,Equatorial Guinea,unctad_ecommerce_index,missing,,
+GNQ,Equatorial Guinea,domestic_market_estimate,exact,,255315553.5412431
+GNQ,Equatorial Guinea,financial_inclusion,imputed,,39.2140115142227
+GNQ,Equatorial Guinea,wipo_gii_score,exact,,14.8
+GNQ,Equatorial Guinea,odf_culture_oda,missing,,
+GNQ,Equatorial Guinea,oxford_ai_readiness_score,exact,,22.67
+GNQ,Equatorial Guinea,wipo_ip_score,exact,,11.6
+GNQ,Equatorial Guinea,business_start_days,missing,,
+GNQ,Equatorial Guinea,electricity_access,exact,2023,66.9
+GNQ,Equatorial Guinea,ratified_unesco_2005,exact,,1.0
+GNQ,Equatorial Guinea,rule_of_law,missing,,
+GNQ,Equatorial Guinea,fc_opportunities_count,exact,,0
+GAB,Gabon,tourist_arrivals,exact,2005,526000.0
+GAB,Gabon,has_collective_management_society,exact,,1.0
+GAB,Gabon,mobile_money_rate,missing,,
+GAB,Gabon,gdp_growth_5yr_avg,exact,,3.39403899592401
+GAB,Gabon,rd_gdp_ratio,exact,2009,0.57924
+GAB,Gabon,creative_goods_exports,exact,,45000000
+GAB,Gabon,budget_culture_gdp,missing,,
+GAB,Gabon,has_culture_ministry,exact,,1.0
+GAB,Gabon,internet_penetration,exact,2024,68.72090149
+GAB,Gabon,has_national_icc_fund,exact,,1.0
+GAB,Gabon,afrihubs_count,exact,,2.0
+GAB,Gabon,mobile_subscriptions,exact,2024,125.337107593999
+GAB,Gabon,cpi_score,exact,,29.0
+GAB,Gabon,n_international_festivals,exact,,3.0
+GAB,Gabon,broadband_fixed,exact,2024,4.6941021334787
+GAB,Gabon,n_public_icc_programs_score,exact,,5.0
+GAB,Gabon,creative_services_exports,exact,,55000000
+GAB,Gabon,unctad_ecommerce_index,missing,,
+GAB,Gabon,domestic_market_estimate,exact,,417913688.51350456
+GAB,Gabon,financial_inclusion,exact,2024,68.1812562934141
+GAB,Gabon,wipo_gii_score,exact,,22.4
+GAB,Gabon,odf_culture_oda,missing,,
+GAB,Gabon,oxford_ai_readiness_score,exact,,30.11
+GAB,Gabon,wipo_ip_score,exact,,19.2
+GAB,Gabon,business_start_days,missing,,
+GAB,Gabon,electricity_access,exact,2023,94.1
+GAB,Gabon,ratified_unesco_2005,exact,,1.0
+GAB,Gabon,rule_of_law,missing,,
+GAB,Gabon,fc_opportunities_count,exact,,0
+STP,São Tomé & Príncipe,tourist_arrivals,exact,2018,33400.0015258789
+STP,São Tomé & Príncipe,has_collective_management_society,exact,,0.0
+STP,São Tomé & Príncipe,mobile_money_rate,missing,,
+STP,São Tomé & Príncipe,gdp_growth_5yr_avg,exact,,1.09999940100751
+STP,São Tomé & Príncipe,rd_gdp_ratio,imputed,,0.39488500000000004
+STP,São Tomé & Príncipe,creative_goods_exports,exact,,2000000
+STP,São Tomé & Príncipe,budget_culture_gdp,missing,,
+STP,São Tomé & Príncipe,has_culture_ministry,exact,,1.0
+STP,São Tomé & Príncipe,internet_penetration,exact,2024,59.11759949
+STP,São Tomé & Príncipe,has_national_icc_fund,exact,,0.0
+STP,São Tomé & Príncipe,afrihubs_count,exact,,0.0
+STP,São Tomé & Príncipe,mobile_subscriptions,imputed,,72.9289782617702
+STP,São Tomé & Príncipe,cpi_score,exact,,45.0
+STP,São Tomé & Príncipe,n_international_festivals,exact,,1.0
+STP,São Tomé & Príncipe,broadband_fixed,imputed,,0.10069058437688
+STP,São Tomé & Príncipe,n_public_icc_programs_score,exact,,2.0
+STP,São Tomé & Príncipe,creative_services_exports,exact,,5000000
+STP,São Tomé & Príncipe,unctad_ecommerce_index,missing,,
+STP,São Tomé & Príncipe,domestic_market_estimate,exact,,16443092.421777938
+STP,São Tomé & Príncipe,financial_inclusion,imputed,,39.2140115142227
+STP,São Tomé & Príncipe,wipo_gii_score,exact,,13.6
+STP,São Tomé & Príncipe,odf_culture_oda,missing,,
+STP,São Tomé & Príncipe,oxford_ai_readiness_score,exact,,18.22
+STP,São Tomé & Príncipe,wipo_ip_score,exact,,10.4
+STP,São Tomé & Príncipe,business_start_days,missing,,
+STP,São Tomé & Príncipe,electricity_access,exact,2023,81.3
+STP,São Tomé & Príncipe,ratified_unesco_2005,exact,,1.0
+STP,São Tomé & Príncipe,rule_of_law,missing,,
+STP,São Tomé & Príncipe,fc_opportunities_count,exact,,0
+AGO,Angola,tourist_arrivals,exact,2019,218000.0
+AGO,Angola,has_collective_management_society,exact,,1.0
+AGO,Angola,mobile_money_rate,missing,,
+AGO,Angola,gdp_growth_5yr_avg,exact,,4.42390664406875
+AGO,Angola,rd_gdp_ratio,exact,2016,0.03229
+AGO,Angola,creative_goods_exports,exact,,52000000
+AGO,Angola,budget_culture_gdp,missing,,
+AGO,Angola,has_culture_ministry,exact,,1.0
+AGO,Angola,internet_penetration,exact,2024,40.70479965
+AGO,Angola,has_national_icc_fund,exact,,1.0
+AGO,Angola,afrihubs_count,exact,,3.0
+AGO,Angola,mobile_subscriptions,exact,2024,69.7039467163584
+AGO,Angola,cpi_score,exact,,30.0
+AGO,Angola,n_international_festivals,exact,,4.0
+AGO,Angola,broadband_fixed,exact,2024,0.362845240712436
+AGO,Angola,n_public_icc_programs_score,exact,,5.0
+AGO,Angola,creative_services_exports,exact,,140000000
+AGO,Angola,unctad_ecommerce_index,missing,,
+AGO,Angola,domestic_market_estimate,exact,,2019978335.6215806
+AGO,Angola,financial_inclusion,exact,2014,29.3181213047365
+AGO,Angola,wipo_gii_score,exact,,18.2
+AGO,Angola,odf_culture_oda,missing,,
+AGO,Angola,oxford_ai_readiness_score,exact,,26.78
+AGO,Angola,wipo_ip_score,exact,,15.0
+AGO,Angola,business_start_days,missing,,
+AGO,Angola,electricity_access,exact,2023,51.1
+AGO,Angola,ratified_unesco_2005,exact,,1.0
+AGO,Angola,rule_of_law,missing,,
+AGO,Angola,fc_opportunities_count,exact,,0
+BWA,Botswana,tourist_arrivals,exact,2018,1830000.0
+BWA,Botswana,has_collective_management_society,exact,,1.0
+BWA,Botswana,mobile_money_rate,missing,,
+BWA,Botswana,gdp_growth_5yr_avg,exact,,-2.98986879467928
+BWA,Botswana,rd_gdp_ratio,exact,2013,0.561
+BWA,Botswana,creative_goods_exports,exact,,85000000
+BWA,Botswana,budget_culture_gdp,missing,,
+BWA,Botswana,has_culture_ministry,exact,,1.0
+BWA,Botswana,internet_penetration,exact,2024,57.45950036
+BWA,Botswana,has_national_icc_fund,exact,,1.0
+BWA,Botswana,afrihubs_count,exact,,3.0
+BWA,Botswana,mobile_subscriptions,exact,2024,163.999922257361
+BWA,Botswana,cpi_score,exact,,60.0
+BWA,Botswana,n_international_festivals,exact,,4.0
+BWA,Botswana,broadband_fixed,exact,2024,7.4409622000215
+BWA,Botswana,n_public_icc_programs_score,exact,,5.0
+BWA,Botswana,creative_services_exports,exact,,110000000
+BWA,Botswana,unctad_ecommerce_index,missing,,
+BWA,Botswana,domestic_market_estimate,exact,,388041270.2581328
+BWA,Botswana,financial_inclusion,exact,2024,61.4384690565565
+BWA,Botswana,wipo_gii_score,exact,,31.2
+BWA,Botswana,odf_culture_oda,missing,,
+BWA,Botswana,oxford_ai_readiness_score,exact,,39.44
+BWA,Botswana,wipo_ip_score,exact,,28.0
+BWA,Botswana,business_start_days,missing,,
+BWA,Botswana,electricity_access,exact,2023,76.0
+BWA,Botswana,ratified_unesco_2005,exact,,1.0
+BWA,Botswana,rule_of_law,missing,,
+BWA,Botswana,fc_opportunities_count,exact,,0
+SWZ,Eswatini,tourist_arrivals,exact,2020,345299.987792969
+SWZ,Eswatini,has_collective_management_society,exact,,1.0
+SWZ,Eswatini,mobile_money_rate,missing,,
+SWZ,Eswatini,gdp_growth_5yr_avg,exact,,2.97391075973985
+SWZ,Eswatini,rd_gdp_ratio,exact,2015,0.27807
+SWZ,Eswatini,creative_goods_exports,exact,,12000000
+SWZ,Eswatini,budget_culture_gdp,missing,,
+SWZ,Eswatini,has_culture_ministry,exact,,1.0
+SWZ,Eswatini,internet_penetration,exact,2024,63.40309906
+SWZ,Eswatini,has_national_icc_fund,exact,,0.0
+SWZ,Eswatini,afrihubs_count,exact,,1.0
+SWZ,Eswatini,mobile_subscriptions,exact,2024,139.833459658744
+SWZ,Eswatini,cpi_score,exact,,33.0
+SWZ,Eswatini,n_international_festivals,exact,,3.0
+SWZ,Eswatini,broadband_fixed,exact,2024,2.5065536335855
+SWZ,Eswatini,n_public_icc_programs_score,exact,,4.0
+SWZ,Eswatini,creative_services_exports,exact,,15000000
+SWZ,Eswatini,unctad_ecommerce_index,missing,,
+SWZ,Eswatini,domestic_market_estimate,exact,,97177716.81544739
+SWZ,Eswatini,financial_inclusion,exact,2024,65.1160267166079
+SWZ,Eswatini,wipo_gii_score,exact,,20.7
+SWZ,Eswatini,odf_culture_oda,missing,,
+SWZ,Eswatini,oxford_ai_readiness_score,exact,,27.44
+SWZ,Eswatini,wipo_ip_score,exact,,17.5
+SWZ,Eswatini,business_start_days,missing,,
+SWZ,Eswatini,electricity_access,exact,2023,86.4
+SWZ,Eswatini,ratified_unesco_2005,exact,,1.0
+SWZ,Eswatini,rule_of_law,missing,,
+SWZ,Eswatini,fc_opportunities_count,exact,,0
+LSO,Lesotho,tourist_arrivals,exact,2019,1142000.0
+LSO,Lesotho,has_collective_management_society,exact,,1.0
+LSO,Lesotho,mobile_money_rate,missing,,
+LSO,Lesotho,gdp_growth_5yr_avg,exact,,2.85452253179545
+LSO,Lesotho,rd_gdp_ratio,exact,2023,0.09453
+LSO,Lesotho,creative_goods_exports,exact,,8000000
+LSO,Lesotho,budget_culture_gdp,missing,,
+LSO,Lesotho,has_culture_ministry,exact,,1.0
+LSO,Lesotho,internet_penetration,exact,2024,51.79660034
+LSO,Lesotho,has_national_icc_fund,exact,,0.0
+LSO,Lesotho,afrihubs_count,exact,,1.0
+LSO,Lesotho,mobile_subscriptions,exact,2024,70.328049309004
+LSO,Lesotho,cpi_score,exact,,37.0
+LSO,Lesotho,n_international_festivals,exact,,2.0
+LSO,Lesotho,broadband_fixed,exact,2024,0.379434958926989
+LSO,Lesotho,n_public_icc_programs_score,exact,,3.0
+LSO,Lesotho,creative_services_exports,exact,,12000000
+LSO,Lesotho,unctad_ecommerce_index,missing,,
+LSO,Lesotho,domestic_market_estimate,exact,,45435189.090221465
+LSO,Lesotho,financial_inclusion,exact,2024,61.5710444951092
+LSO,Lesotho,wipo_gii_score,exact,,15.4
+LSO,Lesotho,odf_culture_oda,missing,,
+LSO,Lesotho,oxford_ai_readiness_score,exact,,21.56
+LSO,Lesotho,wipo_ip_score,exact,,12.2
+LSO,Lesotho,business_start_days,missing,,
+LSO,Lesotho,electricity_access,exact,2023,57.3
+LSO,Lesotho,ratified_unesco_2005,exact,,1.0
+LSO,Lesotho,rule_of_law,missing,,
+LSO,Lesotho,fc_opportunities_count,exact,,0
+NAM,Namibia,tourist_arrivals,exact,2020,187100.006103516
+NAM,Namibia,has_collective_management_society,exact,,1.0
+NAM,Namibia,mobile_money_rate,missing,,
+NAM,Namibia,gdp_growth_5yr_avg,exact,,3.71154502416731
+NAM,Namibia,rd_gdp_ratio,exact,2022,0.64636
+NAM,Namibia,creative_goods_exports,exact,,48000000
+NAM,Namibia,budget_culture_gdp,missing,,
+NAM,Namibia,has_culture_ministry,exact,,1.0
+NAM,Namibia,internet_penetration,exact,2024,64.87460327
+NAM,Namibia,has_national_icc_fund,exact,,1.0
+NAM,Namibia,afrihubs_count,exact,,3.0
+NAM,Namibia,mobile_subscriptions,exact,2024,85.1648988113055
+NAM,Namibia,cpi_score,exact,,52.0
+NAM,Namibia,n_international_festivals,exact,,5.0
+NAM,Namibia,broadband_fixed,exact,2024,2.83462992194067
+NAM,Namibia,n_public_icc_programs_score,exact,,5.0
+NAM,Namibia,creative_services_exports,exact,,95000000
+NAM,Namibia,unctad_ecommerce_index,missing,,
+NAM,Namibia,domestic_market_estimate,exact,,267447090.2343206
+NAM,Namibia,financial_inclusion,exact,2024,72.9187672893525
+NAM,Namibia,wipo_gii_score,exact,,27.5
+NAM,Namibia,odf_culture_oda,missing,,
+NAM,Namibia,oxford_ai_readiness_score,exact,,36.71
+NAM,Namibia,wipo_ip_score,exact,,24.3
+NAM,Namibia,business_start_days,missing,,
+NAM,Namibia,electricity_access,exact,2023,56.7
+NAM,Namibia,ratified_unesco_2005,exact,,1.0
+NAM,Namibia,rule_of_law,missing,,
+NAM,Namibia,fc_opportunities_count,exact,,0
+ZAF,South Africa,tourist_arrivals,exact,2020,3886600.09765625
+ZAF,South Africa,has_collective_management_society,exact,,1.0
+ZAF,South Africa,mobile_money_rate,missing,,
+ZAF,South Africa,gdp_growth_5yr_avg,exact,,0.534843531905139
+ZAF,South Africa,rd_gdp_ratio,exact,2022,0.61479
+ZAF,South Africa,creative_goods_exports,exact,,1850000000
+ZAF,South Africa,budget_culture_gdp,missing,,
+ZAF,South Africa,has_culture_ministry,exact,,1.0
+ZAF,South Africa,internet_penetration,exact,2024,78.35759735
+ZAF,South Africa,has_national_icc_fund,exact,,1.0
+ZAF,South Africa,afrihubs_count,exact,,28.0
+ZAF,South Africa,mobile_subscriptions,exact,2024,179.336329840585
+ZAF,South Africa,cpi_score,exact,,41.0
+ZAF,South Africa,n_international_festivals,exact,,25.0
+ZAF,South Africa,broadband_fixed,exact,2024,5.34791194620067
+ZAF,South Africa,n_public_icc_programs_score,exact,,8.0
+ZAF,South Africa,creative_services_exports,exact,,3400000000
+ZAF,South Africa,unctad_ecommerce_index,missing,,
+ZAF,South Africa,domestic_market_estimate,exact,,8022899967.471698
+ZAF,South Africa,financial_inclusion,exact,2024,81.1259662052011
+ZAF,South Africa,wipo_gii_score,exact,,38.6
+ZAF,South Africa,odf_culture_oda,missing,,
+ZAF,South Africa,oxford_ai_readiness_score,exact,,58.62
+ZAF,South Africa,wipo_ip_score,exact,,35.4
+ZAF,South Africa,business_start_days,missing,,
+ZAF,South Africa,electricity_access,exact,2023,87.7
+ZAF,South Africa,ratified_unesco_2005,exact,,1.0
+ZAF,South Africa,rule_of_law,missing,,
+ZAF,South Africa,fc_opportunities_count,exact,,0
