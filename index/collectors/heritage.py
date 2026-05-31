@@ -1,9 +1,9 @@
 """Heritage Foundation Index of Economic Freedom 2026 — African countries.
 
 Three sub-pillars used as proxies for x_gov when WB WGI is missing/imputed :
-  - Property Rights (PR)      → component of Rule of Law
+  - Property Rights (PR)        → component of Rule of Law
   - Judicial Effectiveness (JE) → component of Rule of Law
-  - Government Integrity (GI)  → proxy for Government Effectiveness
+  - Government Integrity (GI)   → proxy for Government Effectiveness
 
 All values are 0-100 scale (higher = better).
 """
@@ -11,10 +11,8 @@ import json, logging, time
 from pathlib import Path
 
 logger = logging.getLogger(__name__)
-
 URL = "https://www.heritage.org/index/explore"
 
-# 2026 data — manually verified from Heritage Foundation Index of Economic Freedom
 DATA_2026 = {
     "ZAF": {
         "property_rights": 48.8,
@@ -275,10 +273,10 @@ DATA_2026 = {
         "rl_proxy": 4.45
     },
     "SSD": {
-        "property_rights": NaN,
-        "judicial_effectiveness": NaN,
-        "government_integrity": NaN,
-        "rl_proxy": NaN
+        "property_rights": null,
+        "judicial_effectiveness": null,
+        "government_integrity": null,
+        "rl_proxy": null
     },
     "SEN": {
         "property_rights": 57.4,
@@ -349,15 +347,17 @@ def collect(cache_dir):
         logger.info("Heritage cache hit")
         return json.loads(cache_file.read_text())
 
-    logger.info("Loading Heritage Foundation 2026 dataset (54 African countries)…")
+    logger.info("Loading Heritage Foundation 2026 — %d countries", len(DATA_2026))
     data = {}
     for iso, vals in DATA_2026.items():
+        if vals.get("property_rights") is None:
+            continue  # skip incomplete entries
         meta_base = {
             "year": 2026,
             "source": "Heritage Foundation — Index of Economic Freedom 2026",
             "source_url": URL,
             "is_estimate": False,
-            "method": "Annual published dataset, manually verified",
+            "method": "Annual published dataset",
         }
         data[iso] = {
             "heritage_property_rights": {
