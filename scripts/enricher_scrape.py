@@ -315,19 +315,33 @@ def fetch_opportunities():
 
 
 def push_enrichment(opp_id: int, payload: dict, score: int) -> bool:
+    """POST to FC API with retry on 503 (o2switch firewall throttling)."""
     body = {**payload, "enrichi_score": score,
             "apply_to_fiche": score >= AUTO_THRESHOLD}
-    try:
-        r = requests.post(f"{FC_API_URL}/api/opportunites/{opp_id}/enrich",
-                          headers={"Authorization": f"Bearer {FC_API_KEY}",
-                                   "Content-Type": "application/json"},
-                          json=body, timeout=30)
-        if not r.ok:
-            logger.warning("Enrich PUT %d: %d %s", opp_id, r.status_code, r.text[:150])
-        return r.ok
-    except Exception as e:
-        logger.warning("Enrich error %d: %s", opp_id, e)
-        return False
+    headers = {
+        "Authorization": f"Bearer {FC_API_KEY}",
+        "Content-Type":  "application/json",
+        "Accept":        "application/json",
+        "User-Agent":    "FCEnricher/1.0",
+    }
+    # Up to 3 attempts with backoff if firewall blocks
+    for attempt in range(3):
+        try:
+            r = requests.post(f"{FC_API_URL}/api/opportunites/{opp_id}/enrich",
+                              headers=headers, json=body, timeout=30)
+            if r.status_code in (503, 429, 502):
+                wait = 8 * (attempt + 1)
+                logger.warning("Firewall %d for #%d — wait %ds (attempt %d)",
+                               r.status_code, opp_id, wait, attempt + 1)
+                time.sleep(wait)
+                continue
+            if not r.ok:
+                logger.warning("Enrich PUT %d: %d %s", opp_id, r.status_code, r.text[:150])
+            return r.ok
+        except Exception as e:
+            logger.warning("Enrich error %d: %s", opp_id, e)
+            if attempt < 2: time.sleep(5)
+    return False
 
 
 # ── Main pipeline ───────────────────────────────────────────────────────────
@@ -449,7 +463,7 @@ def main():
         except Exception as e:
             logger.error("Error #%s: %s", opp.get("id"), e)
             results.append({"id": opp.get("id"), "ok": False, "score": 0})
-        time.sleep(0.5)  # polite throttle
+        time.sleep(2.0)  # respect o2switch firewall
 
     total = len(results)
     ok = sum(1 for r in results if r.get("ok"))
