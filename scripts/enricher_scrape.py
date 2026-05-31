@@ -119,8 +119,7 @@ def extract_text(html_bytes: bytes) -> str:
         soup = BeautifulSoup(html_bytes, "html.parser")
         for tag in soup(["script", "style", "nav", "footer", "header", "aside"]):
             tag.decompose()
-        return soup.get_text(separator="
-", strip=True)
+        return soup.get_text(separator="\n", strip=True)
     except Exception:
         return ""
 
