@@ -45,18 +45,18 @@ HEADERS = {"User-Agent": UA, "Accept-Language": "fr,en;q=0.7"}
 # ── Regex patterns ──────────────────────────────────────────────────────────
 
 EMAIL_RX = re.compile(
-    r"\b([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})\b"
+    r"([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})"
 )
 PHONE_RX = re.compile(
     r"\+?\d[\d\s().-]{8,18}\d"
 )
 DATE_RX_PATTERNS = [
     # ISO YYYY-MM-DD
-    (re.compile(r"\b(20\d{2})-(\d{1,2})-(\d{1,2})\b"), "%Y-%m-%d"),
+    (re.compile(r"(20\d{2})-(\d{1,2})-(\d{1,2})"), "%Y-%m-%d"),
     # DD/MM/YYYY
-    (re.compile(r"\b(\d{1,2})/(\d{1,2})/(20\d{2})\b"), "%d/%m/%Y"),
+    (re.compile(r"(\d{1,2})/(\d{1,2})/(20\d{2})"), "%d/%m/%Y"),
     # DD-MM-YYYY
-    (re.compile(r"\b(\d{1,2})-(\d{1,2})-(20\d{2})\b"), "%d-%m-%Y"),
+    (re.compile(r"(\d{1,2})-(\d{1,2})-(20\d{2})"), "%d-%m-%Y"),
 ]
 
 # Section header keywords (lowercase, accents removed)
@@ -86,7 +86,7 @@ def _normalize(s: str) -> str:
 
 # ── Fetcher ─────────────────────────────────────────────────────────────────
 
-def fetch_page(url: str, timeout: int = 20) -> tuple:
+def fetch_page(url: str, timeout: int = 10) -> tuple:
     """Return (status_code, html_bytes, final_url)."""
     try:
         r = requests.get(url, headers=HEADERS, timeout=timeout, allow_redirects=True, verify=True)
@@ -119,7 +119,8 @@ def extract_text(html_bytes: bytes) -> str:
         soup = BeautifulSoup(html_bytes, "html.parser")
         for tag in soup(["script", "style", "nav", "footer", "header", "aside"]):
             tag.decompose()
-        return soup.get_text(separator="\n", strip=True)
+        return soup.get_text(separator="
+", strip=True)
     except Exception:
         return ""
 
@@ -228,7 +229,8 @@ def extract_section(text: str, keywords: list) -> str:
     # Get original case text after this position
     snippet = text[best_pos:best_pos + 2000]
     # Cut at next heading-like line (>30 chars uppercase) or end
-    lines = snippet.split("\n")
+    lines = snippet.split("
+")
     out_lines = []
     seen_first = False
     for line in lines:
@@ -241,7 +243,8 @@ def extract_section(text: str, keywords: list) -> str:
         out_lines.append(line)
         if line_strip: seen_first = True
         if len(out_lines) > 30: break
-    return "\n".join(out_lines).strip()[:1500]
+    return "
+".join(out_lines).strip()[:1500]
 
 
 def parse_documents_list(section_text: str) -> list:
@@ -249,7 +252,8 @@ def parse_documents_list(section_text: str) -> list:
     if not section_text: return []
     docs = []
     # Look for bullet/numbered lines
-    for line in section_text.split("\n"):
+    for line in section_text.split("
+"):
         line = line.strip()
         if not line: continue
         # Bullet patterns
@@ -386,7 +390,8 @@ def enrich_one(opp: dict) -> dict:
     process_steps = []
     if process_section:
         # Parse numbered/bullet lines from process section
-        for i, line in enumerate(process_section.split("\n"), 1):
+        for i, line in enumerate(process_section.split("
+"), 1):
             line = line.strip()
             if not line: continue
             if re.match(r"^(?:[-*•]|\d+[.)]\s)", line):
