@@ -1,0 +1,49 @@
+name: FC Enrich (scrape)
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'  # every 30 min — scraping is fast & no quota issue
+  workflow_dispatch:
+    inputs:
+      batch_size:
+        description: 'Opp à enrichir par run'
+        required: false
+        default: '30'
+      force_all:
+        description: 'Force re-scrape even recently enriched'
+        required: false
+        default: 'false'
+        type: choice
+        options: ['false', 'true']
+      opp_id:
+        description: 'ID spécifique (vide = batch)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+      - run: pip install -r requirements.txt
+      - name: Run scrape enricher
+        env:
+          FC_API_URL: ${{ secrets.FC_API_URL }}
+          FC_API_KEY: ${{ secrets.FC_API_KEY }}
+          AUTO_MODE:  ${{ github.event_name == 'schedule' && '1' || '0' }}
+          BATCH_SIZE: ${{ github.event.inputs.batch_size || '30' }}
+          FORCE_ALL:  ${{ github.event.inputs.force_all == 'true' && '1' || '0' }}
+          OPP_ID:     ${{ github.event.inputs.opp_id }}
+        run: python scripts/enricher_scrape.py
