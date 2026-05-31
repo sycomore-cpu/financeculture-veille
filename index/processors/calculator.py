@@ -1,6 +1,6 @@
 """Compute 5 dimensions and R per Dombou, Jekinnou & Bassy (2025).
-v3 : x_gov enriched with Heritage Foundation 2026 sub-pillars (PR, JE, GI).
-     Rule of law now uses Heritage proxy when WB Rule of Law is imputed.
+v4 : Elasticities refined via NotebookLM documentary review.
+     α=0.35 (financing dominant) · γ=0.25 (gov·AI) · β=0.20 (digital) · δ=0.20 (market).
 """
 import math, logging
 from processors.normalizer import normalize_column, min_max_normalize
@@ -8,7 +8,13 @@ from processors.imputer import impute
 
 logger = logging.getLogger(__name__)
 
-ALPHA = BETA = GAMMA = DELTA = 0.25
+# ── New elasticities from NotebookLM documentary review ──────────────────────
+ALPHA = 0.35   # x_fin — Goulot d'étranglement n°1 (63% des entreprises)
+BETA  = 0.20   # x_dig — Distribution, mais fracture digitale
+GAMMA = 0.25   # x_AI · x_gov — Prérequis légal absolu
+DELTA = 0.20   # x_mkt — Potentiel ZLECAf mais part export 2.9%
+
+assert abs(ALPHA + BETA + GAMMA + DELTA - 1.0) < 1e-9, "Elasticities must sum to 1"
 
 X_FIN_FIELDS = [
     ("financial_inclusion",              2.5, False),
@@ -34,16 +40,14 @@ X_AI_FIELDS = [
 ]
 X_AI_DIVISOR = 6.0
 
-# x_gov v3 — Heritage data replaces imputed WB values
-# Total weight = 10.5; Heritage contributes 4.5/10.5 = 43%
+# x_gov v4 — pure Heritage 2026 + TI + WIPO (no WB WGI deprecated codes)
 X_GOV_FIELDS = [
-    ("heritage_rule_of_law_proxy",    2.5, False),  # PR + JE avg
-    ("heritage_government_integrity", 2.0, False),  # GI
-    ("cpi_score",                     2.0, False),  # TI 2024
-    ("wipo_ip_score",                 1.5, False),  # WIPO 2024
-    ("ratified_unesco_2005",          0.5, False),  # curated
+    ("heritage_rule_of_law_proxy",        3.0, False),  # PR + JE avg
+    ("heritage_government_integrity",     2.5, False),  # GI
+    ("cpi_score",                         2.0, False),  # TI 2024
+    ("wipo_ip_score",                     1.5, False),  # WIPO 2024
+    ("ratified_unesco_2005",              0.5, False),
     ("has_collective_management_society", 1.0, False),
-    ("rule_of_law",                   1.0, False),  # WB WGI (when available)
 ]
 X_GOV_DIVISOR = 10.5
 
@@ -74,9 +78,8 @@ def compute_derived(raw):
         gdp = vals.get("gdp_per_capita", {}).get("value") if isinstance(vals.get("gdp_per_capita"), dict) else vals.get("gdp_per_capita")
         pop = vals.get("population", {}).get("value") if isinstance(vals.get("population"), dict) else vals.get("population")
         if gdp and pop and gdp > 0 and pop > 0:
-            total_economy = gdp * pop
             vals["domestic_market_size_log"] = {
-                "value": math.log10(total_economy),
+                "value": math.log10(gdp * pop),
                 "year": "computed",
                 "source": "Computed from WB GDP/cap × population",
                 "source_url": "",
@@ -127,6 +130,7 @@ def compute_all(raw):
         eps = 1e-3
         f = max(x_fin, eps); d = max(x_dig, eps)
         a = max(x_ai, eps);  g = max(x_gov, eps); m = max(x_mkt, eps)
+        # Multiplicative resilience function with NEW elasticities
         R = (f ** ALPHA) * (d ** BETA) * ((a * g) ** GAMMA) * (m ** DELTA)
 
         dims[iso] = {
