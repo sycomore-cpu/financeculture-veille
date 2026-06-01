@@ -241,8 +241,7 @@ def extract_section(text: str, keywords: list) -> str:
         out_lines.append(line)
         if line_strip: seen_first = True
         if len(out_lines) > 30: break
-    return "
-".join(out_lines).strip()[:1500]
+    return "\n".join(out_lines).strip()[:1500]
 
 
 def parse_documents_list(section_text: str) -> list:
@@ -250,8 +249,7 @@ def parse_documents_list(section_text: str) -> list:
     if not section_text: return []
     docs = []
     # Look for bullet/numbered lines
-    for line in section_text.split("
-"):
+    for line in section_text.split("\n"):
         line = line.strip()
         if not line: continue
         # Bullet patterns
@@ -388,8 +386,7 @@ def enrich_one(opp: dict) -> dict:
     process_steps = []
     if process_section:
         # Parse numbered/bullet lines from process section
-        for i, line in enumerate(process_section.split("
-"), 1):
+        for i, line in enumerate(process_section.split("\n"), 1):
             line = line.strip()
             if not line: continue
             if re.match(r"^(?:[-*•]|\d+[.)]\s)", line):
