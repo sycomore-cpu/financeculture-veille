@@ -228,8 +228,7 @@ def extract_section(text: str, keywords: list) -> str:
     # Get original case text after this position
     snippet = text[best_pos:best_pos + 2000]
     # Cut at next heading-like line (>30 chars uppercase) or end
-    lines = snippet.split("
-")
+    lines = snippet.split("\n")
     out_lines = []
     seen_first = False
     for line in lines:
