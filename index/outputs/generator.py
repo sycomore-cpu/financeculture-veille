@@ -173,12 +173,23 @@ def write_xlsx(dims, raw, flags, norm_fields, out_dir):
     ws3 = wb.create_sheet("3. Calcul des dimensions")
     ws3["A1"] = "Détail des calculs — chaque ligne montre la contribution d'un indicateur à sa dimension."
     ws3["A1"].font = Font(bold=True, size=12)
-    ws3.merge_cells("A1:H1")
+    ws3.merge_cells("A1:J1")
 
     headers3 = ["Pays","ISO3","Dimension","Indicateur","Valeur brute",
                 "Normalisé 0-1","Poids","Contribution (=Normalisé × Poids)"]
     for col, h in enumerate(headers3, 1):
         c = ws3.cell(3, col, h); c.fill = header_fill; c.font = header_font
+
+    # New columns: add Statut (mesuré/imputé) + show real value used
+    headers3 = ["Pays","ISO3","Dimension","Indicateur","Valeur brute mesurée",
+                "Statut donnée","Valeur utilisée","Normalisé 0-1","Poids",
+                "Contribution (=Normalisé × Poids)"]
+    # Re-write headers
+    for col, h in enumerate(headers3, 1):
+        c = ws3.cell(3, col, h); c.fill = header_fill; c.font = header_font
+
+    imputed_fill = PatternFill("solid", start_color="FFF8E8")
+    measured_fill = PatternFill("solid", start_color="EAF2EE")
 
     current_row = 4
     for iso in sorted(ISO3_TO_INFO.keys()):
@@ -187,22 +198,42 @@ def write_xlsx(dims, raw, flags, norm_fields, out_dir):
             for field, weight in fields:
                 raw_v = _get(raw.get(iso, {}).get(field))
                 norm_v = norm_fields.get(field, {}).get(iso)
+                status = flags.get(iso, {}).get(field, "unknown")
                 ws3.cell(current_row, 1, info.get("name_fr", info.get("name", "")))
                 ws3.cell(current_row, 2, iso)
                 ws3.cell(current_row, 3, dim)
                 ws3.cell(current_row, 4, field)
+                # Col E: original raw measure (or "—" if missing)
                 ws3.cell(current_row, 5, raw_v if raw_v is not None else "—")
-                ws3.cell(current_row, 6, round(norm_v, 4) if norm_v is not None else "—")
-                ws3.cell(current_row, 7, weight)
-                # FORMULE vivante : =F × G
-                contrib_cell = ws3.cell(current_row, 8)
+                # Col F: Statut donnée
+                status_labels = {
+                    "exact": "Mesuré",
+                    "imputed": "Imputé (médiane régionale)",
+                    "imputed_continental": "Imputé (médiane continentale)",
+                    "missing": "Manquant",
+                }
+                status_cell = ws3.cell(current_row, 6, status_labels.get(status, status))
+                if status == "exact":
+                    status_cell.fill = measured_fill
+                elif status in ("imputed", "imputed_continental"):
+                    status_cell.fill = imputed_fill
+                # Col G: actual value used in calculation (incl. imputed)
+                cell_data = raw.get(iso, {}).get(field, {})
+                used_v = cell_data.get("value") if isinstance(cell_data, dict) else cell_data
+                ws3.cell(current_row, 7, round(used_v, 3) if used_v is not None else "—")
+                # Col H: normalised
+                ws3.cell(current_row, 8, round(norm_v, 4) if norm_v is not None else "—")
+                # Col I: weight
+                ws3.cell(current_row, 9, weight)
+                # Col J: contribution = H × I (live formula)
+                contrib_cell = ws3.cell(current_row, 10)
                 if norm_v is not None:
-                    contrib_cell.value = f"=F{current_row}*G{current_row}"
+                    contrib_cell.value = f"=H{current_row}*I{current_row}"
                     contrib_cell.font = formula_font
                 else:
                     contrib_cell.value = "—"
                 current_row += 1
-    for col, w in zip("ABCDEFGH", [20, 7, 9, 32, 18, 13, 9, 22]):
+    for col, w in zip("ABCDEFGHIJ", [20, 7, 9, 32, 18, 24, 14, 13, 9, 22]):
         ws3.column_dimensions[col].width = w
     ws3.freeze_panes = "A4"
 
