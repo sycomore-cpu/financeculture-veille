@@ -150,13 +150,29 @@ def compute_all(raw):
     for rank, iso in enumerate(sorted_iso, start=1):
         dims[iso]["rank_africa"] = rank
 
+    # Propagate imputed values back into raw for transparency in exports
     for iso in raw:
         for field in all_fields:
+            imputed_val = flat[iso].get(field)
+            status = flags.get(iso, {}).get(field, "unknown")
+
             if field not in raw[iso] or not isinstance(raw[iso].get(field), dict):
+                # Field was not present at all
                 raw[iso][field] = {
-                    "value": flat[iso].get(field), "year": None,
-                    "source": "Curated / Imputed", "source_url": "",
-                    "is_estimate": True, "method": flags[iso].get(field, "unknown"),
+                    "value": imputed_val, "year": None,
+                    "source": "Curated / Imputed",
+                    "source_url": "",
+                    "is_estimate": True,
+                    "method": status,
                 }
+            else:
+                # Field exists. If it was imputed, update value + add note
+                cell = raw[iso][field]
+                if status in ("imputed", "imputed_continental") and imputed_val is not None:
+                    cell["value_original"] = cell.get("value")  # preserve original (None)
+                    cell["value"] = imputed_val
+                    cell["is_estimate"] = True
+                    cell["imputation"] = status
+                    cell["method"] = cell.get("method", "") + f" | Imputation: {status}"
 
     return dims, flags, raw, norm_fields
