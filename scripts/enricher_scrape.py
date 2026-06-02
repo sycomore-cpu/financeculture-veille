@@ -13,7 +13,7 @@ Much more reliable than AI for basic fields. AI tier (Grok/Gemini) is reserved
 for opportunities where deeper structured extraction is needed.
 """
 import json, logging, os, re, sys, time
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urljoin, urlparse, urlencode
 import requests
 from bs4 import BeautifulSoup
 
@@ -85,6 +85,111 @@ def _normalize(s: str) -> str:
 
 
 # ── Fetcher ─────────────────────────────────────────────────────────────────
+
+
+
+# ── URL recovery via DuckDuckGo (no API key needed) ─────────────────────────
+
+DDG_HEADERS = {
+    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 FCBot/1.0",
+    "Accept": "text/html",
+}
+
+# Sites to deprioritize in search results (aggregators, news)
+NOISE_DOMAINS = {
+    "wikipedia.org", "facebook.com", "twitter.com", "x.com", "linkedin.com",
+    "instagram.com", "youtube.com", "vimeo.com", "medium.com",
+    "fundsforngos.org",  # aggregator
+    "afri-carrieres.com",
+    "crocinfos.net",
+    "africaeuropeinnovation.net",
+    "cfo-ea.com",
+}
+
+
+def normalize_url(url: str) -> str:
+    """Add https:// if scheme is missing."""
+    if not url: return ""
+    url = url.strip()
+    if not url: return ""
+    if not re.match(r'^https?://', url):
+        url = "https://" + url.lstrip("/")
+    return url
+
+
+def is_useful_domain(url: str) -> bool:
+    """Check if URL is on a useful (non-noise) domain."""
+    domain = urlparse(url).netloc.lower().replace("www.", "")
+    return not any(noise in domain for noise in NOISE_DOMAINS)
+
+
+def ddg_search(query: str, max_results: int = 5) -> list:
+    """Use DuckDuckGo HTML interface to find URLs (no key needed)."""
+    try:
+        params = {"q": query, "kl": "wt-wt"}
+        url = "https://html.duckduckgo.com/html/?" + urlencode(params)
+        r = requests.post(url, headers=DDG_HEADERS, timeout=15)
+        if not r.ok:
+            return []
+        soup = BeautifulSoup(r.content, "html.parser")
+        results = []
+        for a in soup.find_all("a", class_="result__a"):
+            href = a.get("href", "")
+            if href and "uddg=" in href:
+                # DDG wraps result URLs
+                import urllib.parse as up
+                qs = up.parse_qs(up.urlparse(href).query)
+                href = qs.get("uddg", [None])[0]
+            if href and href.startswith("http") and is_useful_domain(href):
+                results.append(href)
+            if len(results) >= max_results:
+                break
+        return results
+    except Exception as e:
+        logger.debug("DDG search failed: %s", e)
+        return []
+
+
+def find_official_url(titre: str, organisme: str) -> str:
+    """Try to find the official application page via DDG."""
+    queries = []
+    if organisme:
+        queries.append(f'"{organisme}" {titre} apply candidature')
+        queries.append(f'{organisme} {titre} eligibility')
+    queries.append(f'{titre} application official site')
+
+    for q in queries:
+        results = ddg_search(q, max_results=3)
+        if results:
+            return results[0]
+        time.sleep(0.5)
+    return ""
+
+
+def follow_subpages(html_bytes: bytes, base_url: str, max_pages: int = 3) -> list:
+    """Find subpages within the same domain matching keywords (about, eligibility, apply...)."""
+    KEYWORDS = ["eligibil", "apply", "candidat", "about", "guideline", "conditions",
+                "comment", "process", "document", "criteria", "criter"]
+    try:
+        soup = BeautifulSoup(html_bytes, "html.parser")
+        base_domain = urlparse(base_url).netloc
+        found = []
+        for a in soup.find_all("a", href=True):
+            href = a["href"].strip()
+            full = urljoin(base_url, href)
+            if urlparse(full).netloc != base_domain:
+                continue
+            full_lower = full.lower()
+            label_lower = (a.get_text() or "").strip().lower()
+            if any(kw in full_lower or kw in label_lower for kw in KEYWORDS):
+                if full not in found and full != base_url:
+                    found.append(full)
+            if len(found) >= max_pages:
+                break
+        return found[:max_pages]
+    except Exception:
+        return []
+
 
 def fetch_page(url: str, timeout: int = 10) -> tuple:
     """Return (status_code, html_bytes, final_url)."""
@@ -348,29 +453,59 @@ def push_enrichment(opp_id: int, payload: dict, score: int) -> bool:
 
 def enrich_one(opp: dict) -> dict:
     opp_id = opp.get("id")
-    url = opp.get("url") or opp.get("source_url")
+    url = normalize_url(opp.get("url") or opp.get("source_url") or "")
     titre = opp.get("titre", "")
+    organisme = opp.get("organisme", "")
     logger.info("▶ #%s %s — %s", opp_id, titre[:55], url[:60] if url else "(no URL)")
 
+    # URL discovery via DDG if missing or noise domain
+    discovered_via_search = False
+    if not url or not is_useful_domain(url):
+        logger.info("   URL missing or noise domain → DDG search")
+        new_url = find_official_url(titre, organisme)
+        if new_url:
+            url = new_url
+            discovered_via_search = True
+            logger.info("   ✓ Found URL: %s", url[:70])
+
     if not url:
-        push_enrichment(opp_id, {"enrichi_status": "failed"}, 0)
+        push_enrichment(opp_id, {"enrichi_status": "failed",
+                                 "enrichi_meta": {"reason": "no_url_findable"}}, 0)
         return {"id": opp_id, "ok": False, "score": 0}
 
-    # Step 1: Fetch
+    # Step 1: Fetch main page
     status, html, final_url = fetch_page(url)
-    if status == 0 or not html:
+
+    # If fetch fails, try DDG-recovered URL
+    if (status == 0 or status == 404 or not html) and not discovered_via_search:
+        logger.info("   Main fetch failed (status %d) → DDG search", status)
+        new_url = find_official_url(titre, organisme)
+        if new_url and new_url != url:
+            url = new_url
+            status, html, final_url = fetch_page(url)
+            discovered_via_search = True
+
+    if status == 0 or status == 404 or not html:
         push_enrichment(opp_id, {"enrichi_status": "failed",
-                                  "enrichi_meta": {"reason": "fetch_failed"}}, 0)
+                                 "enrichi_meta": {"reason": f"fetch_failed_{status}"}}, 0)
         return {"id": opp_id, "ok": False, "score": 0}
 
-    if status == 404:
-        push_enrichment(opp_id, {"enrichi_status": "failed",
-                                  "enrichi_meta": {"reason": "url_404"}}, 0)
-        return {"id": opp_id, "ok": False, "score": 0}
+    # Step 1b: Multi-page crawl — fetch up to 2 subpages and merge their text
+    extra_texts = []
+    sub_urls = follow_subpages(html, final_url, max_pages=2)
+    for sub_url in sub_urls:
+        sc, sub_html, _ = fetch_page(sub_url, timeout=12)
+        if sc == 200 and sub_html:
+            sub_text = extract_text(sub_html)
+            if sub_text and len(sub_text) > 200:
+                extra_texts.append(sub_text)
+        time.sleep(0.5)
 
     # Step 2: Extract
     domain = urlparse(final_url).netloc
     text = extract_text(html)
+    if extra_texts:
+        text = text + "\n\n" + "\n\n".join(extra_texts)
     meta_desc = extract_meta_description(html)
     emails = extract_emails(text, base_domain=domain.replace("www.", ""))
     phones = extract_phones(text)
@@ -425,11 +560,13 @@ def enrich_one(opp: dict) -> dict:
     # Step 5: Score
     score = score_confidence(payload)
     payload["enrichi_meta"] = {
-        "provider":    "scrape",
+        "provider":    "scrape_v2",
         "status":      status,
         "domain":      domain,
         "found_docs":  len(documents),
         "found_steps": len(process_steps),
+        "subpages_crawled":  len(extra_texts),
+        "url_via_search":    discovered_via_search,
         "scraped_at":  time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
     }
 
