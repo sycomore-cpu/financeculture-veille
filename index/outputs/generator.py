@@ -196,7 +196,12 @@ def write_xlsx(dims, raw, flags, norm_fields, out_dir):
         info = ISO3_TO_INFO[iso]
         for dim, (fields, divisor) in DIM_SPECS.items():
             for field, weight in fields:
-                raw_v = _get(raw.get(iso, {}).get(field))
+                cell_data = raw.get(iso, {}).get(field, {})
+                # ORIGINAL measured value (None if was imputed)
+                if isinstance(cell_data, dict) and "value_original" in cell_data:
+                    raw_v = cell_data["value_original"]   # None when source missing
+                else:
+                    raw_v = _get(cell_data)
                 norm_v = norm_fields.get(field, {}).get(iso)
                 status = flags.get(iso, {}).get(field, "unknown")
                 ws3.cell(current_row, 1, info.get("name_fr", info.get("name", "")))
@@ -218,7 +223,6 @@ def write_xlsx(dims, raw, flags, norm_fields, out_dir):
                 elif status in ("imputed", "imputed_continental"):
                     status_cell.fill = imputed_fill
                 # Col G: actual value used in calculation (incl. imputed)
-                cell_data = raw.get(iso, {}).get(field, {})
                 used_v = cell_data.get("value") if isinstance(cell_data, dict) else cell_data
                 ws3.cell(current_row, 7, round(used_v, 3) if used_v is not None else "—")
                 # Col H: normalised
