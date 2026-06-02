@@ -151,22 +151,13 @@ def ddg_search(query: str, max_results: int = 5) -> list:
 
 
 def find_official_url(titre: str, organisme: str) -> str:
-    """Try to find the official application page via DDG."""
-    queries = []
-    if organisme:
-        queries.append(f'"{organisme}" {titre} apply candidature')
-        queries.append(f'{organisme} {titre} eligibility')
-    queries.append(f'{titre} application official site')
-
-    for q in queries:
-        results = ddg_search(q, max_results=3)
-        if results:
-            return results[0]
-        time.sleep(0.5)
-    return ""
+    """Try to find the official application page via DDG (single query, fast)."""
+    query = f"{organisme} {titre}".strip() if organisme else titre
+    results = ddg_search(query, max_results=3)
+    return results[0] if results else ""
 
 
-def follow_subpages(html_bytes: bytes, base_url: str, max_pages: int = 3) -> list:
+def follow_subpages(html_bytes: bytes, base_url: str, max_pages: int = 2) -> list:
     """Find subpages within the same domain matching keywords (about, eligibility, apply...)."""
     KEYWORDS = ["eligibil", "apply", "candidat", "about", "guideline", "conditions",
                 "comment", "process", "document", "criteria", "criter"]
@@ -492,7 +483,7 @@ def enrich_one(opp: dict) -> dict:
 
     # Step 1b: Multi-page crawl — fetch up to 2 subpages and merge their text
     extra_texts = []
-    sub_urls = follow_subpages(html, final_url, max_pages=2)
+    sub_urls = follow_subpages(html, final_url, max_pages=1)
     for sub_url in sub_urls:
         sc, sub_html, _ = fetch_page(sub_url, timeout=12)
         if sc == 200 and sub_html:
@@ -600,7 +591,7 @@ def main():
         except Exception as e:
             logger.error("Error #%s: %s", opp.get("id"), e)
             results.append({"id": opp.get("id"), "ok": False, "score": 0})
-        time.sleep(2.0)  # respect o2switch firewall
+        time.sleep(1.2)  # mild throttle
 
     total = len(results)
     ok = sum(1 for r in results if r.get("ok"))
