@@ -25,10 +25,11 @@ GROK_URL    = "https://api.x.ai/v1/chat/completions"
 GROK_MODEL  = os.environ.get("GROK_MODEL", "grok-4-fast-non-reasoning")
 GEMINI_URL  = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
 
-BATCH_SIZE   = int(os.environ.get("BATCH_SIZE", "15"))
-FORCE_ALL    = os.environ.get("FORCE_ALL", "0") == "1"
-SINGLE_ID    = os.environ.get("OPP_ID", "").strip()
-AUTO_MODE    = os.environ.get("AUTO_MODE", "0") == "1"  # cron mode → strict filter
+BATCH_SIZE     = int(os.environ.get("BATCH_SIZE", "15"))
+FORCE_ALL      = os.environ.get("FORCE_ALL", "0") == "1"
+SINGLE_ID      = os.environ.get("OPP_ID", "").strip()
+AUTO_MODE      = os.environ.get("AUTO_MODE", "0") == "1"
+STATUS_FILTER  = os.environ.get("STATUS_FILTER", "").strip()  # "failed" → Tier 2 recovery mode
 AUTO_THRESHOLD = 90
 
 # Rate limits per provider (free tier safe)
@@ -254,7 +255,8 @@ def fetch_opportunities_to_enrich() -> list:
 
     params = {"limit": BATCH_SIZE}
     if FORCE_ALL: params["force"] = "1"
-    if AUTO_MODE: params["auto"] = "1"  # only published 3h+ ago AND never enriched
+    if AUTO_MODE: params["auto"] = "1"
+    if STATUS_FILTER: params["status"] = STATUS_FILTER  # Tier 2 mode: only failed opps
 
     try:
         r = requests.get(
@@ -382,9 +384,9 @@ def main():
     logger.info("═══════════════════════════════════════════════")
     logger.info("FC Opportunity Enricher v2")
     logger.info("Provider: %s%s", provider, fallback)
-    logger.info("Mode: %s | Batch: %d | Force: %s | Auto: %s",
+    logger.info("Mode: %s | Batch: %d | Force: %s | Auto: %s | Status filter: %s",
                 f"single-id={SINGLE_ID}" if SINGLE_ID else "batch",
-                BATCH_SIZE, FORCE_ALL, AUTO_MODE)
+                BATCH_SIZE, FORCE_ALL, AUTO_MODE, STATUS_FILTER or "—")
     logger.info("═══════════════════════════════════════════════")
 
     opps = fetch_opportunities_to_enrich()
