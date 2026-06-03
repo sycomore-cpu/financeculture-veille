@@ -246,8 +246,8 @@ def push_enrichment(opp_id, payload, score):
             r = requests.post(f"{FC_API_URL}/api/opportunites/{opp_id}/enrich",
                               headers=headers, json=body, timeout=30)
             if r.status_code in (503, 429, 502):
-                wait = 8 * (attempt + 1)
-                logger.warning("Firewall %d for #%d — wait %ds", r.status_code, opp_id, wait)
+                wait = 30 + 30 * attempt   # 30 / 60 / 90
+                logger.warning("Firewall %d for #%d — wait %ds (attempt %d)", r.status_code, opp_id, wait, attempt+1)
                 time.sleep(wait)
                 continue
             if not r.ok:
@@ -343,6 +343,21 @@ def enrich_one(opp):
             try: payload[k] = float(payload[k])
             except (ValueError, TypeError): payload[k] = None
 
+    # Trim payload to avoid o2switch firewall 503 on large POSTs
+    if isinstance(payload.get("description_longue"), str):
+        payload["description_longue"] = payload["description_longue"][:3000]
+    if isinstance(payload.get("description_courte"), str):
+        payload["description_courte"] = payload["description_courte"][:500]
+    if isinstance(payload.get("prerequis"), str):
+        payload["prerequis"] = payload["prerequis"][:1500]
+    for key in ("documents_requis", "processus_candidature", "criteres_evaluation"):
+        if isinstance(payload.get(key), list):
+            payload[key] = payload[key][:6]
+            for item in payload[key]:
+                if isinstance(item, dict):
+                    for k, v in list(item.items()):
+                        if isinstance(v, str) and len(v) > 300:
+                            item[k] = v[:300]
     success = push_enrichment(opp_id, payload, score)
     auto = score >= AUTO_THRESHOLD
     logger.info("  → score %d/100 · %s · %s",
@@ -377,7 +392,7 @@ def main():
         except Exception as e:
             logger.error("Error #%s: %s", opp.get("id"), e)
             results.append({"id": opp.get("id"), "ok": False, "score": 0})
-        time.sleep(2.5)  # Groq 30 RPM = 1 every 2s
+        time.sleep(8.0)  # respect o2switch firewall on POST
 
     total = len(results)
     ok = sum(1 for r in results if r.get("ok"))
