@@ -17,13 +17,13 @@ on:
         required: false
         default: ''
       mode:
-        description: 'Mode : full (mapping complet) | news (actualités) | discovery'
+        description: 'Mode'
         required: false
         default: 'full'
         type: choice
         options: ['full', 'news', 'discovery']
 
-  # Mise à jour hebdomadaire automatique des pays déjà mappés (tous les lundis 7h UTC)
+  # Mise à jour hebdomadaire automatique (lundi 7h UTC)
   schedule:
     - cron: '0 7 * * 1'
 
@@ -47,22 +47,29 @@ jobs:
           cache: 'pip'
 
       - name: Install dependencies
-        run: pip install -r requirements.txt google-generativeai
+        run: pip install -r requirements.txt google-generativeai openai
 
-      - name: Run ecosystem mapper
+      - name: Run ecosystem mapper (manual)
+        if: github.event_name == 'workflow_dispatch'
         env:
           FC_API_URL:     ${{ secrets.FC_API_URL }}
           FC_API_KEY:     ${{ secrets.FC_API_KEY }}
+          XAI_API_KEY:    ${{ secrets.XAI_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          # Manual trigger: use provided values
-          PAYS_CODE:  ${{ github.event.inputs.pays_code || '' }}
-          PAYS_NOM:   ${{ github.event.inputs.pays_nom || '' }}
-          PAYS_REGION:${{ github.event.inputs.region || '' }}
-          MODE:       ${{ github.event.inputs.mode || 'news' }}
-          AUTO_MODE:  ${{ github.event_name == 'schedule' && '1' || '0' }}
-        run: |
-          if [ "$AUTO_MODE" = "1" ]; then
-            # Weekly update mode: fetch countries "done" and update their news
-            python scripts/ecosystem_weekly_update.py
-          else
-            python scripts/ecosystem_mapper.py
+          PAYS_CODE:      ${{ github.event.inputs.pays_code }}
+          PAYS_NOM:       ${{ github.event.inputs.pays_nom }}
+          PAYS_REGION:    ${{ github.event.inputs.region }}
+          MODE:           ${{ github.event.inputs.mode }}
+          AUTO_MODE:      "0"
+        run: python scripts/ecosystem_mapper.py
+
+      - name: Run weekly update (scheduled)
+        if: github.event_name == 'schedule'
+        env:
+          FC_API_URL:     ${{ secrets.FC_API_URL }}
+          FC_API_KEY:     ${{ secrets.FC_API_KEY }}
+          XAI_API_KEY:    ${{ secrets.XAI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          AUTO_MODE:      "1"
+          MODE:           "news"
+        run: python scripts/ecosystem_weekly_update.py
