@@ -12,9 +12,10 @@ from typing import Optional
 import requests
 
 # ── IA providers ───────────────────────────────────────────────────────────────
-GROQ_API_KEY   = os.environ.get("GROQ_API_KEY", "")
-XAI_API_KEY    = os.environ.get("XAI_API_KEY", "")
-GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
+OPENROUTER_API_KEY = os.environ.get("OPENROUTER_API_KEY", "")
+GROQ_API_KEY       = os.environ.get("GROQ_API_KEY", "")
+XAI_API_KEY        = os.environ.get("XAI_API_KEY", "")
+GEMINI_API_KEY     = os.environ.get("GEMINI_API_KEY", "")
 
 try:
     from openai import OpenAI as _OpenAI
@@ -40,6 +41,7 @@ PAYS_REGION = os.environ.get("PAYS_REGION", "")
 MODE        = os.environ.get("MODE", "full")
 AUTO_MODE   = os.environ.get("AUTO_MODE", "1") == "1"
 
+OPENROUTER_DELAY = 3.0  # OpenRouter free tier ~50 req/min
 GROQ_DELAY   = 2.0    # Groq is fast
 XAI_DELAY    = 4.0
 GEMINI_DELAY = 7.0
@@ -50,7 +52,7 @@ HEADERS_API = {
     "Authorization": f"Bearer {FC_API_KEY}",
     "Content-Type":  "application/json",
     "Accept":        "application/json",
-    "User-Agent":    "FCEcosystem/1.0",
+    "User-Agent":    "Mozilla/5.0 (compatible; FCEcosystemMapper/1.0; +https://financeculture.fr)",
 }
 
 # ── Sectors ────────────────────────────────────────────────────────────────────
@@ -75,7 +77,17 @@ class AIClient:
     def __init__(self):
         self.providers = []   # list of (name, client_or_model, model_str, delay)
 
-        # 1. Groq (groq.com — fast, generous free tier)
+        # 1. OpenRouter (free tier Llama-3.3-70b, prioritaire)
+        if HAS_OPENAI and OPENROUTER_API_KEY:
+            client = _OpenAI(
+                api_key=OPENROUTER_API_KEY,
+                base_url="https://openrouter.ai/api/v1",
+                default_headers={"HTTP-Referer": "https://financeculture.fr", "X-Title": "FinanceCulture Ecosystem Mapper"},
+            )
+            self.providers.append(("OpenRouter", client, "meta-llama/llama-3.3-70b-instruct:free", OPENROUTER_DELAY))
+            logger.info("IA provider: OpenRouter (Llama-3.3-70b free) — prioritaire")
+
+        # 2. Groq (groq.com — fast, generous free tier)
         if HAS_OPENAI and GROQ_API_KEY:
             client = _OpenAI(api_key=GROQ_API_KEY, base_url="https://api.groq.com/openai/v1")
             self.providers.append(("Groq", client, "llama-3.3-70b-versatile", GROQ_DELAY))
