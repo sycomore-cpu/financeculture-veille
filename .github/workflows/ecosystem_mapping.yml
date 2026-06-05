@@ -1,0 +1,68 @@
+name: FC Ecosystem Mapping
+
+on:
+  # Manuel : déclenché depuis l'admin FinanceCulture ou GitHub
+  workflow_dispatch:
+    inputs:
+      pays_code:
+        description: 'Code ISO pays (ex: SN, MA, NG)'
+        required: true
+        default: 'SN'
+      pays_nom:
+        description: 'Nom du pays'
+        required: false
+        default: ''
+      region:
+        description: 'Région africaine'
+        required: false
+        default: ''
+      mode:
+        description: 'Mode : full (mapping complet) | news (actualités) | discovery'
+        required: false
+        default: 'full'
+        type: choice
+        options: ['full', 'news', 'discovery']
+
+  # Mise à jour hebdomadaire automatique des pays déjà mappés (tous les lundis 7h UTC)
+  schedule:
+    - cron: '0 7 * * 1'
+
+permissions:
+  contents: read
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  map:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt google-generativeai
+
+      - name: Run ecosystem mapper
+        env:
+          FC_API_URL:     ${{ secrets.FC_API_URL }}
+          FC_API_KEY:     ${{ secrets.FC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          # Manual trigger: use provided values
+          PAYS_CODE:  ${{ github.event.inputs.pays_code || '' }}
+          PAYS_NOM:   ${{ github.event.inputs.pays_nom || '' }}
+          PAYS_REGION:${{ github.event.inputs.region || '' }}
+          MODE:       ${{ github.event.inputs.mode || 'news' }}
+          AUTO_MODE:  ${{ github.event_name == 'schedule' && '1' || '0' }}
+        run: |
+          if [ "$AUTO_MODE" = "1" ]; then
+            # Weekly update mode: fetch countries "done" and update their news
+            python scripts/ecosystem_weekly_update.py
+          else
+            python scripts/ecosystem_mapper.py
