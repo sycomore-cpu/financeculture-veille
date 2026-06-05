@@ -1,7 +1,6 @@
 name: FC Ecosystem Mapping
 
 on:
-  # Manuel : déclenché depuis l'admin FinanceCulture ou GitHub
   workflow_dispatch:
     inputs:
       pays_code:
@@ -23,7 +22,7 @@ on:
         type: choice
         options: ['full', 'news', 'discovery']
 
-  # Mise à jour hebdomadaire automatique (lundi 7h UTC)
+  # Mise à jour hebdomadaire (lundi 7h UTC)
   schedule:
     - cron: '0 7 * * 1'
 
@@ -54,6 +53,7 @@ jobs:
         env:
           FC_API_URL:     ${{ secrets.FC_API_URL }}
           FC_API_KEY:     ${{ secrets.FC_API_KEY }}
+          GROQ_API_KEY:   ${{ secrets.GROQ_API_KEY }}
           XAI_API_KEY:    ${{ secrets.XAI_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PAYS_CODE:      ${{ github.event.inputs.pays_code }}
@@ -68,6 +68,7 @@ jobs:
         env:
           FC_API_URL:     ${{ secrets.FC_API_URL }}
           FC_API_KEY:     ${{ secrets.FC_API_KEY }}
+          GROQ_API_KEY:   ${{ secrets.GROQ_API_KEY }}
           XAI_API_KEY:    ${{ secrets.XAI_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           AUTO_MODE:      "1"
