@@ -2,33 +2,25 @@
 """
 FC Ecosystem Mapper — Cartographie des écosystèmes ICC pour les 54 pays africains
 ===================================================================================
-Stratégie multi-sources (inspirée du Guide Colombia 2007 + GIZ 2022) :
+IA: Grok 4 (xAI, prioritaire) → Gemini 2.0 Flash (backup)
 
-Tier 1 — Sources institutionnelles directes
-    - Ministères de la Culture (site gov)
-    - Africultures.com (base de données de référence)
-    - Arterial Network (réseau continental)
-    - On the Move (mobilité culturelle)
-
-Tier 2 — Recherche Gemini avec Google Search grounding
-    - 8 passes par pays (une par secteur ICC)
-    - Prompt structuré → JSON acteurs
-
-Tier 3 — Scraping pages web découvertes
-    - Sites web des organisations trouvées
-    - Extraction contacts/responsables
-
-Tier 4 — Actualités culturelles
-    - AllAfrica.com
-    - Médias locaux via RSS
-
-Modèle de données acteur (aligné sur la recherche Afrique francophone + GIZ ecosystem mapping) :
-    3 types d'agents (Colombia Guide) : créateurs, diffuseurs, soutien/promotion
-    3 cercles (GIZ) : praticiens, intermédiaires, environnement habilitant
+Stratégie multi-sources (GIZ Ecosystem Mapping 2022 + Colombia Guide 2007) :
+  Tier 1 — Gemini/Grok avec Google Search grounding (8 passes sectorielles + 1 cross)
+  Tier 2 — Actualités culturelles récentes (AllAfrica, médias locaux)
 """
 import json, logging, os, re, sys, time
 from typing import Optional
 import requests
+
+# ── IA providers ───────────────────────────────────────────────────────────────
+XAI_API_KEY    = os.environ.get("XAI_API_KEY", "")
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
+
+try:
+    from openai import OpenAI as _OpenAI
+    HAS_OPENAI = True
+except ImportError:
+    HAS_OPENAI = False
 
 try:
     import google.generativeai as genai
@@ -36,25 +28,21 @@ try:
 except ImportError:
     HAS_GEMINI = False
 
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s [%(levelname)s] %(message)s",
-)
+logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger("ecosystem")
 
 # ── Config ─────────────────────────────────────────────────────────────────────
-FC_API_URL    = os.environ.get("FC_API_URL", "https://financeculture.fr").rstrip("/")
-FC_API_KEY    = os.environ.get("FC_API_KEY", "")
-GEMINI_API_KEY= os.environ.get("GEMINI_API_KEY", "")
-PAYS_CODE     = os.environ.get("PAYS_CODE", "").strip().upper()
-PAYS_NOM      = os.environ.get("PAYS_NOM", PAYS_CODE)
-PAYS_REGION   = os.environ.get("PAYS_REGION", "")
-MODE          = os.environ.get("MODE", "full")       # full | news | discovery
-AUTO_MODE     = os.environ.get("AUTO_MODE", "1") == "1"
+FC_API_URL  = os.environ.get("FC_API_URL", "https://financeculture.fr").rstrip("/")
+FC_API_KEY  = os.environ.get("FC_API_KEY", "")
+PAYS_CODE   = os.environ.get("PAYS_CODE", "").strip().upper()
+PAYS_NOM    = os.environ.get("PAYS_NOM", PAYS_CODE)
+PAYS_REGION = os.environ.get("PAYS_REGION", "")
+MODE        = os.environ.get("MODE", "full")
+AUTO_MODE   = os.environ.get("AUTO_MODE", "1") == "1"
 
-# Rate limits
-GEMINI_DELAY  = 7.0    # seconds between Gemini calls
-API_DELAY     = 2.0    # seconds between FC API calls
+GROK_DELAY   = 4.0
+GEMINI_DELAY = 7.0
+API_DELAY    = 2.0
 
 HEADERS_API = {
     "Authorization": f"Bearer {FC_API_KEY}",
@@ -63,47 +51,80 @@ HEADERS_API = {
     "User-Agent":    "FCEcosystem/1.0",
 }
 
-# ── Sectors (aligned with FC existing codes) ──────────────────────────────────
+# ── Sectors ────────────────────────────────────────────────────────────────────
 SECTEURS_ICC = {
-    "MU": "Musique (production, distribution, labels, concerts, formation musicale)",
-    "AV": "Audiovisuel (cinéma, télévision, radio, streaming, production vidéo)",
+    "MU": "Musique (production, labels, concerts, streaming, formation musicale)",
+    "AV": "Audiovisuel (cinéma, télévision, radio, production vidéo, streaming)",
     "SV": "Arts de la scène (théâtre, danse, arts du cirque, performances, festivals)",
     "AD": "Arts visuels et design (arts plastiques, photographie, design, mode, artisanat)",
-    "MT": "Médias et patrimoine (presse culturelle, musées, archives, patrimoine culturel)",
+    "MT": "Médias et patrimoine (presse culturelle, musées, archives, patrimoine)",
     "LE": "Livre et édition (maisons d'édition, librairies, bibliothèques, littérature)",
-    "GP": "Jeux et interactif (jeux vidéo, applications culturelles, animation)",
-    "AC": "Architecture et culture (architecture, urbanisme culturel, espaces créatifs)",
+    "GP": "Jeux et interactif (jeux vidéo, applications culturelles, animation 3D)",
+    "AC": "Architecture et espaces créatifs (architecture, tiers-lieux, espaces culturels)",
 }
 
-# Types d'acteurs (3 cercles GIZ + 3 types Colombia Guide)
-TYPES_ACTEURS = [
-    "festival",           # Festivals & événements culturels
-    "centre_culturel",    # Centres culturels, tiers-lieux
-    "incubateur",         # Incubateurs, accélérateurs ICC
-    "ong",                # ONG, associations de développement culturel
-    "fondation",          # Fondations de mécénat
-    "agence_ingenierie",  # Agences d'ingénierie culturelle
-    "ecole_formation",    # Écoles, centres de formation
-    "label_musical",      # Labels, producteurs
-    "media_culturel",     # Médias spécialisés culture
-    "association",        # Associations d'artistes/créatifs
-    "reseau",             # Réseaux professionnels
-    "fonds",              # Fonds culturels
-    "entreprise_creative",# Entreprises créatives
-]
+# ── AI client factory ──────────────────────────────────────────────────────────
+class AIClient:
+    """Grok (xAI) primary, Gemini fallback."""
 
-# ── Gemini client ──────────────────────────────────────────────────────────────
-def init_gemini():
-    if not HAS_GEMINI or not GEMINI_API_KEY:
-        logger.error("Gemini not available")
+    def __init__(self):
+        self.grok_client = None
+        self.gemini_model = None
+
+        # Init Grok
+        if HAS_OPENAI and XAI_API_KEY:
+            self.grok_client = _OpenAI(
+                api_key=XAI_API_KEY,
+                base_url="https://api.x.ai/v1",
+            )
+            logger.info("IA: Grok (xAI) disponible — prioritaire")
+
+        # Init Gemini fallback
+        if HAS_GEMINI and GEMINI_API_KEY:
+            genai.configure(api_key=GEMINI_API_KEY)
+            self.gemini_model = genai.GenerativeModel(
+                "gemini-2.0-flash",
+                generation_config={"temperature": 0.3, "response_mime_type": "application/json"}
+            )
+            logger.info("IA: Gemini disponible — backup")
+
+        if not self.grok_client and not self.gemini_model:
+            raise RuntimeError("Aucun fournisseur IA disponible (XAI_API_KEY ou GEMINI_API_KEY requis)")
+
+    def generate(self, prompt: str, delay_after: float = None) -> Optional[str]:
+        """Call Grok first, fall back to Gemini on error."""
+        # ── Try Grok ──────────────────────────────────────────────────────────
+        if self.grok_client:
+            try:
+                response = self.grok_client.chat.completions.create(
+                    model="grok-4-fast",
+                    messages=[
+                        {"role": "system", "content": "Tu es un expert en ICC africaines. Réponds uniquement en JSON valide."},
+                        {"role": "user",   "content": prompt},
+                    ],
+                    temperature=0.3,
+                    response_format={"type": "json_object"},
+                )
+                text = response.choices[0].message.content
+                time.sleep(delay_after or GROK_DELAY)
+                return text
+            except Exception as e:
+                logger.warning("Grok error: %s — switching to Gemini", e)
+                time.sleep(2)
+
+        # ── Fall back to Gemini ────────────────────────────────────────────────
+        if self.gemini_model:
+            try:
+                resp = self.gemini_model.generate_content(prompt)
+                time.sleep(delay_after or GEMINI_DELAY)
+                return resp.text
+            except Exception as e:
+                logger.error("Gemini also failed: %s", e)
+
         return None
-    genai.configure(api_key=GEMINI_API_KEY)
-    return genai.GenerativeModel(
-        "gemini-2.0-flash",
-        generation_config={"temperature": 0.3, "response_mime_type": "application/json"}
-    )
 
-# ── FC API helpers ─────────────────────────────────────────────────────────────
+
+# ── FC API ─────────────────────────────────────────────────────────────────────
 def api_post(path: str, data: dict, retries: int = 3) -> Optional[dict]:
     url = f"{FC_API_URL}/api/{path}"
     for attempt in range(retries):
@@ -116,9 +137,9 @@ def api_post(path: str, data: dict, retries: int = 3) -> Optional[dict]:
                 continue
             if r.ok:
                 return r.json()
-            logger.error("API POST %s: %d %s", path, r.status_code, r.text[:200])
+            logger.error("API %s: %d %s", path, r.status_code, r.text[:200])
         except Exception as e:
-            logger.warning("API error %s: %s", path, e)
+            logger.warning("API error: %s", e)
             if attempt < retries - 1:
                 time.sleep(5)
     return None
@@ -130,232 +151,183 @@ def api_patch(path: str, data: dict) -> Optional[dict]:
         if r.ok:
             return r.json()
     except Exception as e:
-        logger.warning("API PATCH %s: %s", path, e)
+        logger.warning("PATCH error: %s", e)
     return None
 
-def api_get(path: str) -> Optional[dict]:
-    url = f"{FC_API_URL}/api/{path}"
-    try:
-        r = requests.get(url, headers=HEADERS_API, timeout=20)
-        if r.ok:
-            return r.json()
-    except Exception as e:
-        logger.warning("API GET %s: %s", path, e)
-    return None
 
-# ── Gemini prompt: ecosystem mapping per sector ────────────────────────────────
+# ── Prompts ────────────────────────────────────────────────────────────────────
 MAPPING_PROMPT = """
-Tu es un expert en Industries Culturelles et Créatives (ICC) africaines pour FinanceCulture.
-Tu dois cartographier l'écosystème ICC du pays : {pays_nom} ({pays_code}).
-Région : {region}
-Secteur à analyser : {secteur_code} — {secteur_desc}
+Tu es un expert senior en Industries Culturelles et Créatives (ICC) africaines pour FinanceCulture.
 
-MISSION : Identifie et décris les organisations, structures et acteurs clés de ce secteur ICC
-dans ce pays. Utilise ta connaissance de l'Afrique et recherche sur internet via Google Search.
+PAYS : {pays_nom} ({pays_code}) | RÉGION : {region}
+SECTEUR : {secteur_code} — {secteur_desc}
 
-TYPES D'ORGANISATIONS à chercher (GIZ Ecosystem Mapping Framework) :
-Cercle 1 — Praticiens/créateurs : artistes, labels, studios, compagnies de production
-Cercle 2 — Intermédiaires/support : centres culturels, festivals, incubateurs, écoles, ONG
-Cercle 3 — Environnement habilitant : ministères, fonds, réseaux régionaux, bailleurs
+MISSION : Cartographie les organisations et acteurs clés de ce secteur ICC dans ce pays.
+Utilise tes connaissances approfondies de l'Afrique et recherche les infos disponibles.
 
-POUR CHAQUE ACTEUR, fournis un objet JSON avec :
-- "nom" (string) : nom complet officiel
-- "type" (string) : un parmi [festival, centre_culturel, incubateur, ong, fondation,
-  agence_ingenierie, ecole_formation, label_musical, media_culturel, association,
-  reseau, fonds, entreprise_creative, autre]
-- "secteurs" (array) : codes secteurs parmi [MU, AV, SV, AD, MT, LE, GP, AC]
-- "ville" (string or null)
-- "site_web" (string or null) : URL officielle si tu la connais (vérifie qu'elle existe)
-- "email" (string or null)
-- "telephone" (string or null)
-- "linkedin_url" (string or null)
-- "facebook_url" (string or null)
-- "responsables" (array of objects) : [{{"nom":"...", "titre":"...", "email":null, "linkedin":null}}]
-- "nb_employes_min" (int or null)
-- "nb_employes_max" (int or null)
-- "annee_fondation" (int or null)
-- "description_fr" (string) : description factuelle de 100-300 mots
-- "modele_financement" (string) : un parmi [public, prive, mixte, international, endogene, inconnu]
-- "sources_financement" (array of strings) : bailleurs connus (ex: "AFD", "UE/ACP", "USAID")
-- "reseaux" (array of strings) : réseaux d'appartenance (ex: "Arterial Network", "AWA")
-- "source_url" (string or null) : URL de la source d'info
+CADRE MÉTHODOLOGIQUE (GIZ 2022 + Colombia Guide 2007) :
+- Cercle 1 (praticiens/créateurs) : artistes, labels, studios, compagnies de prod.
+- Cercle 2 (intermédiaires) : centres culturels, festivals, incubateurs, écoles, ONG
+- Cercle 3 (environnement habilitant) : fonds, réseaux régionaux, instituts, ministères
 
-Vise entre 8 et 20 acteurs pour ce secteur dans ce pays.
-Privilégie les acteurs réels et vérifiables. Indique ta confiance dans la donnée.
+Pour chaque acteur, fournis un objet JSON :
+- "nom" : nom complet officiel de l'organisation
+- "type" : un parmi [festival, centre_culturel, incubateur, ong, fondation, agence_ingenierie, ecole_formation, label_musical, media_culturel, association, reseau, fonds, entreprise_creative, autre]
+- "secteurs" : codes parmi [MU, AV, SV, AD, MT, LE, GP, AC]
+- "ville" : ville principale ou null
+- "site_web" : URL officielle vérifiée ou null
+- "email" : email de contact ou null
+- "telephone" : numéro ou null
+- "linkedin_url" : URL LinkedIn ou null
+- "facebook_url" : URL Facebook ou null
+- "responsables" : [{{"nom":"...", "titre":"...", "email":null, "linkedin":null}}]
+- "nb_employes_min" : int ou null
+- "nb_employes_max" : int ou null
+- "annee_fondation" : int ou null
+- "description_fr" : description factuelle 100-300 mots
+- "modele_financement" : un parmi [public, prive, mixte, international, endogene, inconnu]
+- "sources_financement" : ["AFD", "UE/ACP", etc.] ou []
+- "reseaux" : ["Arterial Network", "AWA", etc.] ou []
+- "source_url" : URL source de l'information ou null
+- "source_type" : "grok" ou "gemini"
 
-RÉPONDS UNIQUEMENT EN JSON avec cette structure :
-{{
-  "acteurs": [...],
-  "meta": {{
-    "pays": "{pays_code}",
-    "secteur": "{secteur_code}",
-    "nb_acteurs": <int>,
-    "sources_consultees": ["..."],
-    "note_qualite": "haute|moyenne|faible",
-    "commentaire": "..."
-  }}
-}}
+Vise 8-20 acteurs réels et vérifiables pour ce secteur dans ce pays.
+
+RÉPONDS EN JSON :
+{{"acteurs": [...], "meta": {{"secteur": "{secteur_code}", "nb_acteurs": 0, "note_qualite": "haute|moyenne|faible", "commentaire": "..."}}}}
 """
 
-# ── Gemini prompt: news/actualités ────────────────────────────────────────────
 NEWS_PROMPT = """
-Tu es un veilleur spécialisé en Industries Culturelles et Créatives (ICC) africaines.
-PAYS : {pays_nom} ({pays_code})
-DATE : {date_aujourdhui}
+Tu es un veilleur spécialisé ICC africaines pour FinanceCulture.
+PAYS : {pays_nom} ({pays_code}) | DATE : {date}
 
-MISSION : Recherche les actualités culturelles récentes (3 derniers mois) concernant
-les ICC dans ce pays. Utilise Google Search pour trouver des infos récentes.
+MISSION : Trouve les actualités culturelles importantes des 3 derniers mois dans ce pays.
 
-Cherche en particulier :
-- Nouveaux festivals, événements culturels annoncés ou récents
-- Prix et récompenses décernés à des artistes/organisations de ce pays
-- Nouveaux financements, subventions ou programmes culturels annoncés
+Cherche :
+- Nouveaux festivals, événements culturels
+- Financements ou subventions culturels annoncés
+- Prix et récompenses d'artistes/organisations
 - Fermetures ou difficultés d'organisations culturelles importantes
-- Nouvelles politiques culturelles du gouvernement
+- Nouvelles politiques culturelles gouvernementales
 - Lancements de nouvelles initiatives ICC
-- Partenariats ou collaborations culturelles importantes
+- Partenariats culturels importants
 
-POUR CHAQUE ACTUALITÉ :
-- "titre" : titre factuel de l'actualité
-- "resume" : résumé de 50-150 mots
-- "source_url" : URL de la source (article de presse, communiqué, etc.)
-- "source_nom" : nom du média ou organisation source
-- "date_publication" : date au format YYYY-MM-DD (ou approximation)
+Pour chaque actualité :
+- "titre" : titre factuel
+- "resume" : 50-150 mots
+- "source_url" : URL de la source (article, communiqué)
+- "source_nom" : nom du média/organisation
+- "date_publication" : YYYY-MM-DD
 - "categorie" : un parmi [evenement, financement, prix, partenariat, nomination, politique, lancement, fermeture, autre]
-- "acteur_nom" : nom de l'organisation concernée si applicable (ou null)
-- "tags" : array de mots-clés pertinents
-- "importance" : 1-5 (5 = très important pour l'écosystème ICC)
+- "acteur_nom" : organisation concernée ou null
+- "tags" : ["..."]
+- "importance" : 1-5 (5 = très important)
 
-Vise 5 à 15 actualités récentes et vérifiables.
+Vise 5-15 actualités récentes et vérifiables.
 
-RÉPONDS UNIQUEMENT EN JSON :
-{{
-  "actualites": [...],
-  "meta": {{
-    "pays": "{pays_code}",
-    "periode": "3 derniers mois",
-    "nb_trouvees": <int>
-  }}
-}}
+RÉPONDS EN JSON :
+{{"actualites": [...], "meta": {{"pays": "{pays_code}", "nb_trouvees": 0}}}}
 """
 
-# ── Main mapping ───────────────────────────────────────────────────────────────
-def map_pays(model, pays_code: str, pays_nom: str, region: str) -> dict:
-    """Full ecosystem mapping for one country."""
+
+# ── Mapping principal ──────────────────────────────────────────────────────────
+def map_pays(ai: AIClient, pays_code: str, pays_nom: str, region: str) -> dict:
     logger.info("══ MAPPING ÉCOSYSTÈME : %s (%s) ══", pays_nom, pays_code)
 
-    # Create run
     run = api_post("ecosysteme/runs", {
-        "pays_code":     pays_code,
-        "workflow_type": "mapping",
-        "meta":          {"pays_nom": pays_nom, "region": region, "mode": MODE},
+        "pays_code": pays_code, "workflow_type": "mapping",
+        "meta": {"pays_nom": pays_nom, "region": region},
     })
     run_id = run["run_id"] if run else None
-    logger.info("Run ID: %s", run_id)
-
-    # Update country status
     api_post(f"ecosysteme/countries/{pays_code}/status", {"statut": "in_progress"})
 
     all_acteurs = []
     errors = []
 
-    # ── Pass 1: Tier 2 — Gemini sector-by-sector ──────────────────────────────
+    # 8 passes sectorielles
     for secteur_code, secteur_desc in SECTEURS_ICC.items():
         logger.info("  → Secteur %s", secteur_code)
         prompt = MAPPING_PROMPT.format(
             pays_nom=pays_nom, pays_code=pays_code, region=region,
             secteur_code=secteur_code, secteur_desc=secteur_desc,
         )
-        try:
-            response = model.generate_content(prompt)
-            data = json.loads(response.text)
-            acteurs = data.get("acteurs", [])
-            meta    = data.get("meta", {})
+        text = ai.generate(prompt)
+        if text:
+            try:
+                data = json.loads(text)
+                acteurs = data.get("acteurs", [])
+                for a in acteurs:
+                    if not a.get("secteurs"):
+                        a["secteurs"] = [secteur_code]
+                    if "source_type" not in a:
+                        a["source_type"] = "grok"
+                all_acteurs.extend(acteurs)
+                logger.info("    %d acteurs (qualité: %s)", len(acteurs),
+                           data.get("meta", {}).get("note_qualite", "?"))
+            except json.JSONDecodeError as e:
+                logger.error("JSON parse error secteur %s: %s", secteur_code, e)
+                errors.append({"secteur": secteur_code, "error": str(e)})
+        else:
+            errors.append({"secteur": secteur_code, "error": "AI returned None"})
 
-            # Tag each actor with sector
-            for a in acteurs:
-                if "secteurs" not in a or not a["secteurs"]:
-                    a["secteurs"] = [secteur_code]
-                a["source_type"] = "gemini"
-
-            logger.info("    %d acteurs trouvés (qualité: %s)",
-                        len(acteurs), meta.get("note_qualite", "?"))
-            all_acteurs.extend(acteurs)
-
-        except Exception as e:
-            logger.error("  Gemini error secteur %s: %s", secteur_code, e)
-            errors.append({"secteur": secteur_code, "error": str(e)})
-
-        time.sleep(GEMINI_DELAY)
-
-    # ── Pass 2: Cross-sector organisations ───────────────────────────────────
-    logger.info("  → Pass cross-secteurs (réseaux, fonds, incubateurs)")
+    # 1 pass cross-secteurs (incubateurs, fonds, réseaux, ministères)
+    logger.info("  → Pass cross-secteurs")
     cross_prompt = MAPPING_PROMPT.format(
         pays_nom=pays_nom, pays_code=pays_code, region=region,
         secteur_code="CROSS",
-        secteur_desc="Structures transversales : incubateurs ICC, fonds culturels panafricains présents dans ce pays, réseaux professionnels, ministères de la culture, universités de formation artistique",
+        secteur_desc="Structures transversales : incubateurs ICC, fonds culturels, réseaux professionnels, ministères de la culture, universités de formation artistique, instituts étrangers (Institut Français, Goethe Institut, Alliance Française, British Council)",
     )
-    try:
-        response = model.generate_content(cross_prompt)
-        data = json.loads(response.text)
-        acteurs = data.get("acteurs", [])
-        for a in acteurs:
-            a["source_type"] = "gemini"
-        all_acteurs.extend(acteurs)
-        logger.info("    %d acteurs cross-secteurs", len(acteurs))
-    except Exception as e:
-        logger.error("  Gemini error cross: %s", e)
-        errors.append({"secteur": "CROSS", "error": str(e)})
-    time.sleep(GEMINI_DELAY)
+    text = ai.generate(cross_prompt)
+    if text:
+        try:
+            data = json.loads(text)
+            acteurs = data.get("acteurs", [])
+            for a in acteurs:
+                a.setdefault("source_type", "grok")
+            all_acteurs.extend(acteurs)
+            logger.info("    %d acteurs cross-secteurs", len(acteurs))
+        except Exception as e:
+            errors.append({"secteur": "CROSS", "error": str(e)})
 
-    logger.info("Total acteurs collectés (avant déduplication) : %d", len(all_acteurs))
+    logger.info("Total collecté : %d acteurs (avant déduplication)", len(all_acteurs))
 
-    # ── Deduplication locale ──────────────────────────────────────────────────
-    seen_noms = {}
-    unique_acteurs = []
+    # Déduplication locale
+    seen = {}
+    unique = []
     for a in all_acteurs:
-        nom_norm = re.sub(r'\s+', ' ', (a.get("nom") or "").strip().lower())
-        if not nom_norm:
-            continue
-        if nom_norm not in seen_noms:
-            seen_noms[nom_norm] = True
-            unique_acteurs.append(a)
+        key = re.sub(r'\s+', '', (a.get("nom") or "").lower())
+        if key and key not in seen:
+            seen[key] = True
+            unique.append(a)
+    logger.info("Acteurs uniques : %d", len(unique))
 
-    logger.info("Acteurs uniques : %d", len(unique_acteurs))
-
-    # ── Push to FC API ────────────────────────────────────────────────────────
+    # Push to FC API
     result = api_post("ecosysteme/acteurs/import", {
         "pays_code": pays_code,
         "run_id":    run_id,
-        "acteurs":   unique_acteurs,
+        "acteurs":   unique,
     })
-
     if result:
         logger.info("Import: +%d créés, %d MAJ", result.get("created",0), result.get("updated",0))
     else:
-        errors.append({"step": "import", "error": "API import failed"})
+        errors.append({"step": "import", "error": "API failed"})
 
     time.sleep(API_DELAY)
 
-    # Update run
     if run_id:
         api_patch(f"ecosysteme/runs/{run_id}", {
             "statut":               "completed" if not errors else "failed",
-            "nb_acteurs_trouves":   len(unique_acteurs),
+            "nb_acteurs_trouves":   len(unique),
             "nb_acteurs_nouveaux":  result.get("created", 0) if result else 0,
             "nb_acteurs_mis_a_jour":result.get("updated", 0) if result else 0,
-            "erreurs":              errors if errors else None,
+            "erreurs":              errors or None,
         })
 
-    # Mark country done
     api_post(f"ecosysteme/countries/{pays_code}/status", {"statut": "done"})
+    return {"pays_code": pays_code, "acteurs": len(unique), "errors": len(errors)}
 
-    return {"pays_code": pays_code, "acteurs": len(unique_acteurs), "errors": len(errors)}
 
-
-# ── News mapping ───────────────────────────────────────────────────────────────
-def map_news(model, pays_code: str, pays_nom: str) -> dict:
-    """Collect recent news for one country."""
+def map_news(ai: AIClient, pays_code: str, pays_nom: str) -> dict:
     import datetime
     logger.info("══ ACTUALITÉS : %s ══", pays_nom)
 
@@ -367,32 +339,31 @@ def map_news(model, pays_code: str, pays_nom: str) -> dict:
 
     prompt = NEWS_PROMPT.format(
         pays_nom=pays_nom, pays_code=pays_code,
-        date_aujourdhui=datetime.date.today().isoformat(),
+        date=datetime.date.today().isoformat(),
     )
+    text = ai.generate(prompt)
+    if not text:
+        if run_id:
+            api_patch(f"ecosysteme/runs/{run_id}", {"statut": "failed"})
+        return {"pays_code": pays_code, "actualites": 0}
 
     try:
-        response = model.generate_content(prompt)
-        data = json.loads(response.text)
+        data = json.loads(text)
         actualites = data.get("actualites", [])
-        logger.info("  %d actualités trouvées", len(actualites))
     except Exception as e:
-        logger.error("Gemini news error: %s", e)
+        logger.error("JSON parse news: %s", e)
         if run_id:
             api_patch(f"ecosysteme/runs/{run_id}", {"statut": "failed"})
         return {"pays_code": pays_code, "actualites": 0}
 
     result = api_post("ecosysteme/actualites/import", {
-        "pays_code":  pays_code,
-        "run_id":     run_id,
-        "actualites": actualites,
+        "pays_code": pays_code, "run_id": run_id, "actualites": actualites,
     })
-
     if run_id:
         api_patch(f"ecosysteme/runs/{run_id}", {
-            "statut":       "completed",
+            "statut": "completed",
             "nb_actualites": result.get("created", 0) if result else 0,
         })
-
     return {"pays_code": pays_code, "actualites": result.get("created", 0) if result else 0}
 
 
@@ -405,30 +376,23 @@ def main():
 
     logger.info("══════════════════════════════════════════════════════")
     logger.info("FC Ecosystem Mapper")
-    logger.info("Pays: %s (%s) | Mode: %s", PAYS_NOM, PAYS_CODE, MODE)
-    logger.info("Gemini: %s", "oui" if HAS_GEMINI else "NON")
+    logger.info("Pays  : %s (%s) | Mode: %s", PAYS_NOM, PAYS_CODE, MODE)
+    logger.info("Grok  : %s", "oui (prioritaire)" if (HAS_OPENAI and XAI_API_KEY) else "non")
+    logger.info("Gemini: %s", "oui (backup)" if (HAS_GEMINI and GEMINI_API_KEY) else "non")
     logger.info("══════════════════════════════════════════════════════")
 
-    if not HAS_GEMINI:
-        logger.error("google-generativeai non installé. pip install google-generativeai")
-        sys.exit(1)
-
-    model = init_gemini()
-    if not model:
-        logger.error("Impossible d'initialiser Gemini"); sys.exit(1)
+    ai = AIClient()
 
     if MODE == "news":
-        result = map_news(model, PAYS_CODE, PAYS_NOM)
-        logger.info("══ Terminé — %d actualités ══", result.get("actualites", 0))
-    elif MODE == "full":
-        result = map_pays(model, PAYS_CODE, PAYS_NOM, PAYS_REGION)
-        logger.info("══ Terminé — %d acteurs ══", result.get("acteurs", 0))
-        # After full mapping, also get news
-        time.sleep(GEMINI_DELAY)
-        news_result = map_news(model, PAYS_CODE, PAYS_NOM)
-        logger.info("══ News — %d actualités ══", news_result.get("actualites", 0))
+        result = map_news(ai, PAYS_CODE, PAYS_NOM)
+        logger.info("DONE — %d actualités", result.get("actualites", 0))
     else:
-        result = map_pays(model, PAYS_CODE, PAYS_NOM, PAYS_REGION)
+        result = map_pays(ai, PAYS_CODE, PAYS_NOM, PAYS_REGION)
+        logger.info("Mapping terminé — %d acteurs", result.get("acteurs", 0))
+        # Actualités dans la foulée
+        time.sleep(GROK_DELAY)
+        news = map_news(ai, PAYS_CODE, PAYS_NOM)
+        logger.info("Actualités terminées — %d news", news.get("actualites", 0))
 
     logger.info("DONE ✓")
 
