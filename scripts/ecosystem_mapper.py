@@ -77,15 +77,26 @@ class AIClient:
     def __init__(self):
         self.providers = []   # list of (name, client_or_model, model_str, delay)
 
-        # 1. OpenRouter (free tier Llama-3.3-70b, prioritaire)
+        # 1. OpenRouter — plusieurs modèles free en rotation pour éviter rate-limit upstream
         if HAS_OPENAI and OPENROUTER_API_KEY:
             client = _OpenAI(
                 api_key=OPENROUTER_API_KEY,
                 base_url="https://openrouter.ai/api/v1",
-                default_headers={"HTTP-Referer": "https://financeculture.fr", "X-Title": "FinanceCulture Ecosystem Mapper"},
+                default_headers={
+                    "HTTP-Referer": "https://financeculture.fr",
+                    "X-Title": "FinanceCulture Ecosystem Mapper",
+                },
             )
-            self.providers.append(("OpenRouter", client, "meta-llama/llama-3.3-70b-instruct:free", OPENROUTER_DELAY))
-            logger.info("IA provider: OpenRouter (Llama-3.3-70b free) — prioritaire")
+            # Chaque modèle = un provider distinct dans la liste (failover automatique)
+            for model_name in [
+                "meta-llama/llama-3.3-70b-instruct:free",
+                "deepseek/deepseek-chat-v3.1:free",
+                "google/gemini-2.0-flash-exp:free",
+                "meta-llama/llama-3.2-3b-instruct:free",
+            ]:
+                short_name = f"OpenRouter[{model_name.split('/')[-1].split(':')[0]}]"
+                self.providers.append((short_name, client, model_name, OPENROUTER_DELAY))
+            logger.info("IA provider: OpenRouter (4 modèles free en cascade) — prioritaire")
 
         # 2. Groq (groq.com — fast, generous free tier)
         if HAS_OPENAI and GROQ_API_KEY:
@@ -150,8 +161,17 @@ class AIClient:
                 except Exception as e:
                     err = str(e)
                     if "429" in err or "rate_limit" in err.lower():
-                        wait = min(30 * (attempt + 1), 90)
-                        logger.warning("%s rate limit — attente %ds", name, wait)
+                        # Tenter d'extraire retry_after_seconds depuis le message
+                        retry_after = None
+                        import re as _re
+                        m = _re.search(r"retry[_-]after[\"\\'\s:=]+(\d+)", err, _re.I)
+                        if m:
+                            retry_after = int(m.group(1))
+                        if retry_after and retry_after < 30:
+                            wait = retry_after + 2
+                        else:
+                            wait = min(10 * (attempt + 1), 30)
+                        logger.warning("%s rate limit — attente %ds (tentative %d)", name, wait, attempt+1)
                         time.sleep(wait)
                         continue
                     logger.error("%s error: %s", name, err[:200])
