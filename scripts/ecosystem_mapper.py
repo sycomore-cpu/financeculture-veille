@@ -329,16 +329,30 @@ def map_pays(ai: AIClient, pays_code: str, pays_nom: str, region: str) -> dict:
             unique.append(a)
     logger.info("Acteurs uniques : %d", len(unique))
 
-    # Push to FC API
-    result = api_post("ecosysteme/acteurs/import", {
-        "pays_code": pays_code, "run_id": run_id, "acteurs": unique,
-    })
-    if result:
-        logger.info("FC API import: +%d créés, %d MAJ", result.get("created", 0), result.get("updated", 0))
-    else:
-        errors.append({"step": "import", "error": "FC API import failed"})
+    # Push to FC API par chunks de 5 acteurs (firewall o2switch bloque payloads volumineux)
+    CHUNK_SIZE = 5
+    total_created = 0
+    total_updated = 0
+    chunks = [unique[i:i+CHUNK_SIZE] for i in range(0, len(unique), CHUNK_SIZE)]
+    logger.info("Import en %d chunks de %d acteurs max", len(chunks), CHUNK_SIZE)
 
-    time.sleep(API_DELAY)
+    for chunk_idx, chunk in enumerate(chunks, 1):
+        result = api_post("ecosysteme/acteurs/import", {
+            "pays_code": pays_code, "run_id": run_id, "acteurs": chunk,
+        })
+        if result:
+            c = result.get("created", 0)
+            u = result.get("updated", 0)
+            total_created += c
+            total_updated += u
+            logger.info("  Chunk %d/%d: +%d créés, %d MAJ", chunk_idx, len(chunks), c, u)
+        else:
+            logger.warning("  Chunk %d/%d FAILED (firewall ou validation)", chunk_idx, len(chunks))
+            errors.append({"step": f"import_chunk_{chunk_idx}", "error": "API failed"})
+        time.sleep(API_DELAY)  # 2s entre chunks pour ne pas trigger le firewall
+
+    logger.info("Import total: +%d créés, %d MAJ (sur %d acteurs envoyés)", total_created, total_updated, len(unique))
+    result = {"created": total_created, "updated": total_updated}
 
     if run_id:
         api_patch(f"ecosysteme/runs/{run_id}", {
