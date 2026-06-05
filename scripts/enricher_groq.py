@@ -179,8 +179,8 @@ def groq_extract(prompt, max_retries=3):
         try:
             r = requests.post(GROQ_URL, headers=headers, json=body, timeout=60)
             if r.status_code == 429:
-                wait = 20 * (attempt + 1)
-                logger.warning("Groq 429 — wait %ds", wait)
+                wait = 15  # short wait, then give up
+                logger.warning("Groq 429 — wait %ds (attempt %d/2)", wait, attempt+1)
                 time.sleep(wait)
                 continue
             if r.status_code >= 500:
@@ -348,6 +348,11 @@ def enrich_one(opp):
         payload["description_longue"] = payload["description_longue"][:3000]
     if isinstance(payload.get("description_courte"), str):
         payload["description_courte"] = payload["description_courte"][:500]
+    # Convert prerequis to string if LLM returned an array
+    if isinstance(payload.get("prerequis"), list):
+        payload["prerequis"] = "\n".join(
+            str(item) for item in payload["prerequis"] if item
+        )
     if isinstance(payload.get("prerequis"), str):
         payload["prerequis"] = payload["prerequis"][:1500]
     for key in ("documents_requis", "processus_candidature", "criteres_evaluation"):
