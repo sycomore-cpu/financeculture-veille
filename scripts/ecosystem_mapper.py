@@ -14,6 +14,7 @@ import requests
 # ── IA providers ───────────────────────────────────────────────────────────────
 OPENROUTER_API_KEY = os.environ.get("OPENROUTER_API_KEY", "")
 GROQ_API_KEY       = os.environ.get("GROQ_API_KEY", "")
+CEREBRAS_API_KEY   = os.environ.get("CEREBRAS_API_KEY", "")
 XAI_API_KEY        = os.environ.get("XAI_API_KEY", "")
 GEMINI_API_KEY     = os.environ.get("GEMINI_API_KEY", "")
 
@@ -43,6 +44,7 @@ AUTO_MODE   = os.environ.get("AUTO_MODE", "1") == "1"
 
 OPENROUTER_DELAY = 3.0  # OpenRouter free tier ~50 req/min
 GROQ_DELAY   = 2.0    # Groq is fast
+CEREBRAS_DELAY = 2.0  # Cerebras free tier ~30 req/min, very fast
 XAI_DELAY    = 4.0
 GEMINI_DELAY = 7.0
 API_DELAY    = 2.0
@@ -76,8 +78,15 @@ class AIClient:
 
     def __init__(self):
         self.providers = []   # list of (name, client_or_model, model_str, delay)
+        self.dead = set()     # provider names that exhausted their quota during this run
 
-        # 1. OpenRouter — plusieurs modèles free en rotation pour éviter rate-limit upstream
+        # 1. Cerebras (free tier 30 req/min, ultra fast, quota indépendant)
+        if HAS_OPENAI and CEREBRAS_API_KEY:
+            client = _OpenAI(api_key=CEREBRAS_API_KEY, base_url="https://api.cerebras.ai/v1")
+            self.providers.append(("Cerebras", client, "llama-3.3-70b", CEREBRAS_DELAY))
+            logger.info("IA provider: Cerebras (Llama-3.3-70b) — prioritaire")
+
+        # 2. OpenRouter — modèles free en rotation
         if HAS_OPENAI and OPENROUTER_API_KEY:
             client = _OpenAI(
                 api_key=OPENROUTER_API_KEY,
@@ -87,22 +96,20 @@ class AIClient:
                     "X-Title": "FinanceCulture Ecosystem Mapper",
                 },
             )
-            # Chaque modèle = un provider distinct dans la liste (failover automatique)
+            # Modèles validés disponibles en :free (les 2 retirés renvoyaient 404)
             for model_name in [
                 "meta-llama/llama-3.3-70b-instruct:free",
-                "deepseek/deepseek-chat-v3.1:free",
-                "google/gemini-2.0-flash-exp:free",
                 "meta-llama/llama-3.2-3b-instruct:free",
             ]:
                 short_name = f"OpenRouter[{model_name.split('/')[-1].split(':')[0]}]"
                 self.providers.append((short_name, client, model_name, OPENROUTER_DELAY))
-            logger.info("IA provider: OpenRouter (4 modèles free en cascade) — prioritaire")
+            logger.info("IA provider: OpenRouter (2 modèles free Llama)")
 
-        # 2. Groq (groq.com — fast, generous free tier)
+        # 3. Groq (groq.com — fast, generous free tier)
         if HAS_OPENAI and GROQ_API_KEY:
             client = _OpenAI(api_key=GROQ_API_KEY, base_url="https://api.groq.com/openai/v1")
             self.providers.append(("Groq", client, "llama-3.3-70b-versatile", GROQ_DELAY))
-            logger.info("IA provider: Groq (Llama-3.3-70b) — prioritaire")
+            logger.info("IA provider: Groq (Llama-3.3-70b)")
 
         # 2. xAI Grok (if key provided)
         if HAS_OPENAI and XAI_API_KEY:
@@ -128,8 +135,12 @@ class AIClient:
             )
 
     def generate(self, prompt: str) -> Optional[str]:
-        """Try each provider in order until one succeeds."""
+        """Try each provider in order until one succeeds.
+        Once a provider's quota is exhausted within this run, it is marked dead
+        and skipped for subsequent prompts (avoids burning 10+ min on backoffs)."""
         for name, client_or_model, model_str, delay in self.providers:
+            if name in self.dead:
+                continue
             text = self._try_provider(name, client_or_model, model_str, prompt, delay)
             if text:
                 return text
@@ -160,26 +171,36 @@ class AIClient:
                     return text
                 except Exception as e:
                     err = str(e)
+                    # 404 = modèle inexistant (ex: deepseek free retiré) → mort définitif
+                    if "404" in err or "No endpoints found" in err:
+                        logger.error("%s model not available (404) — marking dead", name)
+                        self.dead.add(name)
+                        break
                     if "429" in err or "rate_limit" in err.lower():
-                        # Tenter d'extraire retry_after_seconds depuis le message
+                        # retry_after_seconds depuis le message si dispo
                         retry_after = None
                         import re as _re
                         m = _re.search(r"retry[_-]after[\"\\'\s:=]+(\d+)", err, _re.I)
                         if m:
                             retry_after = int(m.group(1))
-                        if retry_after and retry_after < 30:
-                            wait = retry_after + 2
+                        if retry_after and retry_after < 20:
+                            wait = retry_after + 1
                         else:
-                            wait = min(10 * (attempt + 1), 30)
+                            wait = min(5 * (attempt + 1), 15)
                         logger.warning("%s rate limit — attente %ds (tentative %d)", name, wait, attempt+1)
                         time.sleep(wait)
                         continue
                     logger.error("%s error: %s", name, err[:200])
                     break
+            else:
+                # Toutes les tentatives ont consommé un 429 → quota probablement épuisé pour la run
+                logger.warning("%s rate-limited %d times — marking dead for this run", name, MAX_RETRIES)
+                self.dead.add(name)
 
         # Gemini (google.generativeai)
         elif HAS_GEMINI and hasattr(client_or_model, 'generate_content'):
-            for attempt in range(MAX_RETRIES):
+            # Quota Gemini free = journalier → inutile de re-tester dans la même run
+            for attempt in range(2):  # 2 tentatives suffisent
                 try:
                     resp = client_or_model.generate_content(prompt)
                     time.sleep(delay)
@@ -187,10 +208,14 @@ class AIClient:
                 except Exception as e:
                     err = str(e)
                     if "429" in err or "quota" in err.lower() or "rate" in err.lower():
-                        wait = min(60 * (attempt + 1), 180)
-                        logger.warning("Gemini quota — attente %ds (tentative %d)", wait, attempt+1)
-                        time.sleep(wait)
-                        continue
+                        if attempt == 0:
+                            # Une seule courte attente pour distinguer rate-limit temporaire vs quota épuisé
+                            logger.warning("Gemini rate/quota — attente 15s (tentative 1)")
+                            time.sleep(15)
+                            continue
+                        logger.warning("Gemini quota épuisé — marking dead for this run")
+                        self.dead.add(name)
+                        break
                     logger.error("Gemini error: %s", err[:200])
                     break
 
