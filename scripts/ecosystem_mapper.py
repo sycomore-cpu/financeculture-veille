@@ -54,7 +54,8 @@ HEADERS_API = {
     "Authorization": f"Bearer {FC_API_KEY}",
     "Content-Type":  "application/json",
     "Accept":        "application/json",
-    "User-Agent":    "Mozilla/5.0 (compatible; FCEcosystemMapper/1.0; +https://financeculture.fr)",
+    # UA "browser-like" — PowerBoost o2switch bloque les UA contenant "bot/mapper/scraper"
+    "User-Agent":    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36",
 }
 
 # ── Sectors ────────────────────────────────────────────────────────────────────
@@ -83,7 +84,8 @@ class AIClient:
         # 1. Cerebras (free tier 30 req/min, ultra fast, quota indépendant)
         if HAS_OPENAI and CEREBRAS_API_KEY:
             client = _OpenAI(api_key=CEREBRAS_API_KEY, base_url="https://api.cerebras.ai/v1")
-            self.providers.append(("Cerebras", client, "llama-3.3-70b", CEREBRAS_DELAY))
+            # Cerebras model id: "llama3.3-70b" (sans tiret avant 70b)
+            self.providers.append(("Cerebras", client, "llama3.3-70b", CEREBRAS_DELAY))
             logger.info("IA provider: Cerebras (Llama-3.3-70b) — prioritaire")
 
         # 2. OpenRouter — modèles free en rotation
@@ -152,9 +154,11 @@ class AIClient:
                       prompt: str, delay: float) -> Optional[str]:
         # OpenAI-compatible (Groq / xAI)
         if isinstance(client_or_model, _OpenAI if HAS_OPENAI else type(None)):
+            # OpenRouter "free" Llama refuse response_format=json_object → fallback prompt-only
+            supports_json_mode = not name.startswith("OpenRouter[llama")
             for attempt in range(MAX_RETRIES):
                 try:
-                    response = client_or_model.chat.completions.create(
+                    kwargs = dict(
                         model=model_str,
                         messages=[
                             {"role": "system", "content":
@@ -163,10 +167,15 @@ class AIClient:
                             {"role": "user", "content": prompt},
                         ],
                         temperature=0.3,
-                        response_format={"type": "json_object"},
                         max_tokens=4096,
                     )
+                    if supports_json_mode:
+                        kwargs["response_format"] = {"type": "json_object"}
+                    response = client_or_model.chat.completions.create(**kwargs)
                     text = response.choices[0].message.content.strip()
+                    # nettoyer un éventuel ```json wrap
+                    if text.startswith("```"):
+                        text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text, flags=re.S)
                     time.sleep(delay)
                     return text
                 except Exception as e:
@@ -223,23 +232,27 @@ class AIClient:
 
 
 # ── FC API ─────────────────────────────────────────────────────────────────────
-def api_post(path: str, data: dict, retries: int = 3) -> Optional[dict]:
+def api_post(path: str, data: dict, retries: int = 5) -> Optional[dict]:
     url = f"{FC_API_URL}/api/{path}"
     for attempt in range(retries):
         try:
             r = requests.post(url, headers=HEADERS_API, json=data, timeout=30)
             if r.status_code in (503, 502, 429):
-                wait = 8 * (attempt + 1)
-                logger.warning("FC API firewall %d — wait %ds", r.status_code, wait)
+                # PowerBoost firewall — backoff long (le blocage IP dure ~30-90s)
+                wait = min(20 + 30 * attempt, 120)
+                logger.warning("FC API firewall %d (tentative %d/%d) — wait %ds",
+                               r.status_code, attempt + 1, retries, wait)
                 time.sleep(wait)
                 continue
             if r.ok:
                 return r.json()
             logger.error("FC API %s: %d %s", path, r.status_code, r.text[:200])
+            return None
         except Exception as e:
             logger.warning("FC API error: %s", e)
             if attempt < retries - 1:
                 time.sleep(5)
+    logger.error("FC API %s — abandon après %d tentatives", path, retries)
     return None
 
 def api_patch(path: str, data: dict) -> Optional[dict]:
